@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
+import { detectFaces as detectFacesLocal, type Box } from "../../lib/face-detect";
 
 // Local face blur editor. Everything — decoding, detection, masking, export —
 // runs in the browser; no fetch sends photo data anywhere. Detection uses the
@@ -15,15 +16,11 @@ const MAX_INPUT_BYTES = 25 * 1024 * 1024;
 const MAX_DIM = 4096;
 
 let detectorPromise: Promise<{
-  detect: (input: HTMLCanvasElement | HTMLImageElement) => Promise<
-    { topLeft: [number, number]; bottomRight: [number, number] }[]
-  >;
+  detect: (input: HTMLCanvasElement | HTMLImageElement) => Promise<Box[]>;
 }> | null = null;
 
 async function loadDetector(): Promise<{
-  detect: (input: HTMLCanvasElement | HTMLImageElement) => Promise<
-    { topLeft: [number, number]; bottomRight: [number, number] }[]
-  >;
+  detect: (input: HTMLCanvasElement | HTMLImageElement) => Promise<Box[]>;
 }> {
   const w = window as unknown as { FaceDetector?: new (o?: object) => { detect(i: HTMLCanvasElement): Promise<{ boundingBox: DOMRectReadOnly }[]> } };
   if (w.FaceDetector) {
@@ -40,16 +37,13 @@ async function loadDetector(): Promise<{
     };
   }
   if (!detectorPromise) {
-    detectorPromise = (async () => {
-      const tf = await import("@tensorflow/tfjs");
-      await tf.ready();
-      const blazeface = await import("@tensorflow-models/blazeface");
-      return blazeface.load({ modelUrl: "/models/blazeface/model.json" }) as unknown as Promise<{
-        detect: (input: HTMLCanvasElement | HTMLImageElement) => Promise<
-          { topLeft: [number, number]; bottomRight: [number, number] }[]
-        >;
-      }>;
-    })();
+    // The bundled BlazeFace graph model, run directly through TF.js
+    // (lib/face-detect.ts): the library's own load() would fall back to a
+    // remote model URL and, worse, build its anchors for the wrong input
+    // shape with this graph — surfacing as a bogus "photo too large" error.
+    detectorPromise = Promise.resolve({
+      detect: (input: HTMLImageElement | HTMLCanvasElement) => detectFacesLocal(input as HTMLImageElement),
+    });
   }
   return detectorPromise;
 }
