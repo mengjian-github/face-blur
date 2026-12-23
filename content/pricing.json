@@ -7,41 +7,29 @@
     {
       "label": "Get Pro",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Get Pro yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Get Studio",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Get Studio yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio_yearly",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Billing starts monthly by default, and you can switch to yearly billing before choosing. Pro is recommended for regular batches. Secure checkout by Stripe.",
+      "body": "Billing starts monthly by default, and you can switch to yearly billing before choosing. Pro is recommended for regular batches. Paid plans are in preparation — nothing to buy today.",
       "items": [
         {
           "title": "Free — for occasional edits",

@@ -1,54 +1,75 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Face Blur — Starter UI strings (English). Pages pass uiStringsFor("en") to
+// client tools; no component hard-codes visitor-facing words.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+const en = {
+  // Tool chrome
+  "tool.dropTitle": "Drop a photo to blur faces",
+    "tool.dropHint": "JPG, PNG or WebP · up to 25 MB · nothing leaves your device",
+    "tool.chooseFile": "Choose a photo",
+    "tool.sample": "Try the sample photo",
+    "tool.addPhoto": "Add a photo to start",
+    "tool.findFaces": "Find faces and blur them",
+    "tool.working": "Finding faces…",
+    "tool.review": "Review the masks",
+    "tool.original": "Original",
+    "tool.blurred": "Blurred",
+    "tool.strength": "Blur strength",
+    "tool.exportPng": "Export PNG",
+    "tool.exportJpg": "Export JPG",
+    "tool.startOver": "Start over",
+    "tool.facesFound": "{n, plural, =0 {No faces found} one {1 face covered} other {# faces covered}}",
+    "tool.facesFoundHint": "Check every mask before you export — the detector can miss faces.",
+    "tool.noFaces": "No faces found. Draw one: drag a box over the face, and it gets covered.",
+    "tool.drawHint": "Drag on the photo to cover a face the detector missed.",
+    "tool.deleteMask": "Remove",
+    "tool.workingDetail": "Running face detection in your browser…",
+    "tool.reviewTitle": "Review before export",
+    "tool.exported": "Exported",
+    "tool.privacyLine": "Processed in your browser. Your photo is never uploaded.",
+    "tool.loadingDetector": "Loading the face detector…",
+    "tool.errorFormat": "Use a JPG, PNG or WebP photo.",
+    "tool.errorSize": "That file is over 25 MB — try a smaller copy.",
+    "tool.errorDecode": "This file could not be read. Try another copy.",
+    "tool.errorMemory": "That photo is too large for this device's memory. Try a smaller copy.",
+    "tool.exportHint":
+      "Exports arrive at full resolution with EXIF and GPS removed.",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+export type UiStrings = typeof en;
+
+const languages: Record<string, UiStrings> = { en };
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
+  return languages[language] ?? languages.en!;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+export function formatMessage(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  return template.replace(/\{(\w+)(?:,\s*plural,[^}]+)?\}/g, (match, key: string) => {
+    if (match.includes(", plural,")) {
+      const value = Number(values[key] ?? 0);
+      const body = match.slice(match.indexOf("plural,") + 7, -1);
+      const exact = body.match(new RegExp(`=${value} \\{([^}]*)\\}`));
+      if (exact) return exact[1];
+      const one = body.match(/one \{([^}]*)\}/);
+      const other = body.match(/other \{([^}]*)\}/);
+      if (value === 1 && one) return one[1];
+      return (other ? other[1] : body).replace(/#/g, String(value));
+    }
+    return String(values[key] ?? "");
+  });
 }
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
+export function formatNumber(value: number, language = "en"): string {
+  return new Intl.NumberFormat(language).format(value);
 }
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+export function formatPrice(
+  currency: string,
+  value: number,
+  language = "en",
+): string {
+  return new Intl.NumberFormat(language, { style: "currency", currency }).format(value);
 }

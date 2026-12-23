@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.16",
+    "@tensorflow-models/blazeface": "^0.1.0",
+    "@tensorflow/tfjs": "^4.22.0",
     "fflate": "0.8.3",
     "next": "16.4.5",
     "pdfjs-dist": "6.3.289",

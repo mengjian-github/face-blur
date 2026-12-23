@@ -1,1 +1,8 @@
-{}
+{
+  "/images/sample-face.png": {
+    "src": "/images/derived/share/sample-face.ad6effa9.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "ad6effa9de8b551b3ab1b2c61ba8a95ae7a0961c736f1c34a57335af08b46c42"
+  }
+}

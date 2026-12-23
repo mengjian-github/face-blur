@@ -27,6 +27,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or failure, the number of faces found, the export format), so we can see whether the tool works; the summary never contains your photo, its filename or its contents, and it is kept for at most 90 days. Close the tab and every trace of your photo is gone from the browser memory."
+    },
+    {
       "id": "exports-and-samples",
       "title": "Exported files and bundled samples",
       "body": "Exported PNG and JPEG files have EXIF metadata, including GPS coordinates, removed and are flattened into final pixels. The bundled Try sample pictures are licensed, consenting adult images; they are not drawn from user uploads. Once the page and model have loaded, local editing can run offline, and your network panel can confirm no picture upload."

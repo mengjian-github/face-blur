@@ -1,1 +1,28 @@
-{}
+{
+  "/images/sample-face.png": {
+    "width": 1200,
+    "height": 1800,
+    "variants": [
+      {
+        "src": "/images/derived/sample-face.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-face.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sample-face.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/sample-face.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}
