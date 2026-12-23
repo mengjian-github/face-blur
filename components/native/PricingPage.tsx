@@ -26,7 +26,7 @@ type Props = {
 type Cta = { label: string; href: string; primary?: boolean };
 function PaidComingSoon({ label }: { label: string }) {
   return (
-    <span className="plan-soon" aria-label={label + " — coming soon"}>
+    <span role="group" className="plan-soon" aria-label={label + " — coming soon"}>
       {label} · Coming soon
     </span>
   );
@@ -40,7 +40,7 @@ function PlanCard({ item, cta }: { item: { title: string; body: string }; cta?: 
       {featured ? <span className="plan-flag">Most popular</span> : null}
       <div className="plan-name">{name}</div>
       <p className="lede" style={{ marginTop: 10 }}><RichText text={rest.join(" — ") || item.body} /></p>
-      <p style={{ color: "var(--text-muted)", fontSize: 15 }}>{item.body}</p>
+      <p style={{ color: "var(--text-muted)", fontSize: 15 }}>{renderCopy(item.body)}</p>
       {cta ? (
         <div style={{ marginTop: "auto", paddingTop: 18 }}>
           <PaidComingSoon label={cta.label} />
@@ -77,7 +77,7 @@ export default function PricingPage({ content, config }: Props) {
       <main id="main">
         <div className="shell doc" style={{ maxWidth: 1100 }}>
           <h1>{content.h1}</h1>
-          <p className="lede">{content.heroText}</p>
+          <p className="lede">{renderCopy(content.heroText)}</p>
 
           {content.sections
             .filter((s) => !s.table && s.id !== "plans" && s.id !== "faq")
@@ -159,4 +159,22 @@ export default function PricingPage({ content, config }: Props) {
       <SiteFooter config={config} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
