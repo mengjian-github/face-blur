@@ -1,13 +1,14 @@
 import type { PageSection } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import BlurTool from "./BlurTool";
+import HeroTool from "../HeroTool";
 import RichText from "./RichText";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 // The home page: one-line title and the working editor on the graphite stage
-// band, the sections below answering the questions visitors ask in order, and
-// the last block back at the tool.
+// band, the lede moved below the tool (the first screen is the tool), the
+// sections below answering the questions visitors ask in order, and the last
+// block back at the tool.
 
 type Props = {
   content: {
@@ -24,6 +25,9 @@ type Props = {
 function SectionBody({ s }: { s: PageSection }) {
   const table = s.table as
     | { columns?: string[]; rows?: { label?: string; cells?: string[] }[] }
+    | undefined;
+  const media = s.image as
+    | { src?: string; alt?: string; caption?: string }
     | undefined;
   return (
     <>
@@ -44,7 +48,7 @@ function SectionBody({ s }: { s: PageSection }) {
         </ol>
       ) : null}
       {s.items && s.items.length > 0 ? (
-        <div className={s.items.length > 3 ? "grid-3" : "grid-3"}>
+        <div className="grid-3">
           {s.items.map((item) => (
             <div className="card" key={item.title}>
               <h3>{item.title}</h3>
@@ -78,6 +82,12 @@ function SectionBody({ s }: { s: PageSection }) {
           </table>
         </div>
       ) : null}
+      {media && media.src ? (
+        <figure className="section-media">
+          <img src={media.src} alt={media.alt ?? ""} loading="lazy" />
+          {media.caption ? <figcaption>{media.caption}</figcaption> : null}
+        </figure>
+      ) : null}
     </>
   );
 }
@@ -89,15 +99,15 @@ export default function HomePage({ content, config }: Props) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="stage">
-          <div className="shell hero">
-            <h1>{content.h1}</h1>
+        {/* One compact title above the workbench; the lede and every section
+            follow below the tool (A1: nothing explanatory above the tool). */}
+        <HeroTool content={content as Record<string, unknown>} ui={ui} />
+
+        <section className="section" id="intro">
+          <div className="shell">
             <p className="lede"><RichText text={content.heroText} /></p>
           </div>
-          <div className="shell tool-zone" id="tool">
-            <BlurTool ui={ui} />
-          </div>
-        </div>
+        </section>
 
         {content.sections.map((s, i) => (
           <section className={i % 2 === 1 ? "section alt" : "section"} key={s.id} id={s.id}>
@@ -128,7 +138,9 @@ export default function HomePage({ content, config }: Props) {
           <div className="shell">
             <h2>Ready when your photo is</h2>
             <p>Drop a photo, check every mask, export a clean file. Nothing leaves your device.</p>
-            <a className="tool-link" href="#tool">{toolCta ? toolCta.label : "Blur faces now"}</a>
+            {/* A6: the closing action uses the tool's own verb — it reads as
+                the same action the workbench offers, not a new offer. */}
+            <a className="tool-link" href="#tool">Choose a photo</a>
           </div>
         </section>
       </main>

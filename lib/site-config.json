@@ -6,778 +6,806 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Blur Face Online Free — No Upload Photo Editor | Face Blur",
-    "description": "Blur faces in photos free, right in your browser. Automatic face detection with manual review, full-resolution export, EXIF GPS removed. No upload, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9e6a6b9333107486fee801a26650ea33a51839b769ed924b9a07c327dbd19a04",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:fe1e2317b0e615d253f8d22a491c56605fd66ec19913b128ae5b89863ad13859",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/blur-faces-in-photos/",
-    "contentKey": "blur-faces-in-photos",
-    "title": "Blur Faces in Photos — Free Local Editor | Face Blur",
-    "description": "Learn how to blur faces in photos with a free local tool. Review automatic masks, fix missed faces, pixelate faces, and export clean images with no upload.",
-    "index": true,
-    "canonical": "/blur-faces-in-photos/",
-    "navLabel": "Blur Faces in Photos",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/blur-faces-in-photos/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "135fbfc1d112c868ebf4b0336dcb365cd05aa3acfc95498e9bc3687e6432a369",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8c79686288d7d90389746e8767f17e999406667e068527eea860f843ee0d53fa",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Face Blur Pricing — Free, Pro and Studio",
-    "description": "Compare Face Blur Free, Pro, and Studio plans. See monthly and yearly prices, batch capacities, and local face blur features before you subscribe.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9e6a6b9333107486fee801a26650ea33a51839b769ed924b9a07c327dbd19a04",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:5ff1d983301fd9289599d4347a379e45f2b79d6fddc7dbbf9bdc9d76a35077fb",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Face Blur",
-    "description": "Read the Face Blur privacy policy: local photo and video processing with no upload, stripped EXIF and GPS metadata, and clear payment and analytics limits.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:696289faaf2b9ba4118f82279d0f849fd6b7f1b29d0bf80e9701bd0e80cdfc77",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Face Blur Terms of Service — Usage and Billing Rules",
-    "description": "Read the Face Blur terms covering photo editing, acceptable use, subscriptions, cancellations, intellectual property and liability.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7e42866a3aa7c41396922dbe9466b01f729c9be4410277bdc17723ec5642a238",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/support/",
-    "contentKey": "support",
-    "title": "Face Blur Support — Photo Blur Help and Troubleshooting",
-    "description": "Get Face Blur support for missed detections, manual masks, exports, browser problems and plan questions, with the details needed to solve them.",
-    "index": true,
-    "canonical": "/support/",
-    "navLabel": "Support",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9f534faed5aad5782241150fd3ae9ef445883e814f122c73dda46d10e5a11be0",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Face Blur — Reach the Site Owner Directly",
-    "description": "Contact Face Blur about a wrong blur result, billing, privacy or a feature request. Use the message form and include the details we need.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a171bbc1c9cc044094dd444fb8fc56f416ffc8c99180a457eda143dae61e3940",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Face Blur Cookie Policy — Storage and Your Choices",
-    "description": "Learn how Face Blur uses necessary cookies and session storage for sign-in and billing, and why anonymous photo editing works without them.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Face Blur Cookie Policy — Storage and Your Choices",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:6b8e760f04c4cd9ec61f27e36c4f23203d543068491c64823628860f2b6d6716",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Face Blur Refund Policy — Billing Reviews and Cancellations",
-    "description": "Read how Face Blur handles cancellation, subscription refunds, duplicate charges and billing review requests for Pro and Studio plans.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Face Blur Refund Policy — Billing Reviews and Cancellations",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3aac53e9c0e63993d06d01871154278052032ab5393f706b100ae13d9dba0789",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Blur Face Online Free — No Upload Photo Editor | Face Blur",
+      "description": "Blur faces in photos free, right in your browser. Automatic face detection with manual review, full-resolution export, EXIF GPS removed. No upload, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9e6a6b9333107486fee801a26650ea33a51839b769ed924b9a07c327dbd19a04",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:fe1e2317b0e615d253f8d22a491c56605fd66ec19913b128ae5b89863ad13859",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/blur-faces-in-photos/",
+      "contentKey": "blur-faces-in-photos",
+      "title": "Blur Faces in Photos — Free Local Editor | Face Blur",
+      "description": "Learn how to blur faces in photos with a free local tool. Review automatic masks, fix missed faces, pixelate faces, and export clean images with no upload.",
+      "index": true,
+      "canonical": "/blur-faces-in-photos/",
+      "navLabel": "Blur Faces in Photos",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/blur-faces-in-photos/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "135fbfc1d112c868ebf4b0336dcb365cd05aa3acfc95498e9bc3687e6432a369",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8c79686288d7d90389746e8767f17e999406667e068527eea860f843ee0d53fa",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Face Blur Pricing — Free, Pro and Studio",
+      "description": "Compare Face Blur Free, Pro, and Studio plans. See monthly and yearly prices, batch capacities, and local face blur features before you subscribe.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9e6a6b9333107486fee801a26650ea33a51839b769ed924b9a07c327dbd19a04",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:5ff1d983301fd9289599d4347a379e45f2b79d6fddc7dbbf9bdc9d76a35077fb",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Face Blur",
+      "description": "Read the Face Blur privacy policy: local photo and video processing with no upload, stripped EXIF and GPS metadata, and clear payment and analytics limits.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:696289faaf2b9ba4118f82279d0f849fd6b7f1b29d0bf80e9701bd0e80cdfc77",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Face Blur Terms of Service — Usage and Billing Rules",
+      "description": "Read the Face Blur terms covering photo editing, acceptable use, subscriptions, cancellations, intellectual property and liability.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7e42866a3aa7c41396922dbe9466b01f729c9be4410277bdc17723ec5642a238",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/support/",
+      "contentKey": "support",
+      "title": "Face Blur Support — Photo Blur Help and Troubleshooting",
+      "description": "Get Face Blur support for missed detections, manual masks, exports, browser problems and plan questions, with the details needed to solve them.",
+      "index": true,
+      "canonical": "/support/",
+      "navLabel": "Support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9f534faed5aad5782241150fd3ae9ef445883e814f122c73dda46d10e5a11be0",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Face Blur — Reach the Site Owner Directly",
+      "description": "Contact Face Blur about a wrong blur result, billing, privacy or a feature request. Use the message form and include the details we need.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a171bbc1c9cc044094dd444fb8fc56f416ffc8c99180a457eda143dae61e3940",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Face Blur Cookie Policy — Storage and Your Choices",
+      "description": "Learn how Face Blur uses necessary cookies and session storage for sign-in and billing, and why anonymous photo editing works without them.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Face Blur Cookie Policy — Storage and Your Choices",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6b8e760f04c4cd9ec61f27e36c4f23203d543068491c64823628860f2b6d6716",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Face Blur Refund Policy — Billing Reviews and Cancellations",
+      "description": "Read how Face Blur handles cancellation, subscription refunds, duplicate charges and billing review requests for Pro and Studio plans.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Face Blur Refund Policy — Billing Reviews and Cancellations",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3aac53e9c0e63993d06d01871154278052032ab5393f706b100ae13d9dba0789",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Blur Faces in Photos",
-    "href": "/blur-faces-in-photos/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Blur Faces in Photos",
+      "href": "/blur-faces-in-photos/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#16181c",
-  "surface": "#ffffff",
-  "text": "#16181c",
-  "accent": "#ffb01f",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 74,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#16181c",
     "surface": "#ffffff",
     "text": "#16181c",
     "accent": "#ffb01f",
-    "secondary": "#2e333b",
-    "gradient": {
-      "angle": 165,
-      "from": "#322a1c",
-      "to": "#5c461d"
-    },
-    "font": "'Public Sans','Helvetica Neue',Arial,sans-serif",
-    "headingFont": "'Barlow Condensed','Helvetica Neue',Arial,sans-serif"
+    "font": "system-ui, sans-serif"
   },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "primary": "",
-    "secondary": "",
-    "table": "",
-    "faq": "",
-    "cards": "",
-    "actions": "",
-    "toast": "",
-    "upload": "",
-    "form": ""
-  },
-  "aestheticDirection": "graphite bench, amber redaction",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.35
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 74,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#16181c",
+      "surface": "#ffffff",
+      "text": "#16181c",
+      "accent": "#ffb01f",
+      "secondary": "#2e333b",
+      "gradient": {
+        "angle": 165,
+        "from": "#322a1c",
+        "to": "#5c461d"
+      },
+      "font": "'Public Sans','Helvetica Neue',Arial,sans-serif",
+      "headingFont": "'Barlow Condensed','Helvetica Neue',Arial,sans-serif"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0.05,
-    "motion": {
-      "duration": 0.4,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "primary": "",
+      "secondary": "",
+      "table": "",
+      "faq": "",
+      "cards": "",
+      "actions": "",
+      "toast": "",
+      "upload": "",
+      "form": ""
+    },
+    "aestheticDirection": "graphite bench, amber redaction",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.35
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0.05,
+      "motion": {
+        "duration": 0.4,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Check every face before you post.",
+      "lede": "Blur faces in your browser, review what the detector missed, and export a clean full-resolution file — nothing is uploaded."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "variant": "graphite stage band: the header tone continues down through",
+          "children": [
+            {
+              "type": "hero",
+              "variant": "one compact single-line tool title at the left content edge;",
+              "source": "start",
+              "emphasis": "lead"
+            },
+            {
+              "type": "tool",
+              "variant": "one bounded white workbench spanning the content width; empt",
+              "source": "how-it-works",
+              "capability": "local-face-blur"
+            },
+            {
+              "type": "prose",
+              "variant": "the page's short answer, one paragraph directly under the to",
+              "source": "start"
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one closing band in graphite with a single underlined tool v",
+          "source": "start"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Check every face before you post.",
-    "lede": "Blur faces in your browser, review what the detector missed, and export a clean full-resolution file — nothing is uploaded."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
-      },
-      {
-        "type": "stack",
-        "variant": "graphite stage band: the header tone continues down through",
+  "routeCompositions": {
+    "/blur-faces-in-photos/": {
+      "root": {
+        "type": "shell",
         "children": [
           {
-            "type": "hero",
-            "variant": "one compact single-line tool title at the left content edge;",
-            "source": "start",
-            "emphasis": "lead"
+            "type": "nav"
           },
           {
-            "type": "tool",
-            "variant": "one bounded white workbench spanning the content width; empt",
-            "source": "how-it-works",
-            "capability": "local-face-blur"
+            "type": "stack",
+            "variant": "graphite stage band continues from the header through the to",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact single-line title naming the page",
+                "source": "steps",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "the same bounded workbench, preset for this variant: mask st",
+                "source": "steps",
+                "capability": "local-face-blur"
+              },
+              {
+                "type": "prose",
+                "variant": "short answer under the tool",
+                "source": "steps"
+              }
+            ]
           },
           {
-            "type": "prose",
-            "variant": "the page's short answer, one paragraph directly under the to",
-            "source": "start"
+            "type": "actions",
+            "variant": "one closing band, single underlined verb back to this page's",
+            "source": "steps"
+          },
+          {
+            "type": "footer"
           }
         ]
-      },
-      {
-        "type": "actions",
-        "variant": "one closing band in graphite with a single underlined tool v",
-        "source": "start"
-      },
-      {
-        "type": "footer"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/blur-faces-in-photos/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "variant": "graphite stage band continues from the header through the to",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one compact single-line title naming the page",
-              "source": "steps",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "the same bounded workbench, preset for this variant: mask st",
-              "source": "steps",
-              "capability": "local-face-blur"
-            },
-            {
-              "type": "prose",
-              "variant": "short answer under the tool",
-              "source": "steps"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "one closing band, single underlined verb back to this page's",
-          "source": "steps"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "variant": "graphite stage band: the header tone continues down through",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one compact single-line tool title at the left content edge;",
-              "source": "start",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "one bounded white workbench spanning the content width; empt",
-              "source": "how-it-works",
-              "capability": "local-face-blur"
-            },
-            {
-              "type": "prose",
-              "variant": "the page's short answer, one paragraph directly under the to",
-              "source": "start"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "one closing band in graphite with a single underlined tool v",
-          "source": "start"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "variant": "graphite stage band: the header tone continues down through",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one compact single-line tool title at the left content edge;",
-              "source": "start",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "one bounded white workbench spanning the content width; empt",
-              "source": "how-it-works",
-              "capability": "local-face-blur"
-            },
-            {
-              "type": "prose",
-              "variant": "the page's short answer, one paragraph directly under the to",
-              "source": "start"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "one closing band in graphite with a single underlined tool v",
-          "source": "start"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  }
-},
-  "capabilities": [
-  {
-    "id": "local-face-blur",
-    "title": "Local face blur editor",
-    "summary": "Detect faces in a photo inside the browser, cover every one, review and export a clean full-resolution file.",
-    "operation": "file-transform",
-    "params": {
-      "targetMimeType": "image/png",
-      "targetExtension": "png",
-      "maxInputBytes": 26214400,
-      "acceptMimeTypes": [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-      ],
-      "rejectMessage": "Use a JPG, PNG or WebP photo."
     },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Photos are read only in the browser, never uploaded, and filenames are not recorded in analytics.",
-    "inputs": [
-      {
-        "id": "photo",
-        "kind": "file",
-        "label": "Photo",
-        "required": true,
-        "accept": [
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "graphite stage band: the header tone continues down through",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact single-line tool title at the left content edge;",
+                "source": "start",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one bounded white workbench spanning the content width; empt",
+                "source": "how-it-works",
+                "capability": "local-face-blur"
+              },
+              {
+                "type": "prose",
+                "variant": "the page's short answer, one paragraph directly under the to",
+                "source": "start"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one closing band in graphite with a single underlined tool v",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "graphite stage band: the header tone continues down through",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact single-line tool title at the left content edge;",
+                "source": "start",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one bounded white workbench spanning the content width; empt",
+                "source": "how-it-works",
+                "capability": "local-face-blur"
+              },
+              {
+                "type": "prose",
+                "variant": "the page's short answer, one paragraph directly under the to",
+                "source": "start"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one closing band in graphite with a single underlined tool v",
+            "source": "start"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "local-face-blur",
+      "title": "Local face blur editor",
+      "summary": "Detect faces in a photo inside the browser, cover every one, review and export a clean full-resolution file.",
+      "operation": "file-transform",
+      "params": {
+        "targetMimeType": "image/png",
+        "targetExtension": "png",
+        "maxInputBytes": 26214400,
+        "acceptMimeTypes": [
           "image/jpeg",
           "image/png",
           "image/webp"
-        ]
+        ],
+        "rejectMessage": "Use a JPG, PNG or WebP photo."
       },
-      {
-        "id": "strength",
-        "kind": "number",
-        "label": "Strength"
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "file",
-        "label": "Exported photo",
-        "downloadName": "face-blur-export.png",
-        "mimeType": "image/png"
-      }
-    ],
-    "states": {
-      "idle": "Drop a photo; the primary button reads Add a photo to start",
-      "working": "Finding faces… with a progress bar and brackets lighting up",
-      "success": "Editable canvas with masks, review controls and an export button",
-      "error": "A plain message naming the format or memory problem",
-      "empty": "Same as idle before any input"
-    },
-    "validation": [
-      {
-        "id": "format",
-        "rule": "file type in image/jpeg, image/png, image/webp",
-        "message": "Use a JPG, PNG or WebP photo."
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Photos are read only in the browser, never uploaded, and filenames are not recorded in analytics.",
+      "inputs": [
+        {
+          "id": "photo",
+          "kind": "file",
+          "label": "Photo",
+          "required": true,
+          "accept": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        {
+          "id": "strength",
+          "kind": "number",
+          "label": "Strength"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "file",
+          "label": "Exported photo",
+          "downloadName": "face-blur-export.png",
+          "mimeType": "image/png"
+        }
+      ],
+      "states": {
+        "idle": "Drop a photo; the primary button reads Add a photo to start",
+        "working": "Finding faces… with a progress bar and brackets lighting up",
+        "success": "Editable canvas with masks, review controls and an export button",
+        "error": "A plain message naming the format or memory problem",
+        "empty": "Same as idle before any input"
       },
-      {
-        "id": "size",
-        "rule": "file under 25 MB",
-        "message": "That file is over 25 MB — try a smaller copy."
+      "validation": [
+        {
+          "id": "format",
+          "rule": "file type in image/jpeg, image/png, image/webp",
+          "message": "Use a JPG, PNG or WebP photo."
+        },
+        {
+          "id": "size",
+          "rule": "file under 25 MB",
+          "message": "That file is over 25 MB — try a smaller copy."
+        },
+        {
+          "id": "decode",
+          "rule": "browser decodes the image",
+          "message": "This file could not be read. Try another copy."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 26214400,
+        "notes": "All processing runs in the browser; no upload."
       },
-      {
-        "id": "decode",
-        "rule": "browser decodes the image",
-        "message": "This file could not be read. Try another copy."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 26214400,
-      "notes": "All processing runs in the browser; no upload."
-    },
-    "telemetry": [
-      "task-start",
-      "task-complete",
-      "review-confirm",
-      "export"
-    ]
-  }
-],
+      "telemetry": [
+        "task-start",
+        "task-complete",
+        "review-confirm",
+        "export"
+      ]
+    }
+  ],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "0fa6ccf07dc2778fc9e8a4641d88f0e91ec69613482869780a96f9cd2a865a4e",
   "assetPlan": [
-  {
-    "path": "/images/sample-face.png",
-    "subject": "A consenting adult portrait used as the tool's sample, with an amber mask frame the page draws over one face",
-    "purpose": "",
-    "alt": "Two adults photographed outdoors; an amber bracket frame marks one face for review.",
-    "source": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "sourcePage": "https://www.pexels.com/photo/774909/",
-    "license": "CC0",
-    "attribution": "Photo by Antoni Shkraba from Pexels",
-    "kind": "factual",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "missed-faces",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set unframed at the section's column width, the page drawing the amber mask frame and its label directly over the photo so the picture reads as the tool's own o",
-    "shape": "full column width, straight edges",
-    "caption": "The sample photo the editor opens with — the amber frame marks the face to check before export."
-  },
-  {
-    "path": "/images/entities/plan-batch-capacity.svg",
-    "subject": "Photos per batch",
-    "purpose": "",
-    "alt": "Photos per batch",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-batch-capacity",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-zip-export.svg",
-    "subject": "Reviewed batch ZIP export",
-    "purpose": "",
-    "alt": "Reviewed batch ZIP export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-zip-export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-intro-offer.svg",
-    "subject": "First-month introductory price",
-    "purpose": "",
-    "alt": "First-month introductory price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-intro-offer",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-yearly-option.svg",
-    "subject": "Yearly billing option",
-    "purpose": "",
-    "alt": "Yearly billing option",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-yearly-option",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/sample-face.png",
+      "subject": "A consenting adult portrait used as the tool's sample, with an amber mask frame the page draws over one face",
+      "purpose": "",
+      "alt": "Two adults photographed outdoors; an amber bracket frame marks one face for review.",
+      "source": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "sourcePage": "https://www.pexels.com/photo/774909/",
+      "license": "CC0",
+      "attribution": "Photo by Antoni Shkraba from Pexels",
+      "kind": "factual",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "missed-faces",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set unframed at the section's column width, the page drawing the amber mask frame and its label directly over the photo so the picture reads as the tool's own o",
+      "shape": "full column width, straight edges",
+      "caption": "The sample photo the editor opens with — the amber frame marks the face to check before export."
+    },
+    {
+      "path": "/images/entities/plan-batch-capacity.svg",
+      "subject": "Photos per batch",
+      "purpose": "",
+      "alt": "Photos per batch",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-batch-capacity",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-zip-export.svg",
+      "subject": "Reviewed batch ZIP export",
+      "purpose": "",
+      "alt": "Reviewed batch ZIP export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-zip-export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-intro-offer.svg",
+      "subject": "First-month introductory price",
+      "purpose": "",
+      "alt": "First-month introductory price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-intro-offer",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-yearly-option.svg",
+      "subject": "Yearly billing option",
+      "purpose": "",
+      "alt": "Yearly billing option",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-yearly-option",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#16181C;--surface:#FFFFFF;--text:#16181C;--accent:#FFB01F;--on-accent:#16181C;--secondary:#2E333B;--surface-alt:#F1F2F4;--line:#C9CCD1;--ink-muted:#5A6069;--danger:#B3261E;--font-heading:'Barlow Condensed','Helvetica Neue',Arial,sans-serif;--font-body:'Public Sans','Helvetica Neue',Arial,sans-serif;--radius-panel:14px;--radius-control:9px;}html{background:var(--background);}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;}h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:0;}h1{font-size:clamp(34px,5vw,56px);line-height:1;}h2{font-size:clamp(26px,3vw,36px);line-height:1.08;}h3{font-size:22px;line-height:1.2;}p,li{max-width:74ch;}a{color:var(--text);}:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);height:52px;padding:0 22px;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s ease,transform .15s ease;}.ss-primary:hover{background:#E89A12;}.ss-primary:active{transform:translateY(1px);}.ss-primary[aria-disabled=true]{background:#6B5A33;color:#EDE6D6;cursor:not-allowed;}.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--background);border-radius:var(--radius-control);height:44px;padding:0 18px;font-weight:600;cursor:pointer;}.ss-secondary:hover{background:var(--surface-alt);}.ss-tool{background:var(--surface);border-radius:var(--radius-panel);border:2px solid #0F1114;}.ss-drop{background:var(--surface-alt);border:2px dashed #4A4F57;border-radius:var(--radius-control);padding:28px;text-align:center;}.ss-drop.is-over{border-style:solid;border-color:var(--accent);}.ss-field-label{font-size:14px;font-weight:600;}input,select,textarea{font-family:inherit;font-size:16px;background:var(--surface);border:2px solid #6B7078;border-radius:var(--radius-control);padding:10px 12px;color:var(--text);min-height:44px;}input:hover,select:hover,textarea:hover{border-color:var(--background);}input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px;}input[aria-disabled=true],select[aria-disabled=true]{background:#E7E8EA;color:#7B8087;border-color:#B9BDC3;cursor:not-allowed;}table{border-collapse:collapse;width:100%;}th,td{text-align:left;padding:12px 14px;font-size:16px;}thead th{border-bottom:2px solid var(--background);font-weight:700;}tbody tr:nth-child(even){background:var(--surface-alt);}td.num,th.num{font-variant-numeric:tabular-nums;}.ss-section{padding-block:clamp(40px,6vw,72px);}figcaption{font-size:14px;color:var(--ink-muted);margin-top:8px;}@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "local-face-blur"
+    "executableCapabilityIds": [
+      "local-face-blur"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"],
   "ogImage": "/images/sample-face.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Blur Faces in Photos",
-        "href": "/blur-faces-in-photos/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Blur Faces in Photos",
+          "href": "/blur-faces-in-photos/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Support",
+          "href": "/support/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Face Blur runs entirely in your browser — photos are never uploaded, and exports arrive with EXIF and GPS removed. Face Blur is an independent site and is not affiliated with Google, Stripe, or any other service it names; the masks are a visual cover, not a guarantee that no one will recognise a person.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Support",
-        "href": "/support/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-H3EW9JSF84",
+    "clarity": "zxkgu4t2w4",
+    "gtm": "GTM-54KP6BZL",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "face-blur.net"
+    }
   }
-],
-  "footerNote": "Face Blur runs entirely in your browser — photos are never uploaded, and exports arrive with EXIF and GPS removed. Face Blur is an independent site and is not affiliated with Google, Stripe, or any other service it names; the masks are a visual cover, not a guarantee that no one will recognise a person."
 }
