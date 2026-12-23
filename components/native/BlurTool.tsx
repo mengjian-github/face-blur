@@ -73,6 +73,10 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   const [fileName, setFileName] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [exported, setExported] = useState("");
+  // Result artifact: a PNG blob URL of the current blurred render, produced
+  // in the browser so the result surface can be downloaded directly.
+  const [resultUrl, setResultUrl] = useState("");
+  const [resultBytes, setResultBytes] = useState(0);
 
   const imgRef = useRef<HTMLImageElement | null>(null);
   const displayRef = useRef<HTMLCanvasElement | null>(null);
@@ -133,6 +137,47 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
     canvas.height = Math.round(img.naturalHeight * fit);
     redraw();
   }, [redraw]);
+
+  // Build the downloadable PNG artifact for the current blurred render while
+  // the success surface is shown; revoke the previous blob URL first.
+  useEffect(() => {
+    if (phase !== "success") {
+      if (resultUrl) {
+        URL.revokeObjectURL(resultUrl);
+        setResultUrl("");
+        setResultBytes(0);
+      }
+      return;
+    }
+    const canvas = displayRef.current;
+    const img = imgRef.current;
+    if (!canvas || !img || !canvas.width || !canvas.height) return;
+    let created = "";
+    let cancelled = false;
+    try {
+      canvas.toBlob(
+        (blob) => {
+          if (cancelled || !blob) return;
+          created = URL.createObjectURL(blob);
+          setResultUrl((prev) => {
+            if (prev && prev !== created) URL.revokeObjectURL(prev);
+            return created;
+          });
+          setResultBytes(blob.size);
+        },
+        "image/png",
+      );
+    } catch {
+      /* no artifact: the toolbar export buttons still work */
+    }
+    // Only unmount-time cleanup runs here: revoking the previous URL inside
+    // setResultUrl above already prevents leaks between renders, and a
+    // resultUrl dep would re-run this effect (and re-revoke) forever.
+    return () => {
+      cancelled = true;
+      if (created) URL.revokeObjectURL(created);
+    };
+  }, [phase, masks, strength, showOriginal, redraw]);
 
   const detectFaces = useCallback(async (img: HTMLImageElement) => {
     // detect on a mid-size copy for speed, then map back to image coords
@@ -307,6 +352,55 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   }, [fileName, showOriginal, ui]);
 
   useEffect(() => { if (phase === "success") redraw(); }, [masks, showOriginal, strength, phase, redraw]);
+
+  // Build the downloadable PNG artifact for the current render. Runs whenever
+  // the phase, the masks, the strength or the original/blurred toggle change;
+  // the previous blob URL is revoked so nothing leaks between renders.
+  const resultImgRef = useRef(imgRef.current);
+  const resultMasksRef = useRef<number[]>([]);
+  useEffect(() => {
+    let live = true;
+    let url = "";
+    if (phase !== "success") {
+      setResultUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return "";
+      });
+      setResultBytes(0);
+      resultImgRef.current = null;
+      resultMasksRef.current = [];
+      return;
+    }
+    const canvas = displayRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    resultImgRef.current = imgRef.current;
+    resultMasksRef.current = masks.map((m, i) => [m.x, m.y, m.w, m.h, i].flatMap((v) => [v]));
+    const run = () => {
+      if (!live) return;
+      canvas.toBlob((blob) => {
+        if (!live || !blob) return;
+        url = URL.createObjectURL(blob);
+        setResultUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return url;
+        });
+        setResultBytes(blob.size);
+      }, "image/png");
+    };
+    // Paint after the committed frame so the canvas holds the current state.
+    const raf = requestAnimationFrame(() => requestAnimationFrame(run));
+    return () => {
+      live = false;
+      cancelAnimationFrame(raf);
+      if (url) URL.revokeObjectURL(url);
+      setResultUrl((prev) => {
+        if (prev && prev !== url) URL.revokeObjectURL(prev);
+        return prev === url ? "" : prev;
+      });
+      setResultBytes(0);
+    };
+  }, [phase, masks, strength, showOriginal, redraw]);
 
   const startReady = phase === "idle" || phase === "error";
 
