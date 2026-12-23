@@ -1,0 +1,67 @@
+{
+  "title": "Privacy Policy — Face Blur",
+  "description": "Read the Face Blur privacy policy: local photo and video processing with no upload, stripped EXIF and GPS metadata, and clear payment and analytics limits.",
+  "h1": "Privacy Policy",
+  "heroText": "Face Blur is built so your photos and videos stay on your device. Editing, face detection, and mask placement run locally in your browser, with no upload of your pictures to an editing server.",
+  "ctas": [
+    {
+      "label": "Open the local editor",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "What stays on your device",
+      "body": "Your JPG, PNG, WebP, and video files are read by the browser on your device. Face Blur does not send those files to a remote blur service, and it does not run facial recognition or try to identify the people in them. It also does not record your filenames in analytics.",
+      "items": [
+        {
+          "title": "Detection without identity profiles",
+          "body": "The face detector finds regions that look like faces so it can place a mask. It does not build a biometric template of a person, match a face against a database, or keep a history of who appeared in your photos."
+        },
+        {
+          "title": "No server copy to retrieve later",
+          "body": "Because editing is local, closing or clearing the page removes the working session from the editor rather than recalling a cloud project. Save the exported image yourself before leaving."
+        }
+      ]
+    },
+    {
+      "id": "exports-and-samples",
+      "title": "Exported files and bundled samples",
+      "body": "Exported PNG and JPEG files have EXIF metadata, including GPS coordinates, removed and are flattened into final pixels. The bundled Try sample pictures are licensed, consenting adult images; they are not drawn from user uploads. Once the page and model have loaded, local editing can run offline, and your network panel can confirm no picture upload."
+    },
+    {
+      "id": "accounts-payments-analytics",
+      "title": "Accounts, payments, and basic logs",
+      "body": "Anonymous use of the core editor needs no sign-in. If you choose Google sign-in for a paid plan, Google handles authentication and the site stores the user mapping needed for your entitlements. Stripe processes checkout and subscription billing through a verified relay; card details stay with Stripe. Hosting and security logs may record standard technical data such as an IP address and request time, kept for operation and abuse prevention rather than photo analysis."
+    },
+    {
+      "id": "choices-and-requests",
+      "title": "Your choices and privacy requests",
+      "body": "You can use the editor anonymously, avoid signing in, and delete exported files from your own device at any time. To ask about personal data tied to a sign-in or subscription, or to request deletion of account records the site holds, use the message form on the [contact page](/contact/) or see [support options](/support/). Please do not attach sensitive original photos unless they are needed to explain a technical fault. The site is run independently by its owner and is not affiliated with Google, Stripe, or any platform named here; related terms are in the [Terms of Service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy Policy — Face Blur",
+        "description": "How Face Blur handles local photo and video processing, metadata removal, accounts, and payments.",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://face-blur.net/privacy/",
+        "author": {
+          "@type": "Organization",
+          "name": "Face Blur",
+          "url": "https://face-blur.net/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Face Blur",
+          "url": "https://face-blur.net/"
+        }
+      }
+    ]
+  }
+}

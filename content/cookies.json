@@ -1,0 +1,53 @@
+{
+  "title": "Face Blur Cookie Policy — Storage and Your Choices",
+  "description": "Learn how Face Blur uses necessary cookies and session storage for sign-in and billing, and why anonymous photo editing works without them.",
+  "h1": "Face Blur Cookie Policy",
+  "heroText": "This policy explains when Face Blur uses cookies or similar browser storage and the choices you have. It sits alongside our [privacy policy](/privacy/), which covers personal data more broadly.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookies-and-editing",
+      "title": "Editing without tracking cookies",
+      "body": "You do not need cookies to blur a photo in the anonymous editor. Your source images are processed in the browser, not kept in a server-side photo library."
+    },
+    {
+      "id": "necessary-storage",
+      "title": "Necessary cookies and sessions",
+      "body": "Cookies are small text files a site stores in your browser. Similar browser storage can hold session state.",
+      "items": [
+        {
+          "title": "Sign-in sessions",
+          "body": "When you choose to sign in, strictly necessary cookies or session storage keep your login active and help protect your account from forged requests."
+        },
+        {
+          "title": "Checkout and security",
+          "body": "Payment processing through Stripe can use necessary cookies or security storage during checkout. Stripe's own policy governs storage set by its hosted checkout pages."
+        },
+        {
+          "title": "Clearing or blocking cookies",
+          "body": "Your browser settings let you block or delete cookies. Blocking necessary cookies can stop sign-in and checkout from working, while anonymous photo editing still runs without an account."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Face Blur Cookie Policy",
+    "mainEntityOfPage": "https://face-blur.net/cookies/",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    }
+  }
+}

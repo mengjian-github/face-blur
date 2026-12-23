@@ -1,0 +1,232 @@
+{
+  "title": "Blur Face Online Free — No Upload Photo Editor | Face Blur",
+  "description": "Blur faces in photos free, right in your browser. Automatic face detection with manual review, full-resolution export, EXIF GPS removed. No upload, no sign-up.",
+  "h1": "Blur face online — free, no upload",
+  "heroText": "Face Blur covers faces in a photo automatically, then lets you review every one before you export. Drop in a JPG, PNG or WebP, check each detected face, unmask anyone you want to keep, and download a clean full-resolution copy. Everything runs on your device: the photo is never uploaded, no account is needed, and single-photo editing is free. [Try the sample photo](/) to see the editor before you use your own picture.",
+  "ctas": [
+    {
+      "label": "Blur faces now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "How to blur faces in photos",
+      "href": "/blur-faces-in-photos/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, all on this page. The whole pass takes most photos under a minute.",
+      "steps": [
+        {
+          "title": "Drop in your photo",
+          "body": "Drag a JPG, PNG or WebP onto the canvas, or pick one from your files. The picture opens at full resolution and stays on your device."
+        },
+        {
+          "title": "Faces are covered automatically",
+          "body": "A face detection model that ships with the page marks every face it finds and covers it with your chosen style. Nothing is sent anywhere to make this happen: the detector runs alongside the editor."
+        },
+        {
+          "title": "Review every face",
+          "body": "Step through each detected face. Unmask one you want to keep visible with a click, or add manual box areas over faces the detector missed and drag or resize them until the cover sits right."
+        },
+        {
+          "title": "Export the clean copy",
+          "body": "Download a flattened full-resolution image with the covers baked in. The original file is left untouched on your device."
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "title": "Export",
+      "body": "The download is a finished file, not a preview: full resolution, covers baked in, metadata gone.",
+      "items": [
+        {
+          "title": "Full-resolution PNG or JPEG",
+          "body": "Choose PNG for maximum quality or JPEG for a smaller file. The export keeps the photo's original dimensions, so nothing is downscaled."
+        },
+        {
+          "title": "EXIF GPS removal",
+          "body": "Every export is flattened: camera metadata, including GPS coordinates, is stripped out, so the published file carries no location trail."
+        },
+        {
+          "title": "Free small batches",
+          "body": "Add up to 5 photos per batch and download them together as one ZIP, at no cost. Larger reviewed batches are what the paid plans sell."
+        }
+      ]
+    },
+    {
+      "id": "local-privacy",
+      "title": "Your photo never leaves your device",
+      "body": "The editor, the detector and your picture all live in the browser tab. There is no upload step anywhere in the flow, and the page keeps working offline once it has loaded.",
+      "items": [
+        {
+          "title": "No biometrics, no identification",
+          "body": "The detector finds shapes that look like faces; it never identifies anyone and stores nothing about them. File names are not recorded either."
+        },
+        {
+          "title": "Read the details",
+          "body": "The [privacy policy](/privacy/) lists every category of data this site touches, which is short: your photo, your edits, and — only if you buy a plan — your account email and payment record."
+        }
+      ]
+    },
+    {
+      "id": "missed-faces",
+      "title": "Check before you publish",
+      "body": "No face anonymizer catches every face, and this one does not claim to. When the detector may have missed something, the page warns you before export, and a manual box is always one click away.",
+      "items": [
+        {
+          "title": "Missed face warning",
+          "body": "If a detection result looks uncertain — a small face, a profile, a crowd — the editor flags it so you give it a second look rather than trusting the first pass."
+        },
+        {
+          "title": "Strongest option: opaque mask",
+          "body": "For faces that must be unrecognizable, a solid opaque mask is stronger than blur or pixelation, and the export is flattened so no layer can be reversed."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who it is for",
+      "body": "Anyone who publishes photos of people and owes those people their privacy.",
+      "items": [
+        {
+          "title": "Event photographers",
+          "body": "Cover bystanders in every shot from a wedding, a street festival or a conference before delivery, and hand the client photos you have personally reviewed face by face."
+        },
+        {
+          "title": "Local journalists and school administrators",
+          "body": "Publish community photos with non-consenting people protected, and keep a per-photo review habit instead of hoping a single pass was enough."
+        },
+        {
+          "title": "Larger batches go paid",
+          "body": "Free covers single photos and batches of 5. If you process hundreds per week, the [Pro and Studio plans](/pricing/) add reviewed ZIP batches of 200 and 1000 photos."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Blur your first face now",
+      "body": "Drop a photo above, review what the detector covered, and download the clean copy. If you want the full method first, the step-by-step guide walks through it with examples."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Face Blur really free?",
+      "answer": "Yes. Single-photo editing is free with no account, and you can export batches of up to 5 photos as one ZIP at no cost. The paid plans exist for people who process larger batches — they add bigger reviewed ZIP exports, not features the free editor hides."
+    },
+    {
+      "question": "Can I blur faces in videos here?",
+      "answer": "Not yet. This site currently handles photos only. Video blurring with tracking is planned but will not be offered until it passes testing on tracking accuracy, manual timeline corrections and a playable export that keeps the audio track intact."
+    },
+    {
+      "question": "Does blurring guarantee a person cannot be identified?",
+      "answer": "No. Blur strength can be tuned, but no tool can promise absolute anonymity. For faces that must be unrecognizable, use the opaque mask style, review every face at full zoom, and rely on the missed face warning rather than the detector alone."
+    },
+    {
+      "question": "What should I do if a face was missed or a result looks wrong?",
+      "answer": "Add manual box areas over anything the detector skipped and re-export — manual coverage is always available. If you believe the tool itself produced a wrong result, the [support page](/support/) explains what to include when you write in: the photo's description, the faces involved and the result you expected."
+    },
+    {
+      "question": "Can I keep using it without internet?",
+      "answer": "Yes, after the page has loaded once. The editor and the face detector are bundled with the page, so an open tab keeps working on a plane, in the field or anywhere with no connection."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Face Blur",
+        "url": "https://face-blur.net/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free online face blur editor that runs entirely in your browser: automatic face detection with manual review, full-resolution PNG/JPEG export and EXIF GPS removal. Photos are never uploaded.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "24",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "24",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Face Blur really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Single-photo editing is free with no account, and you can export batches of up to 5 photos as one ZIP at no cost. The paid plans exist for people who process larger batches — they add bigger reviewed ZIP exports, not features the free editor hides."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I blur faces in videos here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not yet. This site currently handles photos only. Video blurring with tracking is planned but will not be offered until it passes testing on tracking accuracy, manual timeline corrections and a playable export that keeps the audio track intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does blurring guarantee a person cannot be identified?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Blur strength can be tuned, but no tool can promise absolute anonymity. For faces that must be unrecognizable, use the opaque mask style, review every face at full zoom, and rely on the missed face warning rather than the detector alone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I do if a face was missed or a result looks wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Add manual box areas over anything the detector skipped and re-export — manual coverage is always available. If you believe the tool itself produced a wrong result, the support page explains what to include when you write in: the photo's description, the faces involved and the result you expected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep using it without internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, after the page has loaded once. The editor and the face detector are bundled with the page, so an open tab keeps working on a plane, in the field or anywhere with no connection."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

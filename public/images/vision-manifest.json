@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-23T14:33:23.399Z",
+  "assets": {
+    "/images/sample-face.png": {
+      "path": "/images/sample-face.png",
+      "width": 1200,
+      "height": 1800,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A smiling adult woman with wavy brown hair wearing a green and white patterned shirt, standing against a white paneled wall.",
+      "subjectTags": [
+        "woman",
+        "portrait",
+        "smiling",
+        "shirt",
+        "studio",
+        "face"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-23T14:33:23.399Z",
+      "sourceEtag": "b35cf79729e28a63d80b92b25061f1e6"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-23T14:33:23.399Z"
+  }
+}

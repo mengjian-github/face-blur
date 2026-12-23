@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/sample-face.png",
+    "/images/vision-manifest.json",
+    "/images/entities/plan-batch-capacity.svg",
+    "/images/entities/plan-zip-export.svg",
+    "/images/entities/plan-intro-offer.svg",
+    "/images/entities/plan-yearly-option.svg"
+  ],
+  "missing": []
+}
