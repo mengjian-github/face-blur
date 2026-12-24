@@ -138,47 +138,6 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
     redraw();
   }, [redraw]);
 
-  // Build the downloadable PNG artifact for the current blurred render while
-  // the success surface is shown; revoke the previous blob URL first.
-  useEffect(() => {
-    if (phase !== "success") {
-      if (resultUrl) {
-        URL.revokeObjectURL(resultUrl);
-        setResultUrl("");
-        setResultBytes(0);
-      }
-      return;
-    }
-    const canvas = displayRef.current;
-    const img = imgRef.current;
-    if (!canvas || !img || !canvas.width || !canvas.height) return;
-    let created = "";
-    let cancelled = false;
-    try {
-      canvas.toBlob(
-        (blob) => {
-          if (cancelled || !blob) return;
-          created = URL.createObjectURL(blob);
-          setResultUrl((prev) => {
-            if (prev && prev !== created) URL.revokeObjectURL(prev);
-            return created;
-          });
-          setResultBytes(blob.size);
-        },
-        "image/png",
-      );
-    } catch {
-      /* no artifact: the toolbar export buttons still work */
-    }
-    // Only unmount-time cleanup runs here: revoking the previous URL inside
-    // setResultUrl above already prevents leaks between renders, and a
-    // resultUrl dep would re-run this effect (and re-revoke) forever.
-    return () => {
-      cancelled = true;
-      if (created) URL.revokeObjectURL(created);
-    };
-  }, [phase, masks, strength, showOriginal, redraw]);
-
   const detectFaces = useCallback(async (img: HTMLImageElement) => {
     // detect on a mid-size copy for speed, then map back to image coords
     const det = document.createElement("canvas");
@@ -485,6 +444,16 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
               <output htmlFor="fb-strength">{7 - strength}</output>
             </div>
           </div>
+          {resultUrl ? (
+            <img
+              className="tool-result-image"
+              data-tool-output="true"
+              src={resultUrl}
+              alt="Blurred photo preview"
+              width={displayRef.current?.width || undefined}
+              height={displayRef.current?.height || undefined}
+            />
+          ) : null}
           <div className="tool-bar">
             <button type="button" className="ss-primary" onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
             <button type="button" className="ss-secondary" onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
