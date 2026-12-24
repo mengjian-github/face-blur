@@ -375,7 +375,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     resultImgRef.current = imgRef.current;
-    resultMasksRef.current = masks.map((m, i) => [m.x, m.y, m.w, m.h, i]);
+    resultMasksRef.current = masks.flatMap((m, i) => [m.x, m.y, m.w, m.h, i]);
     const run = () => {
       if (!live) return;
       canvas.toBlob((blob) => {
