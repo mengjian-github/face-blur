@@ -332,14 +332,24 @@ async function handlePay(request, url, env) {
     if (!providerOrderId) return json({ status: "pending", tier: order.tier });
     const { status, data } = await stripeCall(env, `/checkout/sessions/${encodeURIComponent(providerOrderId)}`);
     if (status !== 200) return json({ status: "pending", tier: order.tier });
-    const paid = data.payment_status === "paid" || data.payment_status === "no_payment_required";
-    if (!paid || (data.metadata?.order_id && data.metadata.order_id !== orderId)) {
+    const tier = order.tier;
+    const expectedCents = TIER_PRICE[tier]?.[order.period] ?? (typeof order.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null);
+    const projectId = String(data.metadata?.shipsite_project_id ?? "");
+    if (
+      data.payment_status !== "paid" ||
+      (data.metadata?.order_id && data.metadata.order_id !== orderId) ||
+      (data.metadata?.tier && data.metadata.tier !== tier) ||
+      (data.metadata?.shipsite_tier_id && data.metadata.shipsite_tier_id !== tier) ||
+      (projectId && env.SHIPSITE_PROJECT_ID && projectId !== String(env.SHIPSITE_PROJECT_ID)) ||
+      String(data.currency ?? "").toLowerCase() !== "usd" ||
+      expectedCents === null ||
+      data.amount_total !== expectedCents
+    ) {
       return json({ status: "pending", tier: order.tier });
     }
-    const tier = data.metadata?.tier && TIER_LIMITS[data.metadata.tier] ? data.metadata.tier : order.tier;
-    await env.DB.prepare("UPDATE shipsite_orders SET status = ?, tier = ?, updated_at = ? WHERE id = ? AND status = ?")
-      .bind(tier, now(), orderId).run();
-    return json({ status: "paid", tier: tier === requestedTier ? tier : tier });
+    await env.DB.prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ? AND status = 'pending'")
+      .bind("active", now(), orderId).run();
+    return json({ status: "paid", tier: order.tier });
   }
 
   if (path === "/api/pay/webhook") {
@@ -374,15 +384,41 @@ async function handlePay(request, url, env) {
   return null;
 }
 
-let fulfilledTableReady;
+const fulfilledTableReady = new WeakMap();
+
 function ensureFulfilledTable(env) {
-  if (!fulfilledTableReady) {
-    fulfilledTableReady = env.DB
+  const db = env.DB;
+  if (!fulfilledTableReady.has(db)) {
+    const ready = db
       .prepare("CREATE TABLE IF NOT EXISTS shipsite_fulfilled_events (event_id TEXT PRIMARY KEY, kind TEXT, created_at INTEGER)")
       .run()
-      .catch(() => {});
+      .catch((error) => { fulfilledTableReady.delete(db); throw error; });
+    fulfilledTableReady.set(db, ready);
   }
-  return fulfilledTableReady;
+  return fulfilledTableReady.get(db);
+}
+
+async function alreadyFulfilled(env, key) {
+  const row = await env.DB
+    .prepare("SELECT event_id FROM shipsite_fulfilled_events WHERE event_id = ?")
+    .bind(key)
+    .first();
+  return Boolean(row?.event_id);
+}
+
+async function commitFulfilment(env, statements) {
+  if (!statements.length) return;
+  if (typeof env.DB.batch === "function") {
+    await env.DB.batch(statements);
+    return;
+  }
+  for (const statement of statements) await statement.run();
+}
+
+function dedupeStatement(env, key, kind) {
+  return env.DB
+    .prepare("INSERT INTO shipsite_fulfilled_events (event_id, kind, created_at) VALUES (?, ?, ?) ON CONFLICT(event_id) DO NOTHING")
+    .bind(key, kind, now());
 }
 
 // Receives an ALREADY VERIFIED Stripe event (webhook or relay). No signature
@@ -393,74 +429,116 @@ export async function fulfillStripeEvent(event, env) {
   const object = event?.data?.object ?? {};
   const eventId = String(event?.id ?? "");
   const livemode = event?.livemode === true;
-  if (!env.DB) return { received: true };
+  if (!env.DB) throw new Error("fulfillment_db_missing");
 
   await ensureFulfilledTable(env);
-
-  if (eventId) {
-    const fresh = await env.DB
-      .prepare("INSERT INTO shipsite_fulfilled_events (event_id, kind, created_at) VALUES (?, ?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id")
-      .bind(eventId, type, now())
-      .first()
-      .catch(() => ({ event_id: eventId }));
-    if (!fresh) return { received: true, duplicate: true };
+  if (eventId && await alreadyFulfilled(env, eventId)) {
+    return { received: true, duplicate: true };
   }
 
-  if (type === "checkout.session.completed" && object.id) {
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
+    // Only a settled payment grants a plan. Unpaid sessions (including async
+    // methods still processing) are acknowledged without granting anything.
+    if (object.payment_status !== "paid") {
+      return { received: true, skipped: "payment_not_paid" };
+    }
+    const sessionId = typeof object.id === "string" ? object.id : "";
     const metadata = object.metadata ?? {};
-    const projectId = String(metadata.shipsite_project_id ?? metadata.shipsite_project_id ?? "");
-    if (projectId && env.SHIPSITE_PROJECT_ID && projectId !== env.SHIPSITE_PROJECT_ID) {
-      return { received: true, skipped: "other_project" };
+    if (!sessionId) return { received: true, skipped: "missing_session_id" };
+
+    // The durable local order id is required; never fall back to the Stripe id
+    // or synthesize an order from an unverified webhook payload.
+    const orderRef = metadata.order_id ?? metadata.shipsite_order_id ?? metadata.shipsite_local_order ?? object.client_reference_id;
+    const orderId = typeof orderRef === "string" ? orderRef.trim() : "";
+    if (!orderId || (object.client_reference_id && String(object.client_reference_id) !== orderId)) {
+      return { received: true, skipped: "missing_local_order" };
     }
-    const tier = [metadata.shipsite_tier_id, metadata.tier].find((t) => t && TIER_LIMITS[t]) ?? null;
-    const orderId = String(metadata.order_id ?? object.id);
-    const existing = await env.DB.prepare("SELECT id, status, user_key FROM shipsite_orders WHERE id = ?").bind(orderId).first();
-    if (existing) {
-      if (existing.status !== "active") {
-        await env.DB.prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ?").bind("active", now(), orderId).run();
-      }
-    } else {
-      const email = object.customer_details?.email ?? object.customer_email ?? null;
-      const amountUsd = typeof object.amount_total === "number" ? object.amount_total / 100 : null;
-      await env.DB
-        .prepare("INSERT OR IGNORE INTO shipsite_orders (id, user_key, email, tier, period, mode, provider, provider_order_id, status, amount_usd, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-        .bind(orderId, email ? `email:${email}` : null, email, tier ?? "free", metadata.period ?? "monthly", livemode ? "live" : "test", "stripe", object.id, "active", amountUsd, now(), now())
-        .run();
+
+    const order = await env.DB.prepare("SELECT * FROM shipsite_orders WHERE id = ?").bind(orderId).first();
+    if (!order) return { received: true, skipped: "unknown_order" };
+
+    const projectId = String(metadata.shipsite_project_id ?? "");
+    if (!projectId || (env.SHIPSITE_PROJECT_ID && projectId !== String(env.SHIPSITE_PROJECT_ID))) {
+      return { received: true, skipped: "project_mismatch" };
     }
+    const expectedMode = livemode ? "live" : "test";
+    if ((order.mode && order.mode !== expectedMode) || (order.provider && order.provider !== "stripe")) {
+      return { received: true, skipped: "mode_mismatch" };
+    }
+    if (order.provider_order_id && order.provider_order_id !== sessionId) {
+      return { received: true, skipped: "session_mismatch" };
+    }
+    if (order.status !== "pending" && order.status !== "active") {
+      // Never reactivate refunded or canceled historical orders.
+      return { received: true, skipped: "order_not_payable" };
+    }
+
+    const tier = String(order.tier ?? "");
+    const expectedCents = TIER_PRICE[tier]?.[order.period] ?? (typeof order.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null);
+    const tierTags = [metadata.tier, metadata.shipsite_tier_id].filter((value) => value != null && String(value) !== "");
+    const tierMatches = TIER_LIMITS[tier] && tier !== "free" && tierTags.every((value) => String(value) === tier);
+    if (!tierMatches || (metadata.period && metadata.period !== order.period)) {
+      return { received: true, skipped: "tier_mismatch" };
+    }
+    if (expectedCents === null || object.amount_total !== expectedCents || String(object.currency ?? "").toLowerCase() !== "usd") {
+      return { received: true, skipped: "amount_or_currency_mismatch" };
+    }
+
+    // Buyer binding: signed-in orders carry the buyer's account email and key.
+    const buyerEmail = object.customer_details?.email ?? object.customer_email ?? null;
+    if (order.email && (!buyerEmail || String(buyerEmail).toLowerCase() !== String(order.email).toLowerCase())) {
+      return { received: true, skipped: "buyer_mismatch" };
+    }
+    if (order.user_key && metadata.user_key && String(metadata.user_key) !== String(order.user_key)) {
+      return { received: true, skipped: "buyer_mismatch" };
+    }
+
+    const statements = [];
+    if (order.status !== "active" || order.provider_order_id !== sessionId) {
+      statements.push(
+        env.DB
+          .prepare("UPDATE shipsite_orders SET status = ?, provider_order_id = COALESCE(provider_order_id, ?), updated_at = ? WHERE id = ? AND status IN ('pending', 'active')")
+          .bind("active", sessionId, now(), orderId)
+      );
+    }
+    if (eventId) statements.push(dedupeStatement(env, eventId, type));
+    await commitFulfilment(env, statements);
+    return { received: true, order_id: orderId };
   }
 
+  const statements = [];
   if (type === "customer.subscription.deleted" && object.id) {
-    await env.DB
-      .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE provider_order_id = ? AND status = ?")
-      .bind("canceled", now(), object.id, "active")
-      .run();
-    await env.DB
-      .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ? AND status = ?")
-      .bind("canceled", now(), object.id, "active")
-      .run();
+    statements.push(
+      env.DB
+        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE provider_order_id = ? AND status = ?")
+        .bind("canceled", now(), object.id, "active"),
+      env.DB
+        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ? AND status = ?")
+        .bind("canceled", now(), object.id, "active")
+    );
   }
 
   if (type === "charge.refunded" && object.id) {
     const refundId = String(object.refunds?.data?.[0]?.id ?? object.id);
-    const freshRefund = await env.DB
-      .prepare("INSERT INTO shipsite_fulfilled_events (event_id, kind, created_at) VALUES (?, ?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id")
-      .bind(`refund:${refundId}`, "charge.refunded", now())
-      .first()
-      .catch(() => ({ event_id: refundId }));
-    if (freshRefund) {
-      const refundedAt = now();
-      const paymentRef = object.payment_intent ?? object.id;
-      await env.DB
-        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE provider_order_id = ?")
-        .bind("refunded", refundedAt, paymentRef)
-        .run();
-      await env.DB
-        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ?")
-        .bind("refunded", refundedAt, paymentRef)
-        .run();
+    if (await alreadyFulfilled(env, `refund:${refundId}`)) {
+      if (eventId) await commitFulfilment(env, [dedupeStatement(env, eventId, type)]);
+      return { received: true, duplicate: true };
     }
+    const refundedAt = now();
+    const paymentRef = object.payment_intent ?? object.id;
+    statements.push(
+      env.DB
+        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE provider_order_id = ?")
+        .bind("refunded", refundedAt, paymentRef),
+      env.DB
+        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ?")
+        .bind("refunded", refundedAt, paymentRef),
+      dedupeStatement(env, `refund:${refundId}`, "charge.refunded")
+    );
   }
 
+  if (eventId) statements.push(dedupeStatement(env, eventId, type));
+  await commitFulfilment(env, statements);
   return { received: true };
 }
 

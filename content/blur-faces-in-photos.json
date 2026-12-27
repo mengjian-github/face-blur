@@ -42,7 +42,7 @@
     {
       "id": "missed-face-check",
       "title": "Catch missed faces before sharing",
-      "body": "Automatic detection can miss a face turned sideways, hidden by glasses or a hand, or standing far back in a crowd. A missed face warning helps you pause, but only a deliberate visual check catches every odd angle.",
+      "body": "Automatic tools that blur faces in photos can still miss a face turned sideways, hidden by glasses or a hand, or standing far back in a crowd. A missed face warning helps you pause, but only a deliberate visual check catches every odd angle.",
       "items": [
         {
           "title": "Scan from edges to center",
@@ -103,11 +103,30 @@
       "items": [
         {
           "title": "Local video blur",
-          "body": "For a clip, the editor tracks faces through the sequence and lets you make manual corrections along the timeline. Export produces a playable file and keeps audio only when that track can be verified."
+          "body": "Not yet. This site currently handles photos only and does not export blurred video with audio. To blur a still moment from a clip, export a frame as a JPG or PNG on your device first, then open that image here and mask faces as you would in any photo."
         },
         {
           "title": "Check the last frame",
-          "body": "In video, a person turning toward the camera at the end can slip past earlier tracking. Scrub through entrances, exits, and quick turns, and add manual corrections wherever coverage drifts. For playback or export trouble, visit [Face Blur support](/support/)."
+          "body": "If you export several frames from a moving scene to work through in a multi-photo batch, someone turning toward the camera or stepping into view late may appear clearly in only some frames. Review each still on its own instead of assuming coverage carries across frames. For export trouble, visit [Face Blur support](/support/)."
+        }
+      ]
+    },
+    {
+      "id": "real-world-checklist",
+      "title": "Real-world checklist before you share",
+      "body": "Use this quick pass on every picture before it leaves your device, whether you are sharing a family snapshot or a crowd scene.",
+      "items": [
+        {
+          "title": "Group and event sweep",
+          "body": "Check the whole frame edge to edge, starting with corners, borders, and the back row where partial or turned faces slip past detection. Toggle the original view briefly to confirm every intended person is covered and only the people you deliberately unmasked remain visible."
+        },
+        {
+          "title": "Background details: mirrors, screens, badges, and signs",
+          "body": "Scan mirrors, windows, television and phone screens, posters, name badges, school logos, and street signs for clues that identify someone without showing their face directly. Add a manual box with an opaque or strong mask over any detail that still gives a person away."
+        },
+        {
+          "title": "Full-resolution export review",
+          "body": "Save a flattened PNG or JPEG, which also strips EXIF location data, and open the exported file at full resolution or 100% zoom. Confirm masks are baked into the pixels and nothing reads through the blur, and store the untouched master copy separately from the copy you share."
         }
       ]
     }

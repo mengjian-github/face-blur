@@ -145,6 +145,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       if (file.size > MAX_INPUT_BYTES) {
         setError(ui["tool.errorSize"]);
         setPhase("error");
+        setScanning(false);
         return;
       }
       const url = URL.createObjectURL(file);
@@ -178,6 +179,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       if (request.current !== id) return;
       setError(ui["tool.errorDecode"]);
       setPhase("error");
+      setScanning(false);
     }
   }, [detectFaces, ui]);
 
@@ -281,37 +283,43 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
     }
   }, [phase, masks, strength, showOriginal]);
 
-  const exportAs = (mime: "image/png" | "image/jpeg") => {
-    if (phase !== "success") return;
-    if (!masked.current && imgRef.current && masks.length) {
-      try {
-        masked.current = redacted(imgRef.current, masks, strength);
-      } catch {
-        masked.current = null;
-      }
-    }
-    const out = masked.current;
-    if (phase !== "success" || scanning || !out || !masks.length || dragStart.current) return;
-    const ext = mime === "image/png" ? "png" : "jpg";
-    const base = fileName.replace(/\.[^.]+$/, "") || "photo";
-    const fail = () => {
-      setError(ui["tool.errorMemory"]);
-      setPhase("error");
-    };
+  const exportAs = async (mime: "image/png" | "image/jpeg") => {
     try {
-      out.toBlob(blob => {
-        if (out !== masked.current) return;
-        if (!blob) return fail();
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
+      let fresh: HTMLCanvasElement | null = null;
+      if (imgRef.current && masks.length) {
+        try {
+          fresh = redacted(imgRef.current, masks, strength);
+        } catch {
+          fresh = null;
+        }
+      }
+      const out = fresh ?? masked.current;
+      if (phase !== "success" || !out || !masks.length) return;
+      const ext = mime === "image/png" ? "png" : "jpg";
+      const base = fileName.replace(/\.[^.]+$/, "") || "photo";
+      setError("");
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        out.toBlob((result) => {
+          if (result) resolve(result);
+          else reject(new Error("export encoding failed"));
+        }, mime, mime === "image/jpeg" ? 0.92 : undefined);
+      });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      try {
+        link.href = url;
         link.download = base + "-face-blur-export." + ext;
         document.body.appendChild(link);
         link.click();
         link.remove();
-        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-        setExported(ui["tool.exported"]);
-      }, mime, mime === "image/jpeg" ? 0.92 : undefined);
-    } catch { fail(); }
+      } finally {
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      setExported(ui["tool.exported"]);
+    } catch {
+      // Keep the file, masks, last result and phase so retry in place works immediately.
+      setError("Export could not finish. Your photo and masks are still here — check your browser's download permission and click download again.");
+    }
   };
 
   return (
@@ -406,8 +414,8 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
             </div>
           )}
           <div className="tool-bar">
-            <button type="button" className="ss-primary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
-            <button type="button" className="ss-secondary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
+            <button type="button" className="ss-primary" disabled={!masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
+            <button type="button" className="ss-secondary" disabled={!masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
             <button type="button" className="quiet-link" onClick={() => { ++request.current; setScanning(false); masked.current = null; dragStart.current = null; setPhase("idle"); setMasks([]); setError(""); setStatus(""); setExported(""); imgRef.current = null; }}>
               {ui["tool.startOver"]}
             </button>
@@ -418,7 +426,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
         </>
       )}
 
-      {phase === "error" && <p className="state-note error" role="alert">{error}</p>}
+      {(phase === "error" || error) && <p className="state-note error" role="alert">{error}</p>}
       <p className="state-note" style={{ color: "var(--text-muted)", fontWeight: 400 }}>{ui["tool.privacyLine"]}</p>
     </div>
   );
