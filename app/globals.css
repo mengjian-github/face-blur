@@ -421,3 +421,12 @@ html body { background: var(--surface); color: var(--text); }
   color: var(--text-muted);
   font-size: 15px;
 }
+
+/* The plan list fits the page. Only the comparison table may scroll. */
+main#main > .shell.doc:has(.plan-card) { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; }
+main#main > .shell.doc .table-wrap { max-inline-size: 100%; overflow-x: auto; }
+main#main > .shell.doc .table-wrap > table.compare { display: table; max-inline-size: none; min-inline-size: 30rem; overflow: visible; }
+
+main#main > .shell.doc .plan-card.featured { position: relative; }
+main#main > .shell.doc .plan-flag { position: absolute; inset-block-start: 0; inset-inline-end: 20px; transform: translateY(-50%); margin: 0; }
+main#main .plans-wrap[data-period="year"] .plan-set.plans-grid[data-period="year"] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }

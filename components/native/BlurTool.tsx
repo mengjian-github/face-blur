@@ -89,6 +89,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   const [status, setStatus] = useState("");
   const [progress, setProgress] = useState(0);
   const [masks, setMasks] = useState<Mask[]>([]);
+  const [scanning, setScanning] = useState(false);
   const [showOriginal, setShowOriginal] = useState(false);
   const [strength, setStrength] = useState(3);
   const [fileName, setFileName] = useState("");
@@ -132,6 +133,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
     masked.current = null;
     imgRef.current = null;
     setError("");
+    setScanning(true);
     setStatus(ui["tool.workingDetail"]);
     setPhase("working");
     setProgress(8);
@@ -157,12 +159,21 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       imgRef.current = img;
       setProgress(100);
       setPhase("success");
-      setStatus(formatFaces(ui, 0));
-      // Manual editing remains available while detection runs.
-      const found = await detectFaces(img).catch(() => []);
+      // A visitor can add or remove boxes while the local detector is working.
+      // Merge with the live list in drawing order, never a snapshot from file load.
+      // A stalled local model must not strand a manual edit. A late answer cannot change the export.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const found = await Promise.race([
+        detectFaces(img).catch(() => null),
+        new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 30_000); }),
+      ]).finally(() => clearTimeout(timer));
       if (request.current !== id) return;
-      setMasks(found);
-      setStatus(formatFaces(ui, found.length));
+      if (found?.length) {
+        masked.current = null;
+        setMasks(current => current.concat(found));
+      }
+      setStatus(found ? "" : ui["tool.drawHint"]);
+      setScanning(false);
     } catch {
       if (request.current !== id) return;
       setError(ui["tool.errorDecode"]);
@@ -208,7 +219,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       y: fraction((e.clientY - r.top) / r.height) * img.naturalHeight,
     };
   };
-  const changeMasks = (updated: Mask[]) => {
+  const changeMasks = (updated: (current: Mask[]) => Mask[]) => {
     masked.current = null;
     setMasks(updated);
     setShowOriginal(false);
@@ -233,7 +244,8 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
     const w = Math.abs(end.x - start.x);
     const h = Math.abs(end.y - start.y);
     if (w < 2 || h < 2) return;
-    changeMasks([...masks, padMask({ x, y, w, h, manual: true }, img.naturalWidth, img.naturalHeight)]);
+    const drawn = padMask({ x, y, w, h, manual: true }, img.naturalWidth, img.naturalHeight);
+    changeMasks(current => current.concat(drawn));
   };
 
   useEffect(() => {
@@ -279,7 +291,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       }
     }
     const out = masked.current;
-    if (phase !== "success" || !out || !masks.length || dragStart.current) return;
+    if (phase !== "success" || scanning || !out || !masks.length || dragStart.current) return;
     const ext = mime === "image/png" ? "png" : "jpg";
     const base = fileName.replace(/\.[^.]+$/, "") || "photo";
     const fail = () => {
@@ -363,7 +375,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
         <>
           <div className="tool-bar">
             <span className="state-note ok" style={{ margin: 0 }} role="status">
-              {masks.length === 0 ? ui["tool.noFaces"] : `${formatFaces(ui, masks.length)} — ${ui["tool.facesFoundHint"]}`}
+              {scanning ? ui["tool.working"] : masks.length === 0 ? (status || ui["tool.noFaces"]) : `${formatFaces(ui, masks.length)} — ${ui["tool.facesFoundHint"]}`}
             </span>
             <span className="spacer" />
             <div className="segmented" role="group" aria-label={ui["tool.reviewTitle"]}>
@@ -386,17 +398,17 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
           </div>
           {masks.length > 0 && (
             <div className="tool-bar" style={{ flexWrap: "wrap" }}>
-              {masks.map((_, i) => (
-                <button type="button" className="quiet-link" key={i} onClick={() => changeMasks(masks.filter((_, j) => i !== j))}>
+              {masks.map((mask, i) => (
+                <button type="button" className="quiet-link" key={i} onClick={() => changeMasks(current => current.filter(item => item !== mask))}>
                   {ui["tool.deleteMask"]} {i + 1}
                 </button>
               ))}
             </div>
           )}
           <div className="tool-bar">
-            <button type="button" className="ss-primary" disabled={!masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
-            <button type="button" className="ss-secondary" disabled={!masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
-            <button type="button" className="quiet-link" onClick={() => { ++request.current; masked.current = null; dragStart.current = null; setPhase("idle"); setMasks([]); setError(""); setStatus(""); setExported(""); imgRef.current = null; }}>
+            <button type="button" className="ss-primary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
+            <button type="button" className="ss-secondary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
+            <button type="button" className="quiet-link" onClick={() => { ++request.current; setScanning(false); masked.current = null; dragStart.current = null; setPhase("idle"); setMasks([]); setError(""); setStatus(""); setExported(""); imgRef.current = null; }}>
               {ui["tool.startOver"]}
             </button>
             <span className="spacer" />
