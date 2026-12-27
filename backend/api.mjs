@@ -53,6 +53,34 @@ async function readSession(request, env) {
   } catch { return null; }
 }
 
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// A platform session row: id, token_hash = SHA-256 hex of the shipsite_session
+// cookie token, user_sub, user_email, expires_at (ISO). Unexpired rows only.
+async function readShipsiteSession(request, env) {
+  const token = parseCookies(request)["shipsite_session"];
+  if (!token || !env.DB) return null;
+  try {
+    return await env.DB.prepare(
+      "SELECT id, user_sub, user_email FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?"
+    ).bind(await sha256Hex(token), new Date().toISOString()).first() ?? null;
+  } catch { return null; }
+}
+
+async function tierForSession(env, { email, userKey }) {
+  if (!env.DB) return { tier: "free", subscription: false };
+  try {
+    const row = await env.DB.prepare(
+      "SELECT tier FROM shipsite_orders WHERE (user_key = ? OR email = ?) AND status = 'active' ORDER BY created_at DESC LIMIT 1"
+    ).bind(userKey ?? "", email ?? "").first();
+    const tier = row?.tier && TIER_LIMITS[row.tier] ? row.tier : "free";
+    return { tier, subscription: tier !== "free" };
+  } catch { return { tier: "free", subscription: false }; }
+}
+
 function sessionCookie(id, maxAgeSeconds) {
   const parts = [`${SESSION_COOKIE}=${id}`, "Path=/", "HttpOnly", "Secure", "SameSite=Lax", `Max-Age=${maxAgeSeconds}`];
   return parts.join("; ");
@@ -154,18 +182,61 @@ async function handleAuth(request, url, env) {
   }
 
   if (path === "/api/auth/me") {
-    const session = await readSession(request, env);
-    return json(session
-      ? { signed_in: true, email: session.email }
-      : { signed_in: false, email: null });
+    // Platform sessions first (shipsite_sessions, written by lib/shipsite-auth.mjs),
+    // then the site's own legacy fb_session sessions — both stay valid.
+    const platform = await readShipsiteSession(request, env);
+    if (platform) {
+      const { tier, subscription } = await tierForSession(env, {
+        email: platform.user_email, userKey: platform.user_sub ? `google:${platform.user_sub}` : null,
+      });
+      return json({
+        signedIn: true,
+        user: { email: platform.user_email ?? null, name: platform.user_email ? String(platform.user_email).split("@")[0] : null, picture: null },
+        plan: tier,
+        subscription,
+      }, 200, { "Cache-Control": "no-store" });
+    }
+    const legacy = await readSession(request, env);
+    if (legacy) {
+      const { tier, subscription } = await tierForSession(env, { email: legacy.email, userKey: legacy.user_key });
+      return json({
+        signedIn: true,
+        user: { email: legacy.email ?? null, name: legacy.email ? String(legacy.email).split("@")[0] : null, picture: null },
+        plan: tier,
+        subscription,
+      }, 200, { "Cache-Control": "no-store" });
+    }
+    return json({ signedIn: false }, 401, { "Cache-Control": "no-store" });
   }
 
   if (path === "/api/auth/logout") {
-    const id = parseCookies(request)[SESSION_COOKIE];
-    if (id && env.DB) {
-      try { await env.DB.prepare("DELETE FROM shipsite_auth_sessions WHERE id = ?").bind(id).run(); } catch {}
+    // Delete whichever session row matches the cookies present, clear both
+    // platform cookies, then 303 to / for a browser or JSON for fetch.
+    const token = parseCookies(request)["shipsite_session"];
+    const legacyId = parseCookies(request)[SESSION_COOKIE];
+    if (env.DB) {
+      if (token) {
+        try {
+          const tokenHash = await sha256Hex(token);
+          await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(tokenHash).run();
+        } catch {}
+      }
+      if (legacyId) {
+        try { await env.DB.prepare("DELETE FROM shipsite_auth_sessions WHERE id = ?").bind(legacyId).run(); } catch {}
+      }
     }
-    return json({ signed_out: true }, 200, { "Set-Cookie": sessionCookie("", 0) });
+    const clear = [
+      "shipsite_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0",
+    ];
+    if (wantsBrowser(request)) {
+      const res = new Response(null, { status: 303, headers: { Location: `${url.origin}/` } });
+      for (const c of clear) res.headers.append("Set-Cookie", c);
+      return res;
+    }
+    const res = json({ signedOut: true }, 200, { "Cache-Control": "no-store" });
+    for (const c of clear) res.headers.append("Set-Cookie", c);
+    return res;
   }
 
   return null;
@@ -226,6 +297,14 @@ async function handlePay(request, url, env) {
       "metadata[order_id]": orderId,
       "metadata[tier]": spec.tier,
       "metadata[period]": period,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+      "metadata[shipsite_tier_id]": spec.tier,
+      "subscription_data[metadata][order_id]": orderId,
+      "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+      "subscription_data[metadata][shipsite_tier_id]": spec.tier,
+      "payment_intent_data[metadata][order_id]": orderId,
+      "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+      "payment_intent_data[metadata][shipsite_tier_id]": spec.tier,
       success_url: `${url.origin}/api/pay/return?order_id=${orderId}&plan=${spec.tier}`,
       cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
     };
@@ -258,7 +337,7 @@ async function handlePay(request, url, env) {
       return json({ status: "pending", tier: order.tier });
     }
     const tier = data.metadata?.tier && TIER_LIMITS[data.metadata.tier] ? data.metadata.tier : order.tier;
-    await env.DB.prepare("UPDATE shipsite_orders SET status = 'active', tier = ?, updated_at = ? WHERE id = ? AND status = 'pending'")
+    await env.DB.prepare("UPDATE shipsite_orders SET status = ?, tier = ?, updated_at = ? WHERE id = ? AND status = ?")
       .bind(tier, now(), orderId).run();
     return json({ status: "paid", tier: tier === requestedTier ? tier : tier });
   }
@@ -270,26 +349,12 @@ async function handlePay(request, url, env) {
     if (!okSig) return json({ received: false, error: "bad_signature" }, 400);
     let event;
     try { event = JSON.parse(raw); } catch { return json({ received: false, error: "bad_payload" }, 400); }
-    const type = String(event?.type ?? "");
-    const object = event?.data?.object ?? {};
-    if (env.DB && type === "checkout.session.completed" && object.id) {
-      const orderId = object.client_reference_id ?? object.metadata?.order_id ?? "";
-      if (orderId) {
-        const tier = object.metadata?.tier && TIER_LIMITS[object.metadata.tier] ? object.metadata.tier : null;
-        if (tier) {
-          await env.DB.prepare(
-            "INSERT INTO shipsite_orders (id, tier, period, mode, provider, provider_order_id, amount_usd, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'stripe', ?, ?, 'active', ?, ?) ON CONFLICT(id) DO UPDATE SET status = 'active', updated_at = excluded.updated_at"
-          ).bind(orderId, tier, object.metadata?.period ?? "monthly",
-            String(env.PAYMENT_SECRET_KEY ?? "").startsWith("sk_live_") ? "live" : "test", object.id,
-            (object.amount_total ?? 0) / 100, now(), now()).run();
-        }
-      }
+    try {
+      await fulfillStripeEvent(event, env);
+      return json({ received: true });
+    } catch {
+      return json({ received: false, error: "fulfillment_failed" }, 500);
     }
-    if (env.DB && type === "customer.subscription.deleted" && object.id) {
-      await env.DB.prepare("UPDATE shipsite_orders SET status = 'canceled', updated_at = ? WHERE provider_order_id = ? AND status = 'active'")
-        .bind(now(), object.id).run();
-    }
-    return json({ received: true });
   }
 
   if (path === "/api/pay/portal") {
@@ -307,6 +372,96 @@ async function handlePay(request, url, env) {
   }
 
   return null;
+}
+
+let fulfilledTableReady;
+function ensureFulfilledTable(env) {
+  if (!fulfilledTableReady) {
+    fulfilledTableReady = env.DB
+      .prepare("CREATE TABLE IF NOT EXISTS shipsite_fulfilled_events (event_id TEXT PRIMARY KEY, kind TEXT, created_at INTEGER)")
+      .run()
+      .catch(() => {});
+  }
+  return fulfilledTableReady;
+}
+
+// Receives an ALREADY VERIFIED Stripe event (webhook or relay). No signature
+// check here. Dedupes by Stripe event id across both paths, and refunds also
+// by refund id. Returns { received: true } only after DB writes commit.
+export async function fulfillStripeEvent(event, env) {
+  const type = String(event?.type ?? "");
+  const object = event?.data?.object ?? {};
+  const eventId = String(event?.id ?? "");
+  const livemode = event?.livemode === true;
+  if (!env.DB) return { received: true };
+
+  await ensureFulfilledTable(env);
+
+  if (eventId) {
+    const fresh = await env.DB
+      .prepare("INSERT INTO shipsite_fulfilled_events (event_id, kind, created_at) VALUES (?, ?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id")
+      .bind(eventId, type, now())
+      .first()
+      .catch(() => ({ event_id: eventId }));
+    if (!fresh) return { received: true, duplicate: true };
+  }
+
+  if (type === "checkout.session.completed" && object.id) {
+    const metadata = object.metadata ?? {};
+    const projectId = String(metadata.shipsite_project_id ?? metadata.shipsite_project_id ?? "");
+    if (projectId && env.SHIPSITE_PROJECT_ID && projectId !== env.SHIPSITE_PROJECT_ID) {
+      return { received: true, skipped: "other_project" };
+    }
+    const tier = [metadata.shipsite_tier_id, metadata.tier].find((t) => t && TIER_LIMITS[t]) ?? null;
+    const orderId = String(metadata.order_id ?? object.id);
+    const existing = await env.DB.prepare("SELECT id, status, user_key FROM shipsite_orders WHERE id = ?").bind(orderId).first();
+    if (existing) {
+      if (existing.status !== "active") {
+        await env.DB.prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ?").bind("active", now(), orderId).run();
+      }
+    } else {
+      const email = object.customer_details?.email ?? object.customer_email ?? null;
+      const amountUsd = typeof object.amount_total === "number" ? object.amount_total / 100 : null;
+      await env.DB
+        .prepare("INSERT OR IGNORE INTO shipsite_orders (id, user_key, email, tier, period, mode, provider, provider_order_id, status, amount_usd, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(orderId, email ? `email:${email}` : null, email, tier ?? "free", metadata.period ?? "monthly", livemode ? "live" : "test", "stripe", object.id, "active", amountUsd, now(), now())
+        .run();
+    }
+  }
+
+  if (type === "customer.subscription.deleted" && object.id) {
+    await env.DB
+      .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE provider_order_id = ? AND status = ?")
+      .bind("canceled", now(), object.id, "active")
+      .run();
+    await env.DB
+      .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ? AND status = ?")
+      .bind("canceled", now(), object.id, "active")
+      .run();
+  }
+
+  if (type === "charge.refunded" && object.id) {
+    const refundId = String(object.refunds?.data?.[0]?.id ?? object.id);
+    const freshRefund = await env.DB
+      .prepare("INSERT INTO shipsite_fulfilled_events (event_id, kind, created_at) VALUES (?, ?, ?) ON CONFLICT(event_id) DO NOTHING RETURNING event_id")
+      .bind(`refund:${refundId}`, "charge.refunded", now())
+      .first()
+      .catch(() => ({ event_id: refundId }));
+    if (freshRefund) {
+      const refundedAt = now();
+      const paymentRef = object.payment_intent ?? object.id;
+      await env.DB
+        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE provider_order_id = ?")
+        .bind("refunded", refundedAt, paymentRef)
+        .run();
+      await env.DB
+        .prepare("UPDATE shipsite_orders SET status = ?, updated_at = ? WHERE id = ?")
+        .bind("refunded", refundedAt, paymentRef)
+        .run();
+    }
+  }
+
+  return { received: true };
 }
 
 async function handleContact(request, url, env) {

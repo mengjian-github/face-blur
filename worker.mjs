@@ -20,7 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 const cspManifestCache = new WeakMap();
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -205,6 +207,15 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     const apiPath = new URL(request.url).pathname;
     if (apiPath.startsWith("/api/")) {
+      // Platform sign-in broker and payment relay mounts run before the
+      // site's own /api handlers (owner-accounts.md). They return null on
+      // paths they do not own or when their provider is not configured, so
+      // /api/auth/me, /api/auth/logout and /api/pay/webhook still reach the
+      // site's own handlers below.
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return authResponse;
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (relayResponse) return relayResponse;
       const apiResponse = await handleApi(request, env, ctx);
       const apiHeaders = new Headers(apiResponse.headers);
       apiHeaders.set("X-Content-Type-Options", "nosniff");
