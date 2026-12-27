@@ -1,0 +1,91 @@
+{
+  "title": "Face Blur Support — Photo Blur Help and Troubleshooting",
+  "description": "Get Face Blur support for missed detections, manual masks, exports, browser problems and plan questions, with the details needed to solve them.",
+  "h1": "Face Blur support and help",
+  "heroText": "Face Blur support starts with a few quick checks below. If they do not solve the problem, write through the [contact form](/contact/) with the file format, browser and result you saw so the issue can be reproduced.",
+  "ctas": [
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Read the step-by-step guide",
+      "href": "/blur-faces-in-photos/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "faces-and-masks",
+      "title": "Faces and masks",
+      "body": "Automatic detection covers most clear frontal faces, but lighting, pose and resolution affect what it finds.",
+      "items": [
+        {
+          "title": "A face was missed",
+          "body": "Use the missed face warning as a prompt to inspect the image closely, then draw a manual box over any uncovered face before exporting."
+        },
+        {
+          "title": "A face was unmasked by mistake",
+          "body": "Undo your last edit or cover the area again. You can move, resize or remove a box when its outline sits on the wrong person."
+        },
+        {
+          "title": "Choose the right finish",
+          "body": "Blur softens detail, pixelation breaks it into blocks and an opaque mask replaces the area with a solid shape. Pick the style that suits the image and check the result at full size."
+        }
+      ]
+    },
+    {
+      "id": "browser-and-export",
+      "title": "Browser and export",
+      "body": "Most failures come from file compatibility, memory limits or browser permissions rather than the photo itself.",
+      "steps": [
+        {
+          "title": "Confirm the input",
+          "body": "Use a JPG, PNG or WebP photo. If a phone image uses another format, convert a copy first and try that copy in the editor."
+        },
+        {
+          "title": "Try a smaller batch",
+          "body": "Large batches use device memory. Close other tabs, reload the page and start with a few images to see whether the whole batch is too heavy for the browser."
+        },
+        {
+          "title": "Inspect the saved file",
+          "body": "Open the downloaded PNG or JPEG outside the editor and check its dimensions, covered areas and orientation. A small [guide to blur faces in photos](/blur-faces-in-photos/) also walks through a clean export."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-billing",
+      "title": "Accounts and billing",
+      "body": "Anonymous photo editing works without sign-in. Billing questions concern your subscription or payment, not your private source photos.",
+      "items": [
+        {
+          "title": "Free editing questions",
+          "body": "The face blur free core supports anonymous JPG, PNG and WebP editing. Larger reviewed batches belong to paid plans, which you can compare on the [pricing page](/pricing/)."
+        },
+        {
+          "title": "Subscription help",
+          "body": "For a charge or plan change, include the plan name, charge date and receipt reference. Never send your card number or account password."
+        },
+        {
+          "title": "What support cannot do",
+          "body": "Support cannot recover a photo left only on your device, identify people in an image or promise that a viewer will never recognise someone."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Face Blur support and help",
+    "mainEntityOfPage": "https://face-blur.net/support/",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    }
+  }
+}

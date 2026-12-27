@@ -1,0 +1,159 @@
+{
+  "title": "Blur Faces in Photos — Free Local Editor | Face Blur",
+  "description": "Learn how to blur faces in photos with a free local tool. Review automatic masks, fix missed faces, pixelate faces, and export clean images with no upload.",
+  "h1": "Blur faces in photos",
+  "heroText": "Face Blur is a face blur tool that lets you blur faces in photos on your own device, with no upload. Drop a photo or open it above, check the amber face outlines, adjust any mask, and save a flattened image. The core editor is free to use, and you can try the sample before opening your own pictures.",
+  "ctas": [
+    {
+      "label": "Blur my photos",
+      "href": "/blur-faces-in-photos/",
+      "primary": true
+    },
+    {
+      "label": "Open the main editor",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "How to blur faces in photos",
+      "body": "A reliable result takes three passes: add the picture, check every face, then choose the finish. Work on a copy of the picture when you want to keep an untouched original for your own archive.",
+      "steps": [
+        {
+          "title": "Add a photo and review the first pass",
+          "body": "Open your picture in the editor or use Try sample to practice first. The local face detector draws an amber outline over each face it finds and covers them by default. Look over the whole frame, including corners and the background, rather than trusting the first pass without a glance."
+        },
+        {
+          "title": "Fix who stays covered and who shows",
+          "body": "To keep one person visible in a group shot, unmask only that person and leave the others covered. If someone has no outline, add a manual box over the face. Drag a box to move it, and pull its edge or corner to resize it until it covers hairlines, chin, and ears where needed."
+        },
+        {
+          "title": "Pick the finish and strength",
+          "body": "Choose a soft blur for a natural look, pixelate faces when you want an unmistakable mosaic, or use an opaque mask for solid coverage. Adjust the strength so features cannot be read through the filter. If a box lands badly, undo the last change and place it again."
+        },
+        {
+          "title": "Save the finished copy",
+          "body": "When every chosen face is covered, export the result as a full-resolution PNG or JPEG. The exported picture is flattened, so the mask becomes part of the pixels instead of a separate layer. Compare the saved image at normal viewing size before you share or print it."
+        }
+      ]
+    },
+    {
+      "id": "missed-face-check",
+      "title": "Catch missed faces before sharing",
+      "body": "Automatic detection can miss a face turned sideways, hidden by glasses or a hand, or standing far back in a crowd. A missed face warning helps you pause, but only a deliberate visual check catches every odd angle.",
+      "items": [
+        {
+          "title": "Scan from edges to center",
+          "body": "Check the borders first, where partially cropped people often sit. Then look along rows of seated guests, faces reflected in windows or mirrors, and faces on screens or printed posters inside the scene."
+        },
+        {
+          "title": "Look for partial and tiny faces",
+          "body": "Backlit silhouettes, profiles, small distant heads, and faces softened by motion can fall below detection. Cover anything you would hesitate to publish, even if the outline never appeared around it."
+        },
+        {
+          "title": "Treat coverage as risk reduction",
+          "body": "No filter guarantees anonymity. Pair strong coverage with a review of clothing, name badges, distinctive tattoos, and setting clues that can point to someone even when their features are hidden."
+        }
+      ]
+    },
+    {
+      "id": "metadata",
+      "title": "Strip metadata and check the frame",
+      "body": "A clean-looking picture can still carry hidden information or revealing details outside the face. Exporting a fresh flattened file helps separate the shared copy from the camera file.",
+      "items": [
+        {
+          "title": "Location and camera data",
+          "body": "Face Blur removes EXIF metadata, including GPS location tags, when it writes the exported PNG or JPEG. Your original file stays on your device, while the exported copy drops that embedded camera record. Read more in the [Face Blur privacy policy](/privacy/)."
+        },
+        {
+          "title": "Details inside the image",
+          "body": "Metadata removal cannot hide a school logo on a sweatshirt, a readable computer screen, a street sign, or paperwork on a desk. Place a manual box over those details and cover them with an opaque mask."
+        },
+        {
+          "title": "Flat pixels, not hidden layers",
+          "body": "Because the saved picture is flattened, anyone who receives the PNG or JPEG cannot switch off a separate mask layer. Always keep your own untouched master elsewhere before editing a copy to share."
+        }
+      ]
+    },
+    {
+      "id": "mask-choices",
+      "title": "Choose blur, mosaic, or solid cover",
+      "body": "Match the mask style to what the picture is for. A gentle blur blends into family albums, whereas a pixelated block signals clearly that a face was intentionally obscured.",
+      "items": [
+        {
+          "title": "Soft blur",
+          "body": "Suits group events and street scenes where you want the covered faces to sit naturally in the composition. Increase strength until eyes, nose, and mouth stop reading clearly."
+        },
+        {
+          "title": "Pixelated mosaic",
+          "body": "Makes the edit obvious to viewers and leaves little doubt about which areas were redacted. Use large enough blocks that facial structure cannot be traced between squares."
+        },
+        {
+          "title": "Opaque mask",
+          "body": "Gives solid coverage without trying to blend in. It works well for documents, screens, badges, or any detail where preserving the surrounding aesthetic matters less than hiding content."
+        }
+      ]
+    },
+    {
+      "id": "batches-and-clips",
+      "title": "Several photos or a moving clip",
+      "body": "You can drop several photos together and work through them in order rather than starting one upload at a time. Reviewed larger batches can be collected into a batch ZIP export on a paid plan; see [Face Blur plans and batch limits](/pricing/) for capacities.",
+      "items": [
+        {
+          "title": "Local video blur",
+          "body": "For a clip, the editor tracks faces through the sequence and lets you make manual corrections along the timeline. Export produces a playable file and keeps audio only when that track can be verified."
+        },
+        {
+          "title": "Check the last frame",
+          "body": "In video, a person turning toward the camera at the end can slip past earlier tracking. Scrub through entrances, exits, and quick turns, and add manual corrections wherever coverage drifts. For playback or export trouble, visit [Face Blur support](/support/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use Face Blur on a phone or tablet?",
+      "answer": "Yes. The layout adapts to narrow screens down to 320 pixels wide as well as desktop monitors. On touch screens, place and resize boxes directly on the canvas; on desktop, you can also navigate and edit with keyboard controls. For very crowded group pictures, a larger monitor makes checking small faces easier."
+    },
+    {
+      "question": "Does the editor work without an internet connection?",
+      "answer": "Once the page and its face detection model have loaded in your browser, the core editing work runs locally on your device. You can disconnect after loading to test it yourself. You need a connection to load the page initially or fetch a paid checkout session."
+    },
+    {
+      "question": "Does editing change the file already on my computer?",
+      "answer": "No. Opening a photo into the editor does not overwrite the original file on your disk. You create a separate exported copy when you save, so your untouched original remains available for other edits, printing, or private storage."
+    },
+    {
+      "question": "Which picture formats can I open and save?",
+      "answer": "You can open anonymous JPG, PNG, and WebP images. Finished pictures are saved as full-resolution PNG or JPEG files. If you need a specific format for a submission system, choose that format before sharing the exported file."
+    },
+    {
+      "question": "Should I ask permission before blurring other people?",
+      "answer": "Blurring protects privacy, but it does not settle consent rules for a school, workplace, or commercial shoot. Follow the policy or release terms that apply to your event. Also remember that faces are only one identifier; badges, uniforms, and captions can identify people too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Blur Faces in Photos",
+        "description": "A practical guide to blurring faces locally, fixing missed detections, and exporting clean flattened images.",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://face-blur.net/blur-faces-in-photos/",
+        "author": {
+          "@type": "Organization",
+          "name": "Face Blur",
+          "url": "https://face-blur.net/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Face Blur",
+          "url": "https://face-blur.net/"
+        }
+      }
+    ]
+  }
+}

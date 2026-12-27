@@ -1,0 +1,71 @@
+{
+  "title": "Contact Face Blur — Reach the Site Owner Directly",
+  "description": "Contact Face Blur about a wrong blur result, billing, privacy or a feature request. Use the message form and include the details we need.",
+  "h1": "Contact Face Blur",
+  "heroText": "Use the form on this page to reach the person who runs Face Blur. Choose the subject that fits, describe what happened and include the details below so your message can be acted on without a long exchange.",
+  "ctas": [
+    {
+      "label": "Read support checks first",
+      "href": "/support/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Send a separate note for each issue and include what you expected alongside what happened.",
+      "items": [
+        {
+          "title": "A result looks wrong",
+          "body": "Tell us which face was missed or covered incorrectly and the result you expected. Include a cropped example only if you have permission to share it."
+        },
+        {
+          "title": "Billing or cancellation",
+          "body": "Give the plan name, purchase date and receipt reference, and state whether you want a charge reviewed or help cancelling."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Explain which request concerns you, such as account or billing-record deletion, and identify the account email if you have one."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the photo task you are trying to finish and why the current result falls short. Clear use cases are more useful than a feature name alone."
+        }
+      ]
+    },
+    {
+      "id": "response-and-limits",
+      "title": "Replies and limits",
+      "body": "Messages are kept for the site owner and reviewed alongside the details you provide. There is no guaranteed response window.",
+      "items": [
+        {
+          "title": "What helps a reply",
+          "body": "Include your browser name, device type and the exact wording of any error message. Do not send passwords, payment card numbers or sensitive identity documents."
+        },
+        {
+          "title": "Where else to look",
+          "body": "For policy questions, read the [privacy policy](/privacy/) or [refund terms](/refund/). The [support page](/support/) covers common editing checks before you write."
+        },
+        {
+          "title": "What we cannot help with",
+          "body": "We cannot identify people in photos, give legal advice about publishing an image, recover files that were never uploaded or remove content from third-party websites."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Face Blur",
+    "mainEntityOfPage": "https://face-blur.net/contact/",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    }
+  }
+}

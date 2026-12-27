@@ -1,0 +1,97 @@
+{
+  "title": "Face Blur Terms of Service — Usage and Billing Rules",
+  "description": "Read the Face Blur terms covering photo editing, acceptable use, subscriptions, cancellations, intellectual property and liability.",
+  "h1": "Terms of Service for Face Blur",
+  "heroText": "These Face Blur terms govern your use of face-blur.net, operated by an independent site owner. By using the editor or buying a plan, you agree to these terms. Read our [privacy policy](/privacy/) to see how local editing limits data collection.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "service-and-license",
+      "title": "The service",
+      "body": "Face Blur provides browser-based face editing for photos and related plan features described at checkout.",
+      "items": [
+        {
+          "title": "Your limited right to use it",
+          "body": "You may use the site for lawful personal or commercial photo work, subject to your plan's batch limits and these terms."
+        },
+        {
+          "title": "Face detection model license",
+          "body": "The bundled face detection model runs under its commercially permitted license. Access to the editor does not transfer ownership of the software or model files."
+        },
+        {
+          "title": "Your content stays yours",
+          "body": "You keep ownership of the photos you open and the images you export. You grant no licence for the site to publish or train on them."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool only with photos you may lawfully edit. Do not use Face Blur to break the law or infringe another person's rights.",
+      "items": [
+        {
+          "title": "Consent and context",
+          "body": "Removing or obscuring faces can affect consent, attribution and evidence. You are responsible for deciding whether an edited image is lawful and appropriate for its destination."
+        },
+        {
+          "title": "No misuse of the service",
+          "body": "Do not probe, disrupt or overload the service, bypass plan limits, interfere with other visitors or use the site for unlawful surveillance or deception."
+        }
+      ]
+    },
+    {
+      "id": "results-and-privacy",
+      "title": "Results and limits",
+      "body": "Automatic detection is an aid, not a guarantee of complete anonymity. Always inspect the preview and every exported frame before sharing.",
+      "items": [
+        {
+          "title": "Check every face",
+          "body": "Small, angled, blurred or partly hidden faces can be missed. Add or adjust boxes yourself wherever the result does not cover what you intended."
+        },
+        {
+          "title": "Local processing",
+          "body": "Photo editing runs in your browser rather than uploading source photos to an editing server. Export removes EXIF metadata, including GPS data, from the saved file."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-changes",
+      "title": "Paid plans",
+      "body": "Paid subscriptions renew for the billing period shown at checkout unless cancelled. Introductory pricing applies only to qualifying new customers as displayed when you buy.",
+      "items": [
+        {
+          "title": "Cancellation and refunds",
+          "body": "You can cancel a renewing plan from your account or billing flow. Our [refund policy](/refund/) explains billing reviews and statutory rights."
+        },
+        {
+          "title": "Changes to plans or terms",
+          "body": "We may update features or these terms prospectively. Material changes apply to later use or renewal, not retroactively to rights already exercised."
+        },
+        {
+          "title": "Liability",
+          "body": "The service is provided as available without a promise of uninterrupted operation. Nothing in these terms excludes liability or consumer rights that law does not allow to be excluded."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service for Face Blur",
+    "mainEntityOfPage": "https://face-blur.net/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    }
+  }
+}

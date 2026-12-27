@@ -1,0 +1,16 @@
+{
+  "name": "Face Blur",
+  "short_name": "Face Blur",
+  "description": "Blur faces in photos free in your browser: no upload, no account. Auto-detect every face, fix missed ones, export full-resolution PNG or JPEG with GPS removed.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#16181c",
+  "theme_color": "#16181c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Face Blur Refund Policy — Billing Reviews and Cancellations",
+  "description": "Read how Face Blur handles cancellation, subscription refunds, duplicate charges and billing review requests for Pro and Studio plans.",
+  "h1": "Face Blur Refund Policy",
+  "heroText": "This page explains cancellation and how to ask for a billing review on a Face Blur paid plan. For full subscription terms, see the [terms of service](/terms/).",
+  "ctas": [
+    {
+      "label": "Ask about a charge",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-and-renewal",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel a renewing subscription from your account or billing flow at any time. Cancelling stops future renewals rather than reversing a completed billing period.",
+      "items": [
+        {
+          "title": "Access after cancellation",
+          "body": "Paid access continues through the end of the period you already paid for, subject to the terms shown at checkout."
+        },
+        {
+          "title": "Introductory pricing",
+          "body": "A first-month offer applies only to eligible new customers and only for the period stated in the offer. Later renewals use the regular monthly price."
+        }
+      ]
+    },
+    {
+      "id": "refund-requests",
+      "title": "When refunds are reviewed",
+      "body": "Face Blur does not promise automatic refunds for a change of mind after paid access has been used. Nothing here limits a refund or cancellation right required by applicable consumer law.",
+      "items": [
+        {
+          "title": "Billing errors",
+          "body": "Duplicate charges, an incorrect amount or a charge after a confirmed cancellation are reviewed promptly and corrected where our billing records confirm the error."
+        },
+        {
+          "title": "How to request a review",
+          "body": "Contact us through the form with your plan name, charge date and receipt reference. Describe the problem and the resolution you are asking for. We never ask for your full card number."
+        },
+        {
+          "title": "Plan details before buying",
+          "body": "Check batch sizes, billing periods and the regular renewal price on the [pricing page](/pricing/) before starting a paid subscription."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Face Blur Refund Policy",
+    "mainEntityOfPage": "https://face-blur.net/refund/",
+    "author": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Face Blur"
+    }
+  }
+}
