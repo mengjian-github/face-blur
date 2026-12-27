@@ -249,7 +249,6 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       setError(ui["tool.errorMemory"]);
       setPhase("error");
     }
-    return () => { masked.current = null; };
   }, [phase, masks, strength, ui]);
 
   useEffect(() => {
@@ -271,6 +270,14 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   }, [phase, masks, strength, showOriginal]);
 
   const exportAs = (mime: "image/png" | "image/jpeg") => {
+    if (phase !== "success") return;
+    if (!masked.current && imgRef.current && masks.length) {
+      try {
+        masked.current = redacted(imgRef.current, masks, strength);
+      } catch {
+        masked.current = null;
+      }
+    }
     const out = masked.current;
     if (phase !== "success" || !out || !masks.length || dragStart.current) return;
     const ext = mime === "image/png" ? "png" : "jpg";

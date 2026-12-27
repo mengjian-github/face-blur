@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-27 · 修复并保持导出保护：自动人脸检测、手框打码与原图对比都要受保护，没有选区或删除最后一个框时不允许导出；保持本地处理、原分辨率导出（PNG/JPG）与25 MiB上限及原有权益。 — owner's words: "修复自动人脸检测、手框打码和原图对比时的导出保护。无框或移除最后一框时不导出。以原PNG手框样例验证选区内变、外边界不变，并确认PNG和JPG原分辨率及25 MiB上限，保留本地处理和原权益。" — examples, not rules: 自动人脸检测; 手框打码; 原图对比; 原PNG手框样例 — why: 导出保护逻辑有缺陷，需要修复并以原PNG手框样例验证选区内变化、外边界不变。 (from owner)
 
 ## Never do
 _(none yet)_
