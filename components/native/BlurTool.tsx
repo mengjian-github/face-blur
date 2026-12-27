@@ -315,10 +315,10 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
             <p className="drop-title">{ui["tool.dropTitle"]}</p>
             <p className="drop-hint">{ui["tool.dropHint"]}</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <button type="button" className="ss-primary" onClick={() => fileInputRef.current?.click()}>
+              <button type="button" className="ss-primary" data-jtbd-action="blur-faces-in-photo" onClick={() => fileInputRef.current?.click()}>
                 {ui["tool.chooseFile"]}
               </button>
-              <button type="button" className="ss-secondary" onClick={onSample}>
+              <button type="button" className="ss-secondary" data-jtbd-action="blur-faces-in-sample-photo" onClick={onSample}>
                 {ui["tool.sample"]}
               </button>
             </div>

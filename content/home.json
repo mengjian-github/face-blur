@@ -37,7 +37,16 @@
           "title": "Export the clean copy",
           "body": "Download a flattened full-resolution image with the covers baked in. The original file is left untouched on your device."
         }
-      ]
+      ],
+      "table": {
+        "columns": ["Step", "What happens", "What leaves your device"],
+        "rows": [
+          { "label": "Drop in your photo", "cells": ["Opens at full resolution, JPG, PNG or WebP", "Nothing"] },
+          { "label": "Faces are covered automatically", "cells": ["The bundled detector marks each face and applies your style", "Nothing"] },
+          { "label": "Review every face", "cells": ["Unmask one with a click or drag a manual box over a missed face", "Nothing"] },
+          { "label": "Export the clean copy", "cells": ["A flattened full-resolution PNG or JPEG with covers baked in", "Nothing"] }
+        ]
+      }
     },
     {
       "id": "export",
