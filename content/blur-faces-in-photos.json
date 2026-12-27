@@ -19,7 +19,7 @@
     {
       "id": "steps",
       "title": "How to blur faces in photos",
-      "body": "A reliable result takes three passes: add the picture, check every face, then choose the finish. Work on a copy of the picture when you want to keep an untouched original for your own archive.",
+      "body": "Learning how to blur faces in photos takes three passes: add the picture, check every face, then choose the finish. Work on a copy of the picture when you want to keep an untouched original for your own archive.",
       "steps": [
         {
           "title": "Add a photo and review the first pass",
@@ -42,7 +42,7 @@
     {
       "id": "missed-face-check",
       "title": "Catch missed faces before sharing",
-      "body": "Automatic detection can miss a face turned sideways, hidden by glasses or a hand, or standing far back in a crowd. A missed face warning helps you pause, but only a deliberate visual check catches every odd angle.",
+      "body": "Automatic detection can miss a face turned sideways, hidden by glasses or a hand, or standing far back in a crowd. A missed face warning helps you pause, but only a deliberate visual check catches every odd angle, so take a minute to blur faces in photos by hand wherever the detector stayed silent.",
       "items": [
         {
           "title": "Scan from edges to center",
@@ -108,6 +108,29 @@
         {
           "title": "Check the last frame",
           "body": "In video, a person turning toward the camera at the end can slip past earlier tracking. Scrub through entrances, exits, and quick turns, and add manual corrections wherever coverage drifts. For playback or export trouble, visit [Face Blur support](/support/)."
+        }
+      ]
+    },
+    {
+      "id": "real-world-checklist",
+      "title": "Real-world checklist before you share",
+      "body": "Before a group photo, an event gallery or a shared album goes out, run down this list. It takes about a minute per picture and catches the slips that embarrass people later.",
+      "items": [
+        {
+          "title": "Group and event photos: cover everyone, not only your friends",
+          "body": "In a crowd shot, walk the frame edge to edge and bottom to top. Partial faces at the sides, someone leaning in behind your main subject, and faces reflected in windows or shiny surfaces are the ones that slip through. Every identifiable person gets a box, whether or not you know them."
+        },
+        {
+          "title": "Set pixel size to the face, not the photo",
+          "body": "A face 80 pixels wide needs a blur patch at least that large; a distant face in a wide landscape may only be 20 pixels, so a big patch smears the background for nothing. Zoom in on each box and match its size to the face inside it — if you can still pick out eyes or a mouth line, enlarge the patch."
+        },
+        {
+          "title": "Choose cover strength by what the photo is for",
+          "body": "Light blur keeps a photo readable and works when only casual recognition matters, such as a neighbourhood newsletter. Heavy blur or pixelation is the right cover for faces in public posts, press-style galleries and anything a determined stranger might study. When in doubt, go stronger: an over-blurred face ruins less than an under-blurred one."
+        },
+        {
+          "title": "Check the export, then share",
+          "body": "Open the exported file, not the editor canvas, and look once more at every box at 100 percent zoom. Export at the original resolution so patches keep their effective strength, and confirm the file size stays under the 25 MiB limit before uploading it anywhere."
         }
       ]
     }
