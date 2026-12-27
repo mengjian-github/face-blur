@@ -75,7 +75,7 @@ export default function PricingPage({ content, config }: Props) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <div className="shell doc" style={{ maxWidth: 1100 }}>
+        <div className="shell doc wide">
           <h1>{content.h1}</h1>
           <p className="lede">{renderCopy(content.heroText)}</p>
 
@@ -115,7 +115,7 @@ export default function PricingPage({ content, config }: Props) {
           </section>
 
           {table?.rows ? (
-            <section id="compare">
+            <section id={compare?.id ?? "compare"}>
               <h2>What each plan includes</h2>
               <div className="table-wrap">
                 <table className="compare">

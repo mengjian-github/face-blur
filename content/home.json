@@ -37,16 +37,7 @@
           "title": "Export the clean copy",
           "body": "Download a flattened full-resolution image with the covers baked in. The original file is left untouched on your device."
         }
-      ],
-      "table": {
-        "columns": ["Step", "What happens", "What leaves your device"],
-        "rows": [
-          { "label": "Drop in your photo", "cells": ["Opens at full resolution, JPG, PNG or WebP", "Nothing"] },
-          { "label": "Faces are covered automatically", "cells": ["The bundled detector marks each face and applies your style", "Nothing"] },
-          { "label": "Review every face", "cells": ["Unmask one with a click or drag a manual box over a missed face", "Nothing"] },
-          { "label": "Export the clean copy", "cells": ["A flattened full-resolution PNG or JPEG with covers baked in", "Nothing"] }
-        ]
-      }
+      ]
     },
     {
       "id": "export",
@@ -100,26 +91,7 @@
     {
       "id": "who-its-for",
       "title": "Who it is for",
-      "body": "Anyone who publishes photos of people and owes those people their privacy.",
-      "items": [
-        {
-          "title": "Event photographers",
-          "body": "Cover bystanders in every shot from a wedding, a street festival or a conference before delivery, and hand the client photos you have personally reviewed face by face."
-        },
-        {
-          "title": "Local journalists and school administrators",
-          "body": "Publish community photos with non-consenting people protected, and keep a per-photo review habit instead of hoping a single pass was enough."
-        },
-        {
-          "title": "Larger batches go paid",
-          "body": "Free covers single photos and batches of 5. If you process hundreds per week, the [Pro and Studio plans](/pricing/) add reviewed ZIP batches of 200 and 1000 photos."
-        }
-      ]
-    },
-    {
-      "id": "start",
-      "title": "Blur your first face now",
-      "body": "Drop a photo above, review what the detector covered, and download the clean copy. If you want the full method first, the step-by-step guide walks through it with examples."
+      "body": "Anyone who publishes photos of people and owes those people their privacy: event photographers covering bystanders before delivery, local journalists and school administrators publishing community photos. Free covers single photos and batches of 5; if you process hundreds per week, the [Pro and Studio plans](/pricing/) add reviewed ZIP batches of 200 and 1000 photos. For the full method first, the [step-by-step guide](/blur-faces-in-photos/) walks through it with examples."
     }
   ],
   "faq": [

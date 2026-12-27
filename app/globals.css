@@ -208,6 +208,7 @@ input[type="range"] { accent-color: var(--accent); width: 160px; }
 
 /* doc / legal pages */
 .doc { padding-block: clamp(32px, 5vw, 56px) 8px; max-width: 860px; }
+.doc.wide { max-width: 1200px; }
 .doc h1 { margin-bottom: 10px; }
 .doc .updated { color: var(--text-muted); font-size: 15px; margin-bottom: 28px; }
 .doc .toc { background: var(--surface-alt); border-radius: var(--radius-panel); padding: 20px 24px; margin-bottom: 32px; }
@@ -246,8 +247,15 @@ input[type="range"] { accent-color: var(--accent); width: 160px; }
 .closing-band .tool-link:hover { color: #ffc65c; }
 
 /* pricing */
-.plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; align-items: stretch; }
-.plan-card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-panel); padding: 28px; display: flex; flex-direction: column; }
+.plans-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; align-items: stretch; }
+.plan-card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius-panel); padding: 22px; display: flex; flex-direction: column; }
+.plan-card p { max-width: 80ch; }
+/* One group of buttons, one height: the tool's file/sample pair and the
+   doc-page cta pair share a single height rule. */
+.drop-inner .ss-primary, .drop-inner .ss-secondary,
+.cta-row .ss-primary, .cta-row .ss-secondary,
+.drop-inner .ss-primary, .drop-inner .ss-secondary,
+.ss-hero-tool .drop-inner .ss-primary { height: 48px; min-block-size: 48px; padding-block: 0; }
 .plan-card.featured { border-color: var(--stage); box-shadow: 0 10px 28px rgba(15, 17, 20, 0.12); }
 .plan-flag { display: inline-block; align-self: flex-start; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 12px; margin-bottom: 12px; }
 .plan-name { font-family: var(--font-heading); font-size: 26px; font-weight: 700; }
