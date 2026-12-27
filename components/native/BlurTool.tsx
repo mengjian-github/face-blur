@@ -154,15 +154,14 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       img.src = url;
       try { await loaded; } finally { URL.revokeObjectURL(url); }
       if (request.current !== id) return;
-      setProgress(30);
       imgRef.current = img;
-      setProgress(55);
-      // Manual editing remains available when local detection is unavailable.
+      setProgress(100);
+      setPhase("success");
+      setStatus(formatFaces(ui, 0));
+      // Manual editing remains available while detection runs.
       const found = await detectFaces(img).catch(() => []);
       if (request.current !== id) return;
       setMasks(found);
-      setProgress(100);
-      setPhase("success");
       setStatus(formatFaces(ui, found.length));
     } catch {
       if (request.current !== id) return;
@@ -347,10 +346,10 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       </div>
 
       {phase === "working" && (
-        <div className="progress-wrap" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={ui["tool.working"]}>
+        <div data-jtbd-action="blur-faces-in-photo"><div className="progress-wrap" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label={ui["tool.working"]}>
           <p className="progress-line">{status || ui["tool.working"]}</p>
           <div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }} /></div>
-        </div>
+        </div></div>
       )}
 
       {phase === "success" && (
