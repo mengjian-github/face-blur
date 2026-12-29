@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
+import { AccountArea } from "../AccountArea";
 
 // The site's shared header and footer. The header renders the brand, one short
 // row of nav links and the primary action on a graphite bar that continues into
@@ -42,6 +43,7 @@ export function SiteHeader({ config }: { config: SiteConfig; currentPath?: strin
           ))}
         </nav>
         <div className="header-end">
+          <AccountArea />
           <a className="header-cta header-only" href="/">
             Blur a photo
           </a>

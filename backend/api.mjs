@@ -5,16 +5,30 @@ const SESSION_COOKIE = "fb_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const STRIPE_API = "https://api.stripe.com/v1";
 
+// The pricing contract's sellable tiers (read_plan("pricing.md")). Each is a
+// registered Stripe price, picked by env var so preview charges test prices
+// and production charges live prices for the same tier id.
+const TIER_PLANS = {
+  pro: { tier: "pro", period: "monthly", amountCents: 900, priceEnv: "STRIPE_PRICE_PRO", productEnv: "STRIPE_PRODUCT_PRO" },
+  "pro-annual": { tier: "pro", period: "annual", amountCents: 9000, priceEnv: "STRIPE_PRICE_PRO_ANNUAL", productEnv: "STRIPE_PRODUCT_PRO_ANNUAL" },
+  studio: { tier: "studio", period: "monthly", amountCents: 2400, priceEnv: "STRIPE_PRICE_STUDIO", productEnv: "STRIPE_PRODUCT_STUDIO" },
+  "studio-annual": { tier: "studio", period: "annual", amountCents: 24000, priceEnv: "STRIPE_PRICE_STUDIO_ANNUAL", productEnv: "STRIPE_PRODUCT_STUDIO_ANNUAL" },
+};
+
+// Intro offer the pricing page states: Pro's first month is $5 for new
+// customers. Applied as a one-time $4-off promotion code restricted to a
+// customer's first purchase; a returning buyer pays the full monthly price.
+const INTRO_OFFER = { plan: "pro", amountCents: 500, discountCents: 400 };
+
+// The recurring tier a contract plan grants (used for entitlements).
 const TIER_LIMITS = {
   free: { tier: "free", photosPerBatch: 5, reviewGrid: false, csvManifest: false },
   pro: { tier: "pro", photosPerBatch: 200, reviewGrid: true, csvManifest: true },
   studio: { tier: "studio", photosPerBatch: 1000, reviewGrid: true, csvManifest: true },
 };
 
-const TIER_PRICE = {
-  pro: { monthly: 900, annual: 9000, tier: "pro" },
-  studio: { monthly: 2400, annual: 24000, tier: "studio" },
-};
+const orderCents = (order) =>
+  typeof order?.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null;
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -97,6 +111,37 @@ async function stripeCall(env, path, params) {
     body,
   });
   return { status: res.status, data: await res.json().catch(() => ({})) };
+}
+
+// Pro's first-month intro is one $4-off coupon, redeemed once, restricted to a
+// customer's first purchase. Created on the payment platform the first time a
+// checkout needs it, then reused by its stable id derived from this project.
+async function ensureIntroPromotionCode(env) {
+  const projectId = String(env.SHIPSITE_PROJECT_ID ?? "site");
+  const slug = projectId.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 20) || "site";
+  const couponId = `intro_${slug}_pro_first_month`;
+  const promoCode = `INTRO-${slug.toUpperCase().slice(0, 12)}-PRO`;
+  const existing = await stripeCall(env, `/promotion_codes/${encodeURIComponent(promoCode)}`);
+  if (existing.status === 200 && existing.data?.id) return existing.data.id;
+  const coupon = await stripeCall(env, "/coupons", {
+    id: couponId,
+    name: "Pro first month $5 (new customers)",
+    amount_off: String(INTRO_OFFER.discountCents),
+    currency: "usd",
+    duration: "once",
+    max_redemptions: "100000",
+  });
+  if (coupon.status !== 200) throw new Error(coupon.data?.error?.message ?? "coupon_create_failed");
+  // Stripe's current Promotion Code API takes the coupon nested under
+  // promotion[type]=coupon (docs.stripe.com/payments/checkout/discounts.md).
+  const created = await stripeCall(env, "/promotion_codes", {
+    "promotion[type]": "coupon",
+    "promotion[coupon]": couponId,
+    code: promoCode,
+    "restrictions[first_time_transaction]": "true",
+  });
+  if (created.status !== 200) throw new Error(created.data?.error?.message ?? "promotion_code_create_failed");
+  return created.data.id;
 }
 
 // ---- Stripe webhook signature verification (v1 scheme) -------------------
@@ -254,6 +299,20 @@ async function currentTier(request, env) {
 async function handlePay(request, url, env) {
   const path = url.pathname;
 
+  if (path === "/api/pay/status") {
+    // Readiness for the pages: whether the checkout key is bound and whether it
+    // charges live or test. The mode is read from the key itself.
+    const key = env.PAYMENT_SECRET_KEY ?? "";
+    const keysBound = Boolean(key);
+    const mode = /^((sk|rk)_live_)/.test(key) ? "live" : keysBound ? "test" : "setup";
+    const products = {};
+    for (const [tier, plan] of Object.entries(TIER_PLANS)) {
+      const product = env[plan.productEnv];
+      if (product) products[tier] = product;
+    }
+    return json({ ready: keysBound && Object.keys(products).length > 0, keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
+  }
+
   if (path === "/api/pay/plan") {
     const { tier, session } = await currentTier(request, env);
     const limits = TIER_LIMITS[tier] ?? TIER_LIMITS.free;
@@ -273,30 +332,47 @@ async function handlePay(request, url, env) {
       return json({ url: null, error: "stripe_not_connected", message: "Checkout is not connected yet." }, 503);
     }
     const plan = url.searchParams.get("plan") ?? "";
-    const period = url.searchParams.get("period") === "annual" ? "annual" : "monthly";
-    const spec = TIER_PRICE[plan];
+    const periodParam = url.searchParams.get("period");
+    const spec = TIER_PLANS[plan];
     if (!spec) return json({ url: null, error: "unknown_plan", message: "Unknown plan." }, 400);
-    const amount = spec[period];
+    if (periodParam && periodParam !== spec.period) {
+      return json({ url: null, error: "wrong_period", message: "That plan bills " + spec.period + "." }, 400);
+    }
+    const priceId = env[spec.priceEnv];
+    if (!priceId) return json({ url: null, error: "missing_price", message: "Checkout is not connected yet." }, 503);
+    const amountCents = spec.amountCents;
     const session = await readSession(request, env);
+    // Intro offer: Pro's first month is $5 for a first-time customer only. The
+    // site's own order history decides first-time; the Stripe promotion code
+    // carries the same restriction, so the provider rejects a repeat too.
+    let intro = false;
+    if (INTRO_OFFER.plan === plan && spec.period === "monthly" && env.DB) {
+      const prior = await env.DB.prepare(
+        "SELECT 1 FROM shipsite_orders WHERE user_key = ? AND status IN ('active','refunded') AND mode = ? LIMIT 1"
+      ).bind(session?.user_key ?? "", orderMode(env)).first();
+      intro = !prior;
+    }
+    let promoCodeId = null;
+    if (intro) {
+      promoCodeId = await ensureIntroPromotionCode(env);
+    }
+    const chargedCents = intro ? INTRO_OFFER.amountCents : amountCents;
     const orderId = crypto.randomUUID();
     if (env.DB) {
       await env.DB.prepare(
         "INSERT INTO shipsite_orders (id, user_key, email, tier, period, mode, provider, status, amount_usd, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)"
-      ).bind(orderId, session?.user_key ?? null, session?.email ?? null, spec.tier, period,
-        env.PAYMENT_SECRET_KEY?.startsWith("sk_live_") || env.PAYMENT_SECRET_KEY?.startsWith("rk_live_") ? "live" : "test",
-        "stripe", amount / 100, now(), now()).run();
+      ).bind(orderId, session?.user_key ?? null, session?.email ?? null, spec.tier, spec.period,
+        orderMode(env), "stripe", chargedCents / 100, now(), now()).run();
     }
     const params = {
       mode: "subscription",
       "line_items[0][quantity]": "1",
-      "line_items[0][price_data][currency]": "usd",
-      "line_items[0][price_data][unit_amount]": String(amount),
-      "line_items[0][price_data][recurring][interval]": period === "annual" ? "year" : "month",
-      "line_items[0][price_data][product_data][name]": `Face Blur ${spec.tier === "pro" ? "Pro" : "Studio"} (${period})`,
+      "line_items[0][price]": priceId,
       client_reference_id: orderId,
       "metadata[order_id]": orderId,
       "metadata[tier]": spec.tier,
-      "metadata[period]": period,
+      "metadata[period]": spec.period,
+      "metadata[intro]": intro ? "1" : "0",
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
       "metadata[shipsite_tier_id]": spec.tier,
       "subscription_data[metadata][order_id]": orderId,
@@ -309,6 +385,7 @@ async function handlePay(request, url, env) {
       cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
     };
     if (session?.email) params.customer_email = session.email;
+    if (promoCodeId) params["discounts[0][promotion_code]"] = promoCodeId;
     const { status, data } = await stripeCall(env, "/checkout/sessions", params);
     if (status !== 200 || !data.url) {
       return json({ url: null, error: "checkout_failed", message: data?.error?.message ?? "Checkout failed." }, 502);
@@ -333,7 +410,7 @@ async function handlePay(request, url, env) {
     const { status, data } = await stripeCall(env, `/checkout/sessions/${encodeURIComponent(providerOrderId)}`);
     if (status !== 200) return json({ status: "pending", tier: order.tier });
     const tier = order.tier;
-    const expectedCents = TIER_PRICE[tier]?.[order.period] ?? (typeof order.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null);
+    const expectedCents = orderCents(order);
     const projectId = String(data.metadata?.shipsite_project_id ?? "");
     if (
       data.payment_status !== "paid" ||
@@ -474,7 +551,7 @@ export async function fulfillStripeEvent(event, env) {
     }
 
     const tier = String(order.tier ?? "");
-    const expectedCents = TIER_PRICE[tier]?.[order.period] ?? (typeof order.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null);
+    const expectedCents = orderCents(order);
     const tierTags = [metadata.tier, metadata.shipsite_tier_id].filter((value) => value != null && String(value) !== "");
     const tierMatches = TIER_LIMITS[tier] && tier !== "free" && tierTags.every((value) => String(value) === tier);
     if (!tierMatches || (metadata.period && metadata.period !== order.period)) {

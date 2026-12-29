@@ -634,9 +634,9 @@
       "file-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -809,13 +809,6 @@
   "footerNote": "Face Blur runs entirely in your browser — photos are never uploaded, and exports arrive with EXIF and GPS removed. Face Blur is an independent site and is not affiliated with Google, Stripe, or any other service it names; the masks are a visual cover, not a guarantee that no one will recognise a person.",
   "contactEmail": "hello@face-blur.net",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-H3EW9JSF84",
     "clarity": "zxkgu4t2w4",

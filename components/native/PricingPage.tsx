@@ -24,11 +24,34 @@ type Props = {
 };
 
 type Cta = { label: string; href: string; primary?: boolean };
-function PaidComingSoon({ label }: { label: string }) {
+const TIER_BY_TITLE: [RegExp, string][] = [
+  [/^Pro.*yearly/i, "pro-annual"],
+  [/^Studio.*yearly/i, "studio-annual"],
+  [/^Pro/i, "pro"],
+  [/^Studio/i, "studio"],
+];
+
+function tierForTitle(title: string): string | null {
+  for (const [pattern, tier] of TIER_BY_TITLE) {
+    if (pattern.test(title)) return tier;
+  }
+  return null;
+}
+
+function CheckoutButton({ title, label }: { title: string; label: string }) {
+  const tier = tierForTitle(title);
+  if (!tier) return null;
   return (
-    <span role="group" className="plan-soon" aria-label={label + " — coming soon"}>
-      {label} · Coming soon
-    </span>
+    <div style={{ marginTop: "auto", paddingTop: 18 }}>
+      <a
+        className="btn btn-primary btn-block ss-primary"
+        href={`/api/pay/checkout?plan=${tier}`}
+        data-shipsite-checkout
+        data-product={tier}
+      >
+        {label}
+      </a>
+    </div>
   );
 }
 
@@ -41,11 +64,7 @@ function PlanCard({ item, cta }: { item: { title: string; body: string }; cta?: 
       <div className="plan-name">{name}</div>
       <p className="lede" style={{ marginTop: 10 }}><RichText text={rest.join(" — ") || item.body} /></p>
       <p style={{ color: "var(--text-muted)", fontSize: 15 }}>{renderCopy(item.body)}</p>
-      {cta ? (
-        <div style={{ marginTop: "auto", paddingTop: 18 }}>
-          <PaidComingSoon label={cta.label} />
-        </div>
-      ) : null}
+      {cta ? <CheckoutButton title={item.title} label={cta.label} /> : null}
     </div>
   );
 }
@@ -64,8 +83,8 @@ export default function PricingPage({ content, config }: Props) {
     content.ctas.find((c) => {
       const t = title.split(" — ")[0];
       const isYearlyCta = /yearly/i.test(c.label);
-      if (/^Pro yearly/i.test(title)) return /^Get Pro yearly$/i.test(c.label);
-      if (/^Studio yearly/i.test(title)) return /^Get Studio yearly$/i.test(c.label);
+      if (/^Pro/.test(title) && /yearly/i.test(title)) return /^Get Pro yearly$/i.test(c.label);
+      if (/^Studio/.test(title) && /yearly/i.test(title)) return /^Get Studio yearly$/i.test(c.label);
       if (/^Pro\b/.test(t)) return /^Get Pro$/i.test(c.label) && !isYearlyCta && periodName === "month";
       if (/^Studio\b/.test(t)) return /^Get Studio$/i.test(c.label) && !isYearlyCta && periodName === "month";
       return false;
