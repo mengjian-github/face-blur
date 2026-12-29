@@ -56,6 +56,23 @@ function loadModel(): Promise<tf.GraphModel> {
   return modelPromise;
 }
 
+/** Load the model and run one tiny inference so the first real detection is fast. */
+export async function warmUp(): Promise<void> {
+  try {
+    const model = await loadModel();
+    const warm = tf.zeros([1, INPUT_SIZE, INPUT_SIZE, 3]);
+    try {
+      const out = model.predict(warm) as tf.Tensor;
+      await out.data();
+      out.dispose();
+    } finally {
+      warm.dispose();
+    }
+  } catch {
+    // A failed warm-up must not break detection; loadModel resets itself.
+  }
+}
+
 /** Detect faces in an image element. Returns boxes in image pixels. */
 export async function detectFaces(img: HTMLImageElement | HTMLCanvasElement): Promise<Box[]> {
   const model = await loadModel();

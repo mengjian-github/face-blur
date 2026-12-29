@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
-import { detectFaces as detectFacesLocal, type Box } from "../../lib/face-detect";
+import { detectFaces as detectFacesLocal, warmUp, type Box } from "../../lib/face-detect";
 
 // Local face blur editor. Everything — decoding, detection, masking, export —
 // runs in the browser; no fetch sends photo data anywhere. Detection uses the
@@ -103,6 +103,13 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dragStart = useRef<{ x: number; y: number; id: number } | null>(null);
 
+  // Warm the bundled model while the visitor is still choosing a photo, so the
+  // first detection after a load takes seconds, not tens of seconds.
+  useEffect(() => {
+    const t = setTimeout(() => { void warmUp(); }, 0);
+    return () => clearTimeout(t);
+  }, []);
+
   const detectFaces = useCallback(async (img: HTMLImageElement) => {
     // detect on a mid-size copy for speed, then map back to image coords
     const det = document.createElement("canvas");
@@ -167,7 +174,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       let timer: ReturnType<typeof setTimeout> | undefined;
       const found = await Promise.race([
         detectFaces(img).catch(() => null),
-        new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 30_000); }),
+        new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 12_000); }),
       ]).finally(() => clearTimeout(timer));
       if (request.current !== id) return;
       if (found?.length) {

@@ -20,7 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-29 · QA keeps finding: route-1:jtbd-e2e-failed:file-transform:local-face-blur:success state reached but the output surface is empty — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_e5855b50-a3e-infra-qa)
 
 ## Lessons
 - 2026-12-23 · 首页渲染在本阶段被 owner_browser_unavailable:cloud_browser_held 拦住（三次尝试），渲染不是设计问题；下轮直接重试 render_draft，草稿（H1 已改为批准标题 "Blur face online — free, no upload"）保留在工具中。 — why: 站长本月 Cloudflare 浏览器额度用尽且站点 runner 不可用，工具明确指示"carry on with check_design and look_at_reference"，设计文档已 passes:true。 (from run_24c4b41d-417-design)
