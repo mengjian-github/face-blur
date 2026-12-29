@@ -2,6 +2,7 @@
   "title": "Blur Face Online Free — No Upload Photo Editor | Face Blur",
   "description": "Blur faces in photos free, right in your browser. Automatic face detection with manual review, full-resolution export, EXIF GPS removed. No upload, no sign-up.",
   "h1": "Face Blur — blur faces online, free, no upload",
+  "toolHint": "This page's browser editor: auto face covers, manual boxes, full-res export, EXIF GPS removed — nothing uploaded.",
   "heroText": "People searching for “blur face online” usually want two things: speed and privacy. Face Blur covers faces in a photo automatically, then lets you review every one before you export. Drop in a JPG, PNG or WebP, check each detected face, unmask anyone you want to keep, and download a clean full-resolution copy. Everything runs on your device: the photo is never uploaded, no account is needed, and single-photo editing is free. [Try the sample photo](/) to see the editor before you use your own picture.",
   "ctas": [
     {
@@ -171,6 +172,154 @@
       "id": "start",
       "title": "Blur your first face now",
       "body": "Drop a photo above, review what the detector covered, and download the clean copy. If you want the full method first, the step-by-step guide walks through it with examples."
+    },
+    {
+      "id": "offline-check",
+      "title": "Prove it without upload: the offline check",
+      "body": "“Blur face no upload” is a claim you can test yourself in about two minutes before you trust this face anonymizer with anything sensitive. The editor and its detector ship with the page itself, so once the tab has loaded, the network goes quiet: no request is made when you open a photo, move a mask or export. Here is the check, step by step.",
+      "items": [
+        {
+          "title": "Open the Network tab first",
+          "body": "Load this page, press F12 (or Cmd-Option-I on a Mac) and open your browser's Network panel. Clear the request list so only new activity shows. You should see the page's own files arrive once at load; after that, nothing."
+        },
+        {
+          "title": "Disconnect and keep working",
+          "body": "Switch off Wi-Fi or unplug the cable, then click **Try the sample photo**. The picture still opens, the detector still draws its outlines, and export still produces a finished file. A tool that uploads would fail right here — a blur photo faces online free page only earns those words when the whole pipeline lives in the tab."
+        },
+        {
+          "title": "Watch the panel during a full pass",
+          "body": "Reconnect, drop your own picture in, add a manual box over something extra, and export, all with the Network panel still open. No new request appears at any step, and that silence is the proof. Your original file on disk is never rewritten either: the editor reads it, edits a copy in memory, and saves a new file only when you export."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: sample photo in, checked export out",
+      "body": "Words are cheap, so run the loop once on the built-in sample before you put a real photograph through. The sample is this site's own test image — a 1200×1800 portrait PNG of about 234 KB stored with the page — and every step below is a real pass: real input, observed output, and an independent check of the file on your disk.",
+      "steps": [
+        {
+          "title": "1. Load the sample",
+          "body": "Click **Try the sample photo** in the editor above. The image arrives as the site's sample-face.png, 1200 pixels wide and 1800 tall, and opens on the canvas at full size. Watch the amber outlines the detector draws the moment its scan completes."
+        },
+        {
+          "title": "2. Cover and review",
+          "body": "Step through each outlined face, set the finish and strength you want per face, and drag one extra manual box over anything else you would cover — a badge, a screen, a house number. Then export as PNG. The download is named sample-photo-face-blur-export.png, so you can find it again."
+        },
+        {
+          "title": "3. Check the file on disk",
+          "body": "Open your downloads folder. The file should exist under the expected name, open at 1200×1800 — the export never downscales — and show the masks baked into the pixels. If you exported JPEG instead, the file is smaller than the PNG at the same pixel size, because it is re-encoded at high quality, not reduced."
+        }
+      ],
+      "table": {
+        "columns": ["Check", "How to check", "Expected"],
+        "rows": [
+          {
+            "label": "Dimensions",
+            "cells": ["Open the file and read its size, or check Properties → Details", "1200 × 1800 — full resolution, nothing downscaled"]
+          },
+          {
+            "label": "Format",
+            "cells": ["Read the file extension; confirm it matches the format you picked in the editor", "PNG or JPEG, exactly as chosen"]
+          },
+          {
+            "label": "Metadata",
+            "cells": ["Windows: right-click → Properties → Details. macOS: open the file, press Cmd-I", "No camera make, no GPS coordinates, no capture-date fields"]
+          },
+          {
+            "label": "Size on disk",
+            "cells": ["Compare with the 234 KB sample and the pixel count", "Same order of magnitude for PNG; JPEG smaller"]
+          }
+        ]
+      },
+      "image": {
+        "src": "/images/sample-face.png",
+        "alt": "The site's built-in 1200 by 1800 sample portrait used in the worked example",
+        "caption": "The built-in sample: 1200×1800 pixels, about 234 KB on disk. Load it with Try the sample photo, cover it, export, then run the checks above against the file in your downloads folder."
+      }
+    },
+    {
+      "id": "verify-export",
+      "title": "Verify the export: size, format, metadata gone",
+      "body": "The export is not your original with boxes painted over it. The editor repaints the picture onto a fresh canvas at the original dimensions and encodes a brand-new PNG or JPEG, so any [EXIF block](https://en.wikipedia.org/wiki/Exif) — GPS coordinates, camera model, timestamps — has nowhere to survive. That is a structural guarantee, not a setting you can forget to tick. Three checks make it something you have seen rather than something you have been told:",
+      "items": [
+        {
+          "title": "Size makes sense",
+          "body": "A full-resolution export of the 1200×1800 sample lands in the same size range as the source — hundreds of kilobytes, not a thumbnail. If an export ever comes back suspiciously small for its pixel count, open it and zoom: you are checking that no silent downscale slipped in."
+        },
+        {
+          "title": "Format is the one you asked for",
+          "body": "The filename tells you what you saved: sample-photo-face-blur-export.png or .jpg. If a submission system demands one format, pick it in the editor before exporting rather than converting afterwards — a second encode is a second chance for quality loss."
+        },
+        {
+          "title": "Metadata is absent",
+          "body": "The Details panel on Windows or Get Info on macOS shows the fields a camera would have filled: none of them are there. If you want a second opinion without uploading anywhere, a locally installed metadata viewer reads the file offline and confirms the same thing."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits: what a blur still leaves readable",
+      "body": "Face blur is risk reduction, and it is honest to name what it does not do before you publish anything:",
+      "items": [
+        {
+          "title": "Blur hides features, not context",
+          "body": "A blurred face inside a recognisable jersey, desk or street corner still says who it is to anyone who knows the place. Blur the photo only when the frame itself is safe to publish; when it is not, crop or pick another frame."
+        },
+        {
+          "title": "Strength has a floor",
+          "body": "Very light blur can be partly reversed by sharpening or by matching against other photos of the same person — a concern anywhere [facial recognition](https://en.wikipedia.org/wiki/Facial_recognition_system) is in common use. Turn the strength up until eyes, nose and mouth stop reading, or step to mosaic or an opaque mask for anything sensitive."
+        },
+        {
+          "title": "Other identifiers stay",
+          "body": "Name badges, tattoos, phone screens, street numbers and school logos identify people without a face. Cover them with a manual box exactly as you would a face; every box is treated the same at export."
+        },
+        {
+          "title": "No absolute anonymity",
+          "body": "Automatic detection coverage is a strong first pass, not a guarantee. Where a single missed face carries real harm, treat the scan as step one and do the slow edge-to-edge visual sweep yourself before you export."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting: missed faces and heavy files",
+      "body": "Four things cover almost every hiccup visitors report:",
+      "items": [
+        {
+          "title": "A face was missed",
+          "body": "Draw a manual box over it: press and drag on the canvas, then pull the edges until the box runs hairline to chin. Detection struggles most with turned profiles, glasses with strong reflections, small distant heads and strong backlight — the manual box answers all four."
+        },
+        {
+          "title": "The detector is still scanning",
+          "body": "While a scan runs you can draw and delete boxes freely, but the export buttons unlock only after the scan finishes or times out and at least one mask exists. On a very large picture this can take a few seconds; the status line under the canvas tells you where it is."
+        },
+        {
+          "title": "The exported file is heavy",
+          "body": "A full-resolution PNG of a large photo can reach tens of megabytes. Choose JPEG for a far smaller file at high quality, and keep PNG for when maximum fidelity matters, such as further editing."
+        },
+        {
+          "title": "Export is greyed out",
+          "body": "That is a guard, not a bug: with no masks on the canvas there is nothing to save. Add at least one mask — automatic or manual — and the export buttons come back. If a failed export leaves things stuck, the photo and your edits stay in place and you can retry the export in the same session."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Where to go next: several photos or a clip",
+      "body": "One photo done well beats five done carelessly, but batches are the point of a tool. Free use already accepts up to 5 photos per batch, exported together as one ZIP; bigger reviewed batches are what the paid plans add. Video is the honest gap: this site does not yet blur faces in a moving clip, because a clip needs frame-to-frame tracking before its output would be trustworthy. To blur one still moment from a video, export that frame as a JPG or PNG on your device, open it here, and treat it as a photo.",
+      "items": [
+        {
+          "title": "The guide",
+          "body": "The [how-to guide](/blur-faces-in-photos/) walks the same loop with a class-photo example and per-face finish choices."
+        },
+        {
+          "title": "Plans",
+          "body": "Batch sizes and plan limits live on the [pricing page](/pricing/); the editor itself stays free."
+        },
+        {
+          "title": "Questions",
+          "body": "Common questions — offline use, formats, phones — are answered just below."
+        }
+      ]
     }
   ],
   "faq": [

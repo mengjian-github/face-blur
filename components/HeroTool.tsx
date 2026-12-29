@@ -15,6 +15,9 @@ export default function HeroTool({ content, ui }: Props) {
   const h1 = typeof content.h1 === "string" ? content.h1 : "";
   return (
     <HeroToolBlock title={h1} id="tool" className="hero-tool">
+      {typeof content.toolHint === "string" ? (
+        <p className="tool-hint">{content.toolHint}</p>
+      ) : null}
       <BlurTool ui={ui} />
     </HeroToolBlock>
   );

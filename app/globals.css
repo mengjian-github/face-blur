@@ -110,6 +110,8 @@ main#main > * { min-width: 0; }
 .hero h1 { color: #fff; }
 .hero .lede { color: #d9dbde; margin-top: 12px; font-size: 17px; }
 .hero .lede a { color: var(--accent); font-weight: 700; }
+.tool-hint { color: #b9bdc3; font-size: 15px; margin: 6px auto 0; max-width: 76ch; }
+.article-body .tool-hint { color: var(--text-muted); margin: 0 0 14px; }
 
 /* ---- tool workbench ---- */
 .tool-zone { padding-block: 20px clamp(32px, 5vw, 48px); }

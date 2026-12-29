@@ -3,11 +3,14 @@
 import type { PageSection, PageCta } from "../../lib/content";
 import type { SiteConfig, Route } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { Faq } from "../Layout";
+import { Faq, HeroTool as HeroToolBlock } from "../Layout";
+import BlurTool from "./BlurTool";
+import { uiStringsFor } from "../../lib/ui-strings";
 
-// The long-form guide: an editorial column on a warm ground, a running index
-// on the left, the prose in the middle, a sticky "Open the editor" aside on the
-// right. The tool lives on the home page; this page links to it by name.
+// The long-form guide: the working editor on the stage band first (title, one
+// tool hint, the tool), then an editorial column on a warm ground with a
+// running index on the left, the prose in the middle, a sticky aside on the
+// right. Answers sit below the tool, never above it.
 
 type Props = {
   route: Route;
@@ -16,6 +19,7 @@ type Props = {
     h1: string;
     heroText: string;
     ctas: PageCta[];
+    toolHint?: string;
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
   };
@@ -50,11 +54,18 @@ export default function BlurFacesInPhotosPage({ content, config }: Props) {
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
   const editorCta = content.ctas.find((c) => c.label.toLowerCase().includes("editor")) ?? content.ctas[0];
+  const ui = uiStringsFor("en");
 
   return (
     <>
       <SiteHeader config={config} />
-      <main id="main" className="article">
+      <main id="main">
+        <HeroToolBlock title={content.h1} id="tool" className="hero-tool">
+          {content.toolHint ? <p className="tool-hint">{content.toolHint}</p> : null}
+          <BlurTool ui={ui} />
+        </HeroToolBlock>
+
+        <div className="article">
         <div className="shell article-grid">
           <nav className="article-index" aria-label="On this page">
             <div className="index-title">On this page</div>
@@ -73,15 +84,36 @@ export default function BlurFacesInPhotosPage({ content, config }: Props) {
           </nav>
 
           <article className="article-body">
-            <h1>{content.h1}</h1>
             <p className="lede">{renderCopy(content.heroText)}</p>
 
-            {sections.map((s) => (
+            {sections.map((s) => {
+              const table = s.table as
+                | { columns?: string[]; rows?: { label?: string; cells?: string[] }[] }
+                | undefined;
+              const media = s.image as
+                | { src?: string; alt?: string; caption?: string }
+                | undefined;
+              return (
               <section key={s.id} id={s.id}>
                 <h2>{s.title}</h2>
-                <p>
-                  <RichText text={s.body} />
-                </p>
+                {s.body ? (
+                  <p>
+                    <RichText text={s.body} />
+                  </p>
+                ) : null}
+                {s.steps && s.steps.length > 0 ? (
+                  <ol className="step-list">
+                    {s.steps.map((step, i) => (
+                      <li key={step.title}>
+                        <span className="step-num" aria-hidden="true">{i + 1}</span>
+                        <div>
+                          <h3>{step.title.replace(/^\d+\.\s*/, "")}</h3>
+                          <p><RichText text={step.body} /></p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
                 {s.items && s.items.length > 0 ? (
                   <ul className="article-list">
                     {s.items.map((item) => (
@@ -91,8 +123,40 @@ export default function BlurFacesInPhotosPage({ content, config }: Props) {
                     ))}
                   </ul>
                 ) : null}
+                {table && table.rows && table.rows.length > 0 ? (
+                  <div className="table-wrap">
+                    <table className="data">
+                      {table.columns ? (
+                        <thead>
+                          <tr>
+                            {table.columns.map((c: string, i: number) => (
+                              <th key={i} scope="col">{c}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                      ) : null}
+                      <tbody>
+                        {table.rows.map((r: { label?: string; cells?: string[] }, i: number) => (
+                          <tr key={i}>
+                            {r.label !== undefined ? <th scope="row">{r.label}</th> : null}
+                            {(r.cells ?? []).map((c: string, j: number) => (
+                              <td key={j}>{c}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+                {media && media.src ? (
+                  <figure className="section-media">
+                    <img src={media.src} alt={media.alt ?? ""} loading="lazy" />
+                    {media.caption ? <figcaption>{media.caption}</figcaption> : null}
+                  </figure>
+                ) : null}
               </section>
-            ))}
+              );
+            })}
 
             {faq.length > 0 ? (
               <section id="faq">
@@ -123,6 +187,7 @@ export default function BlurFacesInPhotosPage({ content, config }: Props) {
               <p className="aside-note">No upload. No account needed.</p>
             </div>
           </aside>
+        </div>
         </div>
       </main>
       <SiteFooter config={config} />
