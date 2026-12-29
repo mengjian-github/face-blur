@@ -5,6 +5,7 @@ import type { SiteConfig, Route } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { Faq, HeroTool as HeroToolBlock } from "../Layout";
 import BlurTool from "./BlurTool";
+import Link from "next/link";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 // The long-form guide: the working editor on the stage band first (title, one
@@ -185,6 +186,13 @@ export default function BlurFacesInPhotosPage({ content, config }: Props) {
                 {editorCta ? editorCta.label : "Open the editor"}
               </a>
               <p className="aside-note">No upload. No account needed.</p>
+            </div>
+            <div className="aside-card">
+              <div className="aside-title">Blur, pixelate or opaque?</div>
+              <p>
+                Compare the methods and see what blurring alone leaves behind in our{" "}
+                <Link href="/face-anonymizer/">face anonymizer guide</Link>.
+              </p>
             </div>
           </aside>
         </div>
