@@ -111,6 +111,7 @@ main#main > * { min-width: 0; }
 .hero .lede { color: #d9dbde; margin-top: 12px; font-size: 17px; }
 .hero .lede a { color: var(--accent); font-weight: 700; }
 .tool-hint { color: #b9bdc3; font-size: 15px; margin: 6px auto 0; max-width: 76ch; }
+.ss-hero-tool > .tool-hint { color: var(--text-muted); margin: 0 auto 16px; text-align: center; text-wrap: balance; }
 .article-body .tool-hint { color: var(--text-muted); margin: 0 0 14px; }
 
 /* ---- tool workbench ---- */
