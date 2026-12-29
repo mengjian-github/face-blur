@@ -563,13 +563,50 @@ async function handleContact(request, url, env) {
   return json({ stored: true, error: null });
 }
 
+// Server-only event names: the Worker emits these itself (checkout grants and
+// refunds use evs_<16 lower hex> order ids); a client POST carrying one is
+// rejected, never persisted.
+const SERVER_ONLY_EVENT_NAMES = new Set(["checkout_started", "purchase", "refund"]);
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,63}$/;
+const PATH_RE = /^\/[A-Za-z0-9\-._~!$&'()*+,;=:@%/]{0,300}$/;
+
+async function handleSiteEvent(request, url, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "bad_json" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "bad_payload" }, 400);
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  if (!EVENT_NAME_RE.test(name)) return json({ error: "bad_name" }, 400);
+  if (SERVER_ONLY_EVENT_NAMES.has(name)) return json({ error: "server_only_name" }, 400);
+  const path = typeof body.path === "string" && PATH_RE.test(body.path) ? body.path : "/";
+  const props = body.props && typeof body.props === "object" && !Array.isArray(body.props)
+    ? JSON.parse(JSON.stringify(body.props))
+    : {};
+  const siteVersionId = typeof props.site_version_id === "string" && /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(props.site_version_id)
+    ? props.site_version_id : null;
+  const probe = props.probe ? 1 : 0;
+  const entrance = props.entrance ? 1 : 0;
+  const sid = typeof body.sid === "string" && body.sid.length <= 64 ? body.sid : null;
+  // Consent: the kit only sends in consented, anonymous-safe mode; a probe
+  // event (automated browser, self-test) is still stored but flagged so
+  // reporting filters it out.
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (name, path, props, site_version_id, probe, entrance, sid, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(name, path, JSON.stringify(props), siteVersionId, probe, entrance, sid, Date.now()).run();
+  } catch (err) {
+    return json({ error: "storage_failed", message: String(err && err.message || err) }, 500);
+  }
+  return json({ received: true });
+}
+
 export async function handleApi(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
   if (path === "/api/_site/contact") return handleContact(request, url, env);
   if (path === "/api/_site/events") {
-    // Aggregate-mode sink for the kit's analytics beacon: accepted, no storage.
-    return json({ received: true });
+    // Site event sink: validate, persist to this site's isolated D1, then ack.
+    return handleSiteEvent(request, url, env);
   }
   if (path.startsWith("/api/auth/")) return handleAuth(request, url, env);
   if (path.startsWith("/api/pay/")) return handlePay(request, url, env);
