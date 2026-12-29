@@ -97,6 +97,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   const [exported, setExported] = useState("");
   const masked = useRef<HTMLCanvasElement | null>(null);
   const request = useRef(0);
+  const maskRevision = useRef(0);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const displayRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -223,6 +224,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   };
   const changeMasks = (updated: (current: Mask[]) => Mask[]) => {
     masked.current = null;
+    maskRevision.current++;
     setMasks(updated);
     setShowOriginal(false);
     setExported("");
@@ -284,17 +286,14 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   }, [phase, masks, strength, showOriginal]);
 
   const exportAs = async (mime: "image/png" | "image/jpeg") => {
+    // A manual box can be drawn while detection is still pending.
+    const image = imgRef.current;
+    if (scanning || phase !== "success" || !image || !masks.length) return;
+    const ticket = request.current;
+    const revision = maskRevision.current;
+    const isCurrent = () => request.current === ticket && maskRevision.current === revision && imgRef.current === image;
     try {
-      let fresh: HTMLCanvasElement | null = null;
-      if (imgRef.current && masks.length) {
-        try {
-          fresh = redacted(imgRef.current, masks, strength);
-        } catch {
-          fresh = null;
-        }
-      }
-      const out = fresh ?? masked.current;
-      if (phase !== "success" || !out || !masks.length) return;
+      const out = redacted(image, masks, strength);
       const ext = mime === "image/png" ? "png" : "jpg";
       const base = fileName.replace(/\.[^.]+$/, "") || "photo";
       setError("");
@@ -304,6 +303,8 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
           else reject(new Error("export encoding failed"));
         }, mime, mime === "image/jpeg" ? 0.92 : undefined);
       });
+      // Ignore an encoding callback for a photo or selection that has changed.
+      if (!isCurrent()) return;
       const link = document.createElement("a");
       const url = URL.createObjectURL(blob);
       try {
@@ -317,6 +318,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
       }
       setExported(ui["tool.exported"]);
     } catch {
+      if (!isCurrent()) return;
       // Keep the file, masks, last result and phase so retry in place works immediately.
       setError("Export could not finish. Your photo and masks are still here — check your browser's download permission and click download again.");
     }
@@ -399,7 +401,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
                 max={6}
                 step={1}
                 value={7 - strength}
-                onChange={(e) => { masked.current = null; setExported(""); setShowOriginal(false); setStrength(7 - Number(e.target.value)); }}
+                onChange={(e) => { maskRevision.current++; masked.current = null; setExported(""); setShowOriginal(false); setStrength(7 - Number(e.target.value)); }}
               />
               <output htmlFor="fb-strength">{7 - strength}</output>
             </div>
@@ -414,8 +416,8 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
             </div>
           )}
           <div className="tool-bar">
-            <button type="button" className="ss-primary" disabled={!masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
-            <button type="button" className="ss-secondary" disabled={!masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
+            <button type="button" className="ss-primary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
+            <button type="button" className="ss-secondary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
             <button type="button" className="quiet-link" onClick={() => { ++request.current; setScanning(false); masked.current = null; dragStart.current = null; setPhase("idle"); setMasks([]); setError(""); setStatus(""); setExported(""); imgRef.current = null; }}>
               {ui["tool.startOver"]}
             </button>
