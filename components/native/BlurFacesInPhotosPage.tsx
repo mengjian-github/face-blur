@@ -186,6 +186,13 @@ export default function BlurFacesInPhotosPage({ content, config }: Props) {
               </a>
               <p className="aside-note">No upload. No account needed.</p>
             </div>
+            <div className="aside-card">
+              <div className="aside-title">Blur, pixelate or opaque?</div>
+              <p>
+                Compare the methods and see what blurring alone leaves behind in our{" "}
+                <Link href="/face-anonymizer/">face anonymizer guide</Link>.
+              </p>
+            </div>
           </aside>
         </div>
         </div>

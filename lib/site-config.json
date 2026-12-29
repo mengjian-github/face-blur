@@ -266,12 +266,27 @@
       "copyContractRef": "copy:3aac53e9c0e63993d06d01871154278052032ab5393f706b100ae13d9dba0789",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/face-anonymizer/",
+      "contentKey": "face-anonymizer",
+      "role": "guide",
+      "title": "Face Anonymizer Guide: How to Anonymize Faces in Photos",
+      "description": "Compare blur, pixelate and opaque masks for real face anonymization, check for missed faces, strip EXIF GPS, and finish the whole pass offline.",
+      "index": true,
+      "navLabel": "Face anonymizer",
+      "lastModified": "2026-12-29",
+      "canonical": "/face-anonymizer/"
     }
   ],
   "nav": [
     {
       "label": "Home",
       "href": "/"
+    },
+    {
+      "label": "Face anonymizer",
+      "href": "/face-anonymizer/"
     },
     {
       "label": "Pricing",
