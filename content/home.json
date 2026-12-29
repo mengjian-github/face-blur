@@ -114,7 +114,7 @@
     {
       "id": "missed-faces",
       "title": "Check before you publish",
-      "body": "No face anonymizer catches every face, and this one does not claim to. When the detector may have missed something, the page warns you before export, and a manual box is always one click away.",
+      "body": "No face anonymizer catches every face, and this one does not claim to. When the detector may have missed something, the page warns you before export, and a manual box is always one click away. The [face anonymizer guide](/face-anonymizer/) walks the full pass — pick a method, cover every face, check for misses — step by step.",
       "items": [
         {
           "title": "Missed face warning",
