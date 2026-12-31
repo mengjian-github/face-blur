@@ -286,6 +286,8 @@ input[type="range"] { accent-color: var(--accent); width: 160px; }
 
 /* tables in copy */
 .table-wrap { overflow-x: auto; }
+/* Keep narrow viewports from crushing the label/value columns into one word per line. */
+.table-wrap > table.data { min-inline-size: 34rem; }
 table.data { border-collapse: collapse; width: 100%; margin-block: 16px; }
 table.data th, table.data td { text-align: left; padding: 12px 14px; font-size: 16px; border-bottom: 1px solid var(--line); }
 table.data thead th { border-bottom: 2px solid var(--stage); font-weight: 700; }

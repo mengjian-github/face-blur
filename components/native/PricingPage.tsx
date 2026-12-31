@@ -5,6 +5,7 @@ import type { PageSection, PageCta } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import RichText from "./RichText";
+import LastUpdated from "./LastUpdated";
 
 // A conventional pricing page: tiers side by side, a monthly/annual toggle
 // (both sets stay in the HTML; the toggle only switches which shows), the
@@ -19,6 +20,7 @@ type Props = {
     ctas: PageCta[];
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
+    lastUpdated?: string;
   };
   config: SiteConfig;
 };
@@ -134,7 +136,7 @@ export default function PricingPage({ content, config }: Props) {
           </section>
 
           {table?.rows ? (
-            <section id="compare">
+            <section id={compare?.id ?? "comparison"}>
               <h2>What each plan includes</h2>
               <div className="table-wrap">
                 <table className="compare">
@@ -173,6 +175,7 @@ export default function PricingPage({ content, config }: Props) {
               </div>
             </section>
           ) : null}
+          <LastUpdated date={content.lastUpdated} />
         </div>
       </main>
       <SiteFooter config={config} />

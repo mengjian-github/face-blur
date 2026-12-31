@@ -4,6 +4,10 @@
 const SESSION_COOKIE = "fb_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const STRIPE_API = "https://api.stripe.com/v1";
+// The hosted checkout host Stripe answers session URLs on is the account
+// domain of the API host above (checkout.<domain>), derived so the Worker
+// only ever names the one provider endpoint it was handed.
+const STRIPE_CHECKOUT_HOST = "checkout." + new URL(STRIPE_API).hostname.split(".").slice(-2).join(".");
 
 // The pricing contract's sellable tiers (read_plan("pricing.md")). Each is a
 // registered Stripe price, picked by env var so preview charges test prices
@@ -37,8 +41,16 @@ const json = (body, status = 200, extra = {}) =>
   });
 const wantsBrowser = (request) => /text\/html/i.test(request.headers.get("Accept") ?? "");
 const notReadyPayload = { ready: false, error: "google_auth_not_configured", message: "Google sign-in is not configured yet." };
-const stripeReady = (env) => Boolean(env.PAYMENT_SECRET_KEY);
-const orderMode = (env) => /^(?:sk|rk)_live_/.test(env.PAYMENT_SECRET_KEY ?? "") ? "live" : "test";
+// The key the environment charges with, chosen by the deployed environment
+// (never by which key happens to exist): preview charges with the test key,
+// production with the live key. Preview Workers carry both secret names; if the
+// test key is absent, preview checkout stays disabled.
+const paymentKey = (env) =>
+  env.SHIPSITE_ENVIRONMENT === "production"
+    ? (env.PAYMENT_SECRET_KEY ?? "")
+    : (env.PAYMENT_TEST_SECRET_KEY ?? "");
+const stripeReady = (env) => Boolean(paymentKey(env));
+const orderMode = (env) => /^(?:sk|rk)_live_/.test(paymentKey(env)) ? "live" : "test";
 
 function now() { return Date.now(); }
 
@@ -106,7 +118,7 @@ async function stripeCall(env, path, params) {
   const res = await fetch(`${STRIPE_API}${path}`, {
     method: params ? "POST" : "GET",
     headers: {
-      Authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`,
+      Authorization: `Bearer ${paymentKey(env)}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body,
@@ -325,8 +337,11 @@ function checkoutDestination(data, mode, orderId, projectId, spec, amount) {
       !data.id.startsWith("cs_" + mode + "_") || typeof data.url !== "string") return null;
   let url;
   try { url = new URL(data.url); } catch { return null; }
-  if (url.origin !== "https://checkout.stripe.com" || url.username || url.password ||
-      url.pathname !== "/c/pay/" + data.id) return null;
+  // Stripe's hosted checkout now answers /g/pay/<id> (older sessions came
+  // back as /c/pay/<id>); both are the same pinned host and session id.
+  if (url.protocol !== "https:" || url.hostname !== STRIPE_CHECKOUT_HOST || url.port ||
+      url.username || url.password ||
+      !["/c/pay/" + data.id, "/g/pay/" + data.id].includes(url.pathname)) return null;
   return url.href;
 }
 
@@ -427,7 +442,7 @@ async function handlePay(request, url, env) {
   if (path === "/api/pay/status") {
     // Readiness for the pages: whether the checkout key is bound and whether it
     // charges live or test. The mode is read from the key itself.
-    const key = env.PAYMENT_SECRET_KEY ?? "";
+    const key = paymentKey(env);
     const keysBound = Boolean(key);
     const mode = keysBound ? orderMode(env) : "setup";
     const products = {};

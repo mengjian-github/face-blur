@@ -211,23 +211,39 @@
         }
       ],
       "table": {
-        "columns": ["Check", "How to check", "Expected"],
+        "columns": [
+          "Check",
+          "How to check",
+          "Expected"
+        ],
         "rows": [
           {
             "label": "Dimensions",
-            "cells": ["Open the file and read its size, or check Properties → Details", "1200 × 1800 — full resolution, nothing downscaled"]
+            "cells": [
+              "Open the file and read its size, or check Properties → Details",
+              "1200 × 1800 — full resolution, nothing downscaled"
+            ]
           },
           {
             "label": "Format",
-            "cells": ["Read the file extension; confirm it matches the format you picked in the editor", "PNG or JPEG, exactly as chosen"]
+            "cells": [
+              "Read the file extension; confirm it matches the format you picked in the editor",
+              "PNG or JPEG, exactly as chosen"
+            ]
           },
           {
             "label": "Metadata",
-            "cells": ["Windows: right-click → Properties → Details. macOS: open the file, press Cmd-I", "No camera make, no GPS coordinates, no capture-date fields"]
+            "cells": [
+              "Windows: right-click → Properties → Details. macOS: open the file, press Cmd-I",
+              "No camera make, no GPS coordinates, no capture-date fields"
+            ]
           },
           {
             "label": "Size on disk",
-            "cells": ["Compare with the 234 KB sample and the pixel count", "Same order of magnitude for PNG; JPEG smaller"]
+            "cells": [
+              "Compare with the 234 KB sample and the pixel count",
+              "Same order of magnitude for PNG; JPEG smaller"
+            ]
           }
         ]
       },
@@ -437,5 +453,6 @@
         ]
       }
     ]
-  }
+  },
+  "lastUpdated": "2026-12-31"
 }

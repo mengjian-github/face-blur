@@ -20,6 +20,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-31 · QA keeps finding: commerce:site-payment-redirect: the buyer stayed on the pricing page instead of reaching Stripe's hosted checkout (HTTP 200) — Trace the selected buy control, its sign-in return and the response that ke — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_40697355-dc3)
 - 2026-12-29 · QA keeps finding: route-1:jtbd-e2e-failed:file-transform:local-face-blur:success state reached but the output surface is empty — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_e5855b50-a3e-infra-qa)
 
 ## Lessons

@@ -3,6 +3,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import HeroTool from "../HeroTool";
 import RichText from "./RichText";
+import LastUpdated from "./LastUpdated";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 // The home page: one-line title and the working editor on the graphite stage
@@ -18,6 +19,7 @@ type Props = {
     ctas: { label: string; href: string; product?: string }[];
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
+    lastUpdated?: string;
   };
   config: SiteConfig;
 };
@@ -143,6 +145,7 @@ export default function HomePage({ content, config }: Props) {
             <a className="tool-link" href="#tool">Choose a photo</a>
           </div>
         </section>
+          <LastUpdated date={content.lastUpdated} />
       </main>
       <SiteFooter config={config} />
     </>

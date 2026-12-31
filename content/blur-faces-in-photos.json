@@ -18,7 +18,7 @@
   ],
   "sections": [
     {
-      "id": "three-passes",
+      "id": "steps",
       "title": "How to blur faces in photos: the three passes",
       "body": "A reliable result takes three passes over the picture: get it in, get every face covered, get a checked file out. Work on a copy of the picture when you want to keep an untouched original for your own archive.",
       "steps": [
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "id": "missed-faces",
+      "id": "missed-face-check",
       "title": "Faces the detector misses: profiles, glasses, distance",
       "body": "No detector is complete, and the honest way to blur multiple faces is to assume the first sweep missed one. The three usual escapes are a face turned in profile, glasses throwing a hard reflection across the eyes, and small heads far from the camera — plus strong backlight, which flattens features into a silhouette. This page's own re-boxing flow turns each miss into a thirty-second fix.",
       "steps": [
@@ -245,5 +245,6 @@
         }
       }
     ]
-  }
+  },
+  "lastUpdated": "2026-12-31"
 }

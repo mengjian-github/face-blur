@@ -3,6 +3,7 @@ import type { PageSection, PageCta } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
 import RichText from "./RichText";
+import LastUpdated from "./LastUpdated";
 
 // Shared document layout for the legal and help pages: a centred reading
 // column, the page's CTAs under the lede, sections in the order the copy
@@ -17,6 +18,7 @@ type Props = {
     ctas: PageCta[];
     sections: PageSection[];
     faq?: { question: string; answer: string }[];
+    lastUpdated?: string;
   };
   config: SiteConfig;
   extra?: ReactNode;
@@ -86,6 +88,18 @@ export default function DocPage({ content, config, extra }: Props) {
                 <RichText text={s.body} />
               </p>
               <DocTable table={s.table} />
+              {s.steps && s.steps.length > 0 ? (
+                <ol className="step-list">
+                  {s.steps.map((step) => (
+                    <li key={step.title}>
+                      <div>
+                        <h3>{step.title}</h3>
+                        <p><RichText text={step.body} /></p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
               {s.items && s.items.length > 0 ? (
                 <ul>
                   {s.items.map((item) => (
@@ -107,6 +121,7 @@ export default function DocPage({ content, config, extra }: Props) {
               </a>
             </section>
           ) : null}
+          <LastUpdated date={content.lastUpdated} />
         </div>
       </main>
       <SiteFooter config={config} />

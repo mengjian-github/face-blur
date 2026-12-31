@@ -132,5 +132,6 @@
       "question": "Can I keep one person's face visible in a group photo?",
       "answer": "Yes. Use the single-face switch to unmask only the person who consented to appear; every other face keeps its mask. Detection covers all faces by default, so visible people are a deliberate exception, never an oversight."
     }
-  ]
+  ],
+  "lastUpdated": "2026-12-31"
 }
