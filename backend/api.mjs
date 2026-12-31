@@ -5,16 +5,30 @@ const SESSION_COOKIE = "fb_session";
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const STRIPE_API = "https://api.stripe.com/v1";
 
+// The pricing contract's sellable tiers (read_plan("pricing.md")). Each is a
+// registered Stripe price, picked by env var so preview charges test prices
+// and production charges live prices for the same tier id.
+const TIER_PLANS = {
+  pro: { tier: "pro", period: "monthly", amountCents: 900, priceEnv: "STRIPE_PRICE_PRO", productEnv: "STRIPE_PRODUCT_PRO" },
+  "pro-annual": { tier: "pro", period: "annual", amountCents: 9000, priceEnv: "STRIPE_PRICE_PRO_ANNUAL", productEnv: "STRIPE_PRODUCT_PRO_ANNUAL" },
+  studio: { tier: "studio", period: "monthly", amountCents: 2400, priceEnv: "STRIPE_PRICE_STUDIO", productEnv: "STRIPE_PRODUCT_STUDIO" },
+  "studio-annual": { tier: "studio", period: "annual", amountCents: 24000, priceEnv: "STRIPE_PRICE_STUDIO_ANNUAL", productEnv: "STRIPE_PRODUCT_STUDIO_ANNUAL" },
+};
+
+// Intro offer the pricing page states: Pro's first month is $5 for new
+// customers. Applied as a one-time $4-off promotion code restricted to a
+// customer's first purchase; a returning buyer pays the full monthly price.
+const INTRO_OFFER = { plan: "pro", amountCents: 500, discountCents: 400 };
+
+// The recurring tier a contract plan grants (used for entitlements).
 const TIER_LIMITS = {
   free: { tier: "free", photosPerBatch: 5, reviewGrid: false, csvManifest: false },
   pro: { tier: "pro", photosPerBatch: 200, reviewGrid: true, csvManifest: true },
   studio: { tier: "studio", photosPerBatch: 1000, reviewGrid: true, csvManifest: true },
 };
 
-const TIER_PRICE = {
-  pro: { monthly: 900, annual: 9000, tier: "pro" },
-  studio: { monthly: 2400, annual: 24000, tier: "studio" },
-};
+const orderCents = (order) =>
+  typeof order?.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null;
 
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), {
@@ -24,6 +38,7 @@ const json = (body, status = 200, extra = {}) =>
 const wantsBrowser = (request) => /text\/html/i.test(request.headers.get("Accept") ?? "");
 const notReadyPayload = { ready: false, error: "google_auth_not_configured", message: "Google sign-in is not configured yet." };
 const stripeReady = (env) => Boolean(env.PAYMENT_SECRET_KEY);
+const orderMode = (env) => /^(?:sk|rk)_live_/.test(env.PAYMENT_SECRET_KEY ?? "") ? "live" : "test";
 
 function now() { return Date.now(); }
 
@@ -97,6 +112,55 @@ async function stripeCall(env, path, params) {
     body,
   });
   return { status: res.status, data: await res.json().catch(() => ({})) };
+}
+
+// Pro's first-month intro is one $4-off coupon, redeemed once, restricted to a
+// customer's first purchase. Created on the payment platform the first time a
+// checkout needs it, then reused by its stable id derived from this project.
+async function ensureIntroPromotionCode(env) {
+  const projectId = String(env.SHIPSITE_PROJECT_ID ?? "site");
+  const slug = projectId.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 20) || "site";
+  const couponId = `intro_${slug}_pro_first_month`;
+  const promoCode = `INTRO-${slug.toUpperCase().slice(0, 12)}-PRO`;
+  // Query by the buyer-facing code, never by object ID. An inactive or
+  // ambiguous result cannot silently re-enable an expired offer.
+  const lookup = await stripeCall(env, `/promotion_codes?code=${encodeURIComponent(promoCode)}&limit=2`);
+  const matches = lookup.data?.data;
+  if (lookup.status !== 200 || !Array.isArray(matches) || lookup.data?.has_more !== false || matches.length > 1)
+    throw new Error("promotion_lookup_failed");
+  function checkedId(promo) {
+    const reference = promo?.promotion?.type === "coupon" ? promo.promotion.coupon : promo?.coupon;
+    const id = typeof reference === "string" ? reference : reference?.id;
+    if (typeof promo?.id !== "string" || !promo.id.trim() || promo.active !== true ||
+        promo.code !== promoCode || id !== couponId || promo.restrictions?.first_time_transaction !== true ||
+        promo.customer || promo.customer_account) throw new Error("promotion_unavailable");
+    return promo.id;
+  }
+  const prior = await stripeCall(env, `/coupons/${encodeURIComponent(couponId)}`);
+  let coupon = prior;
+  if (!matches.length && prior.status === 404) {
+    coupon = await stripeCall(env, "/coupons", {
+      id: couponId,
+      name: "Pro first month $5 (new customers)",
+      amount_off: String(INTRO_OFFER.discountCents),
+      currency: "usd",
+      duration: "once",
+      max_redemptions: "100000",
+    });
+  }
+  const saved = coupon.data;
+  if (coupon.status !== 200 || saved?.id !== couponId || saved.valid !== true ||
+      saved.currency !== "usd" || saved.duration !== "once" || saved.amount_off !== INTRO_OFFER.discountCents)
+    throw new Error("coupon_unavailable");
+  if (matches.length) return checkedId(matches[0]);
+  const created = await stripeCall(env, "/promotion_codes", {
+    "promotion[type]": "coupon",
+    "promotion[coupon]": couponId,
+    code: promoCode,
+    "restrictions[first_time_transaction]": "true",
+  });
+  if (created.status !== 200) throw new Error("promotion_code_create_failed");
+  return checkedId(created.data);
 }
 
 // ---- Stripe webhook signature verification (v1 scheme) -------------------
@@ -251,8 +315,128 @@ async function currentTier(request, env) {
   return { tier: row?.tier && TIER_LIMITS[row.tier] ? row.tier : "free", session };
 }
 
+// Keep browser navigation separate from API clients requesting a JSON session.
+function checkoutDestination(data, mode, orderId, projectId, spec, amount) {
+  if (data?.mode !== "subscription" || data.livemode !== (mode === "live") ||
+      data.client_reference_id !== orderId || data.metadata?.order_id !== orderId ||
+      data.metadata.shipsite_project_id !== projectId || data.metadata.tier !== spec.tier ||
+      data.metadata.period !== spec.period || data.amount_subtotal !== spec.amountCents || data.currency !== "usd" || data.amount_total !== amount ||
+      typeof data.id !== "string" || !/^cs_(test|live)_[A-Za-z0-9]{8,200}$/.test(data.id) ||
+      !data.id.startsWith("cs_" + mode + "_") || typeof data.url !== "string") return null;
+  let url;
+  try { url = new URL(data.url); } catch { return null; }
+  if (url.origin !== "https://checkout.stripe.com" || url.username || url.password ||
+      url.pathname !== "/c/pay/" + data.id) return null;
+  return url.href;
+}
+
+async function checkoutEvent(env, name, orderId, plan, probe, error) {
+  if (!env.DB) return;
+  try {
+    const props = { order_id: orderId, plan, mode: orderMode(env), probe, error };
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (name, path, props, probe, entrance, created_at) VALUES (?, ?, ?, ?, 0, ?)"
+    ).bind(name, "/api/pay/checkout", JSON.stringify(props), probe, now()).run();
+  } catch {
+    // A telemetry failure must never cause another checkout attempt.
+    console.warn("checkout_event_unavailable");
+  }
+}
+
+async function checkoutResponse(request, url, env) {
+  const browser = request.method === "GET" && (wantsBrowser(request) ||
+    (request.headers.get("Sec-Fetch-Mode") === "navigate" && !/application\/json/i.test(request.headers.get("Accept") || "")));
+  const redirect = (location) => new Response(null, {
+    status: 303, headers: { Location: location, "Cache-Control": "private, no-store" },
+  });
+  const plan = url.searchParams.get("plan") ?? "";
+  const spec = Object.hasOwn(TIER_PLANS, plan) ? TIER_PLANS[plan] : null;
+  const probe = request.headers.get("x-shipsite-probe") === "1" ? 1 : 0;
+  let orderId = null;
+  const fail = async (status, error, message = "Checkout is unavailable. Please try again later.") => {
+    if (orderId) await checkoutEvent(env, "checkout_error", orderId, plan, probe, error);
+    return browser ? redirect("/pricing/?checkout=failed") : json({ url: null, error, message }, status);
+  };
+  if (!["GET", "POST"].includes(request.method)) return fail(405, "method_not_allowed");
+  if (!stripeReady(env)) return fail(503, "stripe_not_connected", "Checkout is not connected yet.");
+  if (!spec || url.searchParams.getAll("plan").length !== 1) return fail(400, "unknown_plan", "Unknown plan.");
+  const periods = url.searchParams.getAll("period");
+  if (periods.length > 1 || (periods[0] && periods[0] !== spec.period))
+    return fail(400, "wrong_period", "That plan bills " + spec.period + ".");
+  const priceId = env[spec.priceEnv];
+  if (!priceId) return fail(503, "missing_price", "Checkout is not connected yet.");
+  if (!env.DB || !env.SHIPSITE_PROJECT_ID) return fail(503, "checkout_unavailable");
+  try {
+    const session = await readSession(request, env);
+    const mode = orderMode(env);
+    orderId = crypto.randomUUID();
+    let intro = false;
+    if (INTRO_OFFER.plan === plan && spec.period === "monthly") {
+      const prior = await env.DB.prepare(
+        "SELECT 1 FROM shipsite_orders WHERE user_key = ? AND status IN ('active','refunded') AND mode = ? LIMIT 1"
+      ).bind(session?.user_key ?? "", mode).first();
+      intro = !prior;
+    }
+    const promoCodeId = intro ? await ensureIntroPromotionCode(env) : null;
+    if (intro && (typeof promoCodeId !== "string" || !promoCodeId.trim()))
+      return fail(502, "checkout_failed");
+
+    const chargedCents = intro ? INTRO_OFFER.amountCents : spec.amountCents;
+    const inserted = await env.DB.prepare(
+      "INSERT INTO shipsite_orders (id, user_key, email, tier, period, mode, provider, status, amount_usd, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)"
+    ).bind(orderId, session?.user_key ?? null, session?.email ?? null, spec.tier, spec.period,
+      mode, "stripe", chargedCents / 100, now(), now()).run();
+    if (!inserted.success || inserted.meta?.changes !== 1) return fail(503, "checkout_unavailable");
+    const params = {
+      mode: "subscription",
+      "line_items[0][quantity]": "1",
+      "line_items[0][price]": priceId,
+      client_reference_id: orderId,
+      "metadata[order_id]": orderId,
+      "metadata[tier]": spec.tier,
+      "metadata[period]": spec.period,
+      "metadata[intro]": intro ? "1" : "0",
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+      "metadata[shipsite_tier_id]": spec.tier,
+      "subscription_data[metadata][order_id]": orderId,
+      "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+      "subscription_data[metadata][shipsite_tier_id]": spec.tier,
+      success_url: `${url.origin}/api/pay/return?order_id=${orderId}&plan=${spec.tier}`,
+      cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
+    };
+    if (session?.email) params.customer_email = session.email;
+    if (promoCodeId) params["discounts[0][promotion_code]"] = promoCodeId;
+    if (probe) params["metadata[probe]"] = "1";
+    const { status, data } = await stripeCall(env, "/checkout/sessions", params);
+    const destination = status >= 200 && status < 300 &&
+      checkoutDestination(data, mode, orderId, env.SHIPSITE_PROJECT_ID, spec, chargedCents);
+    if (!destination) return fail(502, "checkout_failed");
+    const saved = await env.DB.prepare("UPDATE shipsite_orders SET provider_order_id = ?, updated_at = ? WHERE id = ? AND status = 'pending'")
+      .bind(data.id, now(), orderId).run();
+    if (!saved.success || saved.meta?.changes !== 1) return fail(503, "checkout_unavailable");
+    await checkoutEvent(env, "checkout_started", orderId, plan, probe);
+    return browser ? redirect(destination) : json({ url: destination, error: null, order_id: orderId });
+  } catch {
+    return fail(502, "checkout_failed");
+  }
+}
+
 async function handlePay(request, url, env) {
   const path = url.pathname;
+
+  if (path === "/api/pay/status") {
+    // Readiness for the pages: whether the checkout key is bound and whether it
+    // charges live or test. The mode is read from the key itself.
+    const key = env.PAYMENT_SECRET_KEY ?? "";
+    const keysBound = Boolean(key);
+    const mode = keysBound ? orderMode(env) : "setup";
+    const products = {};
+    for (const [tier, plan] of Object.entries(TIER_PLANS)) {
+      const product = env[plan.productEnv];
+      if (product) products[tier] = product;
+    }
+    return json({ ready: keysBound && Object.keys(products).length > 0, keysBound, mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
+  }
 
   if (path === "/api/pay/plan") {
     const { tier, session } = await currentTier(request, env);
@@ -268,57 +452,7 @@ async function handlePay(request, url, env) {
     });
   }
 
-  if (path === "/api/pay/checkout") {
-    if (!stripeReady(env)) {
-      return json({ url: null, error: "stripe_not_connected", message: "Checkout is not connected yet." }, 503);
-    }
-    const plan = url.searchParams.get("plan") ?? "";
-    const period = url.searchParams.get("period") === "annual" ? "annual" : "monthly";
-    const spec = TIER_PRICE[plan];
-    if (!spec) return json({ url: null, error: "unknown_plan", message: "Unknown plan." }, 400);
-    const amount = spec[period];
-    const session = await readSession(request, env);
-    const orderId = crypto.randomUUID();
-    if (env.DB) {
-      await env.DB.prepare(
-        "INSERT INTO shipsite_orders (id, user_key, email, tier, period, mode, provider, status, amount_usd, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)"
-      ).bind(orderId, session?.user_key ?? null, session?.email ?? null, spec.tier, period,
-        env.PAYMENT_SECRET_KEY?.startsWith("sk_live_") || env.PAYMENT_SECRET_KEY?.startsWith("rk_live_") ? "live" : "test",
-        "stripe", amount / 100, now(), now()).run();
-    }
-    const params = {
-      mode: "subscription",
-      "line_items[0][quantity]": "1",
-      "line_items[0][price_data][currency]": "usd",
-      "line_items[0][price_data][unit_amount]": String(amount),
-      "line_items[0][price_data][recurring][interval]": period === "annual" ? "year" : "month",
-      "line_items[0][price_data][product_data][name]": `Face Blur ${spec.tier === "pro" ? "Pro" : "Studio"} (${period})`,
-      client_reference_id: orderId,
-      "metadata[order_id]": orderId,
-      "metadata[tier]": spec.tier,
-      "metadata[period]": period,
-      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-      "metadata[shipsite_tier_id]": spec.tier,
-      "subscription_data[metadata][order_id]": orderId,
-      "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-      "subscription_data[metadata][shipsite_tier_id]": spec.tier,
-      "payment_intent_data[metadata][order_id]": orderId,
-      "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-      "payment_intent_data[metadata][shipsite_tier_id]": spec.tier,
-      success_url: `${url.origin}/api/pay/return?order_id=${orderId}&plan=${spec.tier}`,
-      cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
-    };
-    if (session?.email) params.customer_email = session.email;
-    const { status, data } = await stripeCall(env, "/checkout/sessions", params);
-    if (status !== 200 || !data.url) {
-      return json({ url: null, error: "checkout_failed", message: data?.error?.message ?? "Checkout failed." }, 502);
-    }
-    if (env.DB) {
-      await env.DB.prepare("UPDATE shipsite_orders SET provider_order_id = ?, updated_at = ? WHERE id = ?")
-        .bind(data.id, now(), orderId).run();
-    }
-    return json({ url: data.url, error: null, order_id: orderId });
-  }
+  if (path === "/api/pay/checkout") return checkoutResponse(request, url, env);
 
   if (path === "/api/pay/return") {
     if (!stripeReady(env)) return json({ status: "pending", error: "stripe_not_connected" }, 503);
@@ -333,7 +467,7 @@ async function handlePay(request, url, env) {
     const { status, data } = await stripeCall(env, `/checkout/sessions/${encodeURIComponent(providerOrderId)}`);
     if (status !== 200) return json({ status: "pending", tier: order.tier });
     const tier = order.tier;
-    const expectedCents = TIER_PRICE[tier]?.[order.period] ?? (typeof order.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null);
+    const expectedCents = orderCents(order);
     const projectId = String(data.metadata?.shipsite_project_id ?? "");
     if (
       data.payment_status !== "paid" ||
@@ -474,7 +608,7 @@ export async function fulfillStripeEvent(event, env) {
     }
 
     const tier = String(order.tier ?? "");
-    const expectedCents = TIER_PRICE[tier]?.[order.period] ?? (typeof order.amount_usd === "number" ? Math.round(order.amount_usd * 100) : null);
+    const expectedCents = orderCents(order);
     const tierTags = [metadata.tier, metadata.shipsite_tier_id].filter((value) => value != null && String(value) !== "");
     const tierMatches = TIER_LIMITS[tier] && tier !== "free" && tierTags.every((value) => String(value) === tier);
     if (!tierMatches || (metadata.period && metadata.period !== order.period)) {
