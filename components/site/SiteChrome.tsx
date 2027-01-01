@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { AccountArea } from "../AccountArea";
+import { SiteEvents } from "../SiteEvents";
 
 // The site's shared header and footer. The header renders the brand, one short
 // row of nav links and the primary action on a graphite bar that continues into
@@ -31,6 +32,7 @@ export function SiteHeader({ config }: { config: SiteConfig; currentPath?: strin
   const close = () => setOpen(false);
   return (
     <header className="site-header">
+      <SiteEvents />
       <div className="shell bar">
         <a className="brand" href="/" aria-label="Face Blur home">
           {/* eslint-disable-next-line @next/next/no-img-element */}

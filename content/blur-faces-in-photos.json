@@ -2,7 +2,7 @@
   "title": "Blur Faces in Photos — Free Local Editor | Face Blur",
   "description": "Learn how to blur faces in photos. Review automatic boxes, draw over missed areas, adjust blur strength and check a full-size PNG or JPG after export.",
   "h1": "Blur faces in photos",
-  "toolHint": "The embedded editor: auto masks plus manual boxes, per-face finish, flattened full-res export with EXIF GPS stripped.",
+  "toolHint": "Automatic face detection, manual boxes and a shared blur strength. Save a full-size PNG or JPG and check the exported file.",
   "heroText": "To blur faces in photos, start by deciding who should remain visible. Try the sample or choose a picture above. Compare the outlines with the original, draw a box over each missed area and inspect the downloaded file. You can practice the whole process on this page without creating an account.",
   "ctas": [
     {
