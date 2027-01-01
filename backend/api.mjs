@@ -345,10 +345,10 @@ function checkoutDestination(data, mode, orderId, projectId, spec, amount) {
   return url.href;
 }
 
-async function checkoutEvent(env, name, orderId, plan, probe, error) {
+async function checkoutEvent(env, name, orderId, plan, probe, error, extra) {
   if (!env.DB) return;
   try {
-    const props = { order_id: orderId, plan, mode: orderMode(env), probe, error };
+    const props = { order_id: orderId, plan, mode: orderMode(env), probe, ...extra, error };
     await env.DB.prepare(
       "INSERT INTO shipsite_events (name, path, props, probe, entrance, created_at) VALUES (?, ?, ?, ?, 0, ?)"
     ).bind(name, "/api/pay/checkout", JSON.stringify(props), probe, now()).run();
@@ -384,7 +384,8 @@ async function checkoutResponse(request, url, env) {
   try {
     const session = await readSession(request, env);
     const mode = orderMode(env);
-    orderId = crypto.randomUUID();
+    const evsBytes = crypto.getRandomValues(new Uint8Array(8));
+    orderId = "evs_" + Array.from(evsBytes, (b) => b.toString(16).padStart(2, "0")).join("");
     let intro = false;
     if (INTRO_OFFER.plan === plan && spec.period === "monthly") {
       const prior = await env.DB.prepare(
@@ -652,6 +653,11 @@ export async function fulfillStripeEvent(event, env) {
     }
     if (eventId) statements.push(dedupeStatement(env, eventId, type));
     await commitFulfilment(env, statements);
+    await checkoutEvent(env, "purchase", orderId, tier, order.probe ? 1 : 0, undefined, {
+      amount_usd: typeof object.amount_total === "number" ? object.amount_total / 100 : null,
+      provider: "stripe",
+      session_id: sessionId,
+    });
     return { received: true, order_id: orderId };
   }
 
@@ -688,6 +694,20 @@ export async function fulfillStripeEvent(event, env) {
 
   if (eventId) statements.push(dedupeStatement(env, eventId, type));
   await commitFulfilment(env, statements);
+  if (type === "charge.refunded" && object.id) {
+    const paymentRef = object.payment_intent ?? object.id;
+    const refunded = await env.DB
+      .prepare("SELECT id, tier, probe FROM shipsite_orders WHERE provider_order_id = ? OR id = ? LIMIT 1")
+      .bind(paymentRef, paymentRef)
+      .first();
+    if (refunded) {
+      await checkoutEvent(env, "refund", String(refunded.id), String(refunded.tier ?? ""), refunded.probe ? 1 : 0, undefined, {
+        amount_usd: typeof object.amount_refunded === "number" ? object.amount_refunded / 100 : null,
+        provider: "stripe",
+        refund_id: String(object.refunds?.data?.[0]?.id ?? object.id),
+      });
+    }
+  }
   return { received: true };
 }
 

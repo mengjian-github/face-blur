@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 import { detectFaces as detectFacesLocal, warmUp, type Box } from "../../lib/face-detect";
+import { track } from "../../lib/shipsite-events";
 
 // Local face blur editor. Everything — decoding, detection, masking, export —
 // runs in the browser; no fetch sends photo data anywhere. Detection uses the
@@ -396,7 +397,7 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
             </span>
             <span className="spacer" />
             <div className="segmented" role="group" aria-label={ui["tool.reviewTitle"]}>
-              <button type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal(true)}>{ui["tool.original"]}</button>
+              <button type="button" aria-pressed={showOriginal} onClick={() => { setShowOriginal(true); track("review_confirm", { faces: masks.length, manual: masks.filter(m => m.manual).length }); }}>{ui["tool.original"]}</button>
               <button type="button" aria-pressed={!showOriginal} onClick={() => setShowOriginal(false)}>{ui["tool.blurred"]}</button>
             </div>
             <div className="slider-row">
@@ -423,8 +424,8 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
             </div>
           )}
           <div className="tool-bar">
-            <button type="button" className="ss-primary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/png")}>{ui["tool.exportPng"]}</button>
-            <button type="button" className="ss-secondary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/jpeg")}>{ui["tool.exportJpg"]}</button>
+            <button type="button" className="ss-primary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/png")} data-shipsite-export="png">{ui["tool.exportPng"]}</button>
+            <button type="button" className="ss-secondary" disabled={scanning || !masks.length} onClick={() => void exportAs("image/jpeg")} data-shipsite-export="jpg">{ui["tool.exportJpg"]}</button>
             <button type="button" className="quiet-link" onClick={() => { ++request.current; setScanning(false); masked.current = null; dragStart.current = null; setPhase("idle"); setMasks([]); setError(""); setStatus(""); setExported(""); imgRef.current = null; }}>
               {ui["tool.startOver"]}
             </button>

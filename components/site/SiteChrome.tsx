@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { AccountArea } from "../AccountArea";
+import { SiteEvents } from "../SiteEvents";
 
 // The site's shared header and footer. The header renders the brand, one short
 // row of nav links and the primary action on a graphite bar that continues into
@@ -29,8 +30,13 @@ export function SiteHeader({ config }: { config: SiteConfig; currentPath?: strin
   const [open, setOpen] = useState(false);
   const nav = config.nav ?? [];
   const close = () => setOpen(false);
+  // Every page renders this header, so this is the one mount of the analytics
+  // kit: page_view, task_start/complete, export, cta_click and purchase reach
+  // POST /api/_site/events from real visits.
   return (
-    <header className="site-header">
+    <>
+      <SiteEvents />
+      <header className="site-header">
       <div className="shell bar">
         <a className="brand" href="/" aria-label="Face Blur home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -67,6 +73,7 @@ export function SiteHeader({ config }: { config: SiteConfig; currentPath?: strin
         </a>
       </nav>
     </header>
+    </>
   );
 }
 
