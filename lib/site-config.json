@@ -42,13 +42,13 @@
       ],
       "copyContractRef": "copy:fe1e2317b0e615d253f8d22a491c56605fd66ec19913b128ae5b89863ad13859",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/blur-faces-in-photos/",
       "contentKey": "blur-faces-in-photos",
       "title": "Blur Faces in Photos — Free Local Editor | Face Blur",
-      "description": "Learn how to blur faces in photos with a free local tool. Review automatic masks, fix missed faces, pixelate faces, and export clean images with no upload.",
+      "description": "Learn how to blur faces in photos. Review automatic boxes, draw over missed areas, adjust blur strength and check a full-size PNG or JPG after export.",
       "index": true,
       "canonical": "/blur-faces-in-photos/",
       "navLabel": "Blur Faces in Photos",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:8c79686288d7d90389746e8767f17e999406667e068527eea860f843ee0d53fa",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2027-01-01"
     },
     {
       "path": "/pricing/",
@@ -272,10 +272,10 @@
       "contentKey": "face-anonymizer",
       "role": "guide",
       "title": "Face Anonymizer Guide: How to Anonymize Faces in Photos",
-      "description": "Compare blur, pixelate and opaque masks for real face anonymization, check for missed faces, strip EXIF GPS, and finish the whole pass offline.",
+      "description": "Compare blur with other cover methods. Practice with a sample photo, check for missed faces and inspect the exported file for location data.",
       "index": true,
       "navLabel": "Face anonymizer",
-      "lastModified": "2026-12-29",
+      "lastModified": "2027-01-01",
       "canonical": "/face-anonymizer/"
     }
   ],

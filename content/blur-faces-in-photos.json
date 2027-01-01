@@ -1,9 +1,9 @@
 {
   "title": "Blur Faces in Photos — Free Local Editor | Face Blur",
-  "description": "Learn how to blur faces in photos with a free local tool. Review automatic masks, fix missed faces, pixelate faces, and export clean images with no upload.",
+  "description": "Learn how to blur faces in photos. Review automatic boxes, draw over missed areas, adjust blur strength and check a full-size PNG or JPG after export.",
   "h1": "Blur faces in photos",
   "toolHint": "The embedded editor: auto masks plus manual boxes, per-face finish, flattened full-res export with EXIF GPS stripped.",
-  "heroText": "Face Blur is a face blur tool that lets you blur faces in photos on your own device, with no upload. Drop a photo or open it above, check the amber face outlines, adjust any mask, and save a flattened image. The core editor is free to use, and you can try the sample before opening your own pictures.",
+  "heroText": "To blur faces in photos, start by deciding who should remain visible. Try the sample or choose a picture above. Compare the outlines with the original, draw a box over each missed area and inspect the downloaded file. You can practice the whole process on this page without creating an account.",
   "ctas": [
     {
       "label": "Blur my photos",
@@ -20,30 +20,30 @@
     {
       "id": "steps",
       "title": "How to blur faces in photos: the three passes",
-      "body": "A reliable result takes three passes over the picture: get it in, get every face covered, get a checked file out. Work on a copy of the picture when you want to keep an untouched original for your own archive.",
+      "body": "To blur faces in photos of a crowd, make three passes: get it in, get every face covered, get a checked file out. Work on a copy of the picture when you want to keep an untouched original for your own archive.",
       "steps": [
         {
           "title": "Pass one: add a photo and read the first sweep",
-          "body": "Open your picture in the editor above, or click **Try sample** to practice first. The local detector draws an amber outline over each face it finds and covers them by default, so you start from a full frame instead of an empty one. Look over the whole picture, corners and background included, before you trust that first sweep."
+          "body": "Open your picture in the editor above, or click **Try the sample photo** to practice first. The local detector draws an amber outline over each face it finds and covers them by default, so you start from a full frame instead of an empty one. Look over the whole picture, corners and background included, before you trust that first sweep."
         },
         {
           "title": "Pass two: decide who stays covered and who shows",
-          "body": "To keep one person visible in a group shot, unmask only that person and leave the others covered. Where an outline is missing, blur faces in picture form yourself: add a manual box over the face, drag it to move it, and pull an edge or corner until it covers hairlines, chin and ears where needed."
+          "body": "If you want to keep one person visible, choose the numbered Remove button for that box and inspect the result. Draw a new box over any missed face. Include the hairline, chin and ears if the person is in profile."
         },
         {
-          "title": "Pass three: pick the finish, save, and verify",
-          "body": "Set the finish per face — soft blur, pixelate faces, or an opaque mask — and turn the strength up until features stop reading through the cover. Export a full-resolution PNG or JPEG; the saved picture is flattened, so the censor becomes part of the pixels, not a layer someone can switch off. Open the file on disk and check it at normal viewing size before you share or print it."
+          "title": "Pass three. Adjust the blur and check your export",
+          "body": "Use the Blur strength slider and check each covered area in the preview. The slider applies to all boxes, including ones you draw yourself. Compare a face near the camera with the smallest face in the back row. If the same setting cannot cover both adequately, choose a different picture. Use Export PNG or Export JPG and open the download at its original dimensions."
         }
       ]
     },
     {
       "id": "missed-face-check",
       "title": "Faces the detector misses: profiles, glasses, distance",
-      "body": "No detector is complete, and the honest way to blur multiple faces is to assume the first sweep missed one. The three usual escapes are a face turned in profile, glasses throwing a hard reflection across the eyes, and small heads far from the camera — plus strong backlight, which flattens features into a silhouette. This page's own re-boxing flow turns each miss into a thirty-second fix.",
+      "body": "When you blur faces in photos taken through glass, check reflections as well as the people behind the window. Look closely at a face turned in profile, glasses reflecting a window and small heads in the background. Strong backlighting can reduce a person to a silhouette. A scan can miss any of these. Make a second pass in a different direction so that your eye is less likely to skip the same area twice.",
       "steps": [
         {
           "title": "Wait for the scan to settle",
-          "body": "The outlines appear when the local scan finishes; a very large picture can take a few seconds and the status line shows where it is. You may draw and delete manual boxes while it runs — late automatic outlines only ever add to what you drew, never overwrite your boxes or resurrect ones you deleted — but judge the coverage only once the scan has settled."
+          "body": "Wait for the scan to settle before you count boxes. You can draw while it runs, so a manual rectangle and a later automatic one can overlap. If a face stays blurred after you remove one box, look for another covering the same spot. Keep at least one box to enable export."
         },
         {
           "title": "Sweep the frame where misses cluster",
@@ -51,67 +51,67 @@
         },
         {
           "title": "Draw a manual box over each miss",
-          "body": "Drag on the canvas where the missing outline should sit. A manual box behaves like a detected one: same finish, same strength, same flattened full-resolution export. Nothing about it is second-class."
+          "body": "Drag across the area the detector missed. Start a little above the hairline and finish beyond the chin. Look at the two corners before releasing. Include an ear if it would help someone recognize a person in profile. The new area counts as one more box and takes the current blur setting."
         },
         {
-          "title": "Resize, compare, re-export",
-          "body": "Pull the edges until the box runs hairline to chin — ears too, if they show in profile. Toggle the original view to compare against the untouched picture, then export again. The previous file on disk is now stale; overwrite it so the copy you share is the one you checked last."
+          "title": "Replace a box, compare and export again",
+          "body": "Use Original to see which features need coverage, then return to Blurred. Read the number of boxes before making a correction. If one area is too small, remove that box and draw a larger one. Before you export, check the surrounding faces again. In a tight group, extending a rectangle can hide part of a neighboring face that you wanted to leave visible."
         }
       ],
       "items": [
         {
           "title": "If a box lands badly",
-          "body": "Undo the last change and draw it again — there is no penalty for retrying, and the original pixels are never touched."
+          "body": "Choose a numbered Remove button and check the change before pressing another. When two boxes are present, removing the first makes the remaining button read Remove 1. Pressing it again clears the last box and disables both downloads. Draw a replacement if you still need coverage."
         },
         {
           "title": "Treat coverage as risk reduction",
-          "body": "No filter guarantees anonymity. Pair strong coverage with a check of clothing, badges, tattoos and setting clues that can point to someone even with their face hidden — see [facial recognition research](https://en.wikipedia.org/wiki/Facial_recognition_system) for why context alone can identify a person."
+          "body": "Clothing, badges and tattoos can still identify someone after you obscure a face. Check which details matter to the people who will see the image. The [face anonymizer guide](/face-anonymizer/) includes a second review for names, reflections and location clues."
         }
       ]
     },
     {
       "id": "mask-choices",
-      "title": "Blur, mosaic or solid: choose per face",
-      "body": "Every mask on the canvas can carry its own finish, so one class photo can hold a gentle blur on the front row and a hard mosaic on the back. Match the style to what each face needs, not to what the whole picture gets.",
+      "title": "How the shared blur setting works",
+      "body": "To see which areas the slider controls, use Try the sample photo while you are online. Wait for the first face to be covered, then draw a second box over the lower left corner of the picture. The counter now includes the patch of background. A count of two tells you that two boxes exist. You still have to check whether the faces you intended to hide actually sit inside those boxes.",
       "items": [
         {
-          "title": "Soft blur",
-          "body": "Suits group events and street scenes where covered faces should sit naturally in the composition. Raise the strength until eyes, nose and mouth stop reading clearly."
+          "title": "Compare two exports",
+          "body": "Before you start, set aside a folder for the two versions and label them by strength. This keeps a small thumbnail from being the only clue to which download you are about to share. With the slider at four, use Export PNG. Move the slider to six and download another PNG. Keep both files and compare the same parts at full size. In the sample, the face and the rectangle you drew both change on the second export."
         },
         {
-          "title": "Pixelate faces",
-          "body": "Makes the edit unmistakable to viewers and leaves no doubt about which areas were redacted. Use blocks large enough that facial structure cannot be traced between squares — the usual choice when you censor faces in photos for publication."
+          "title": "Check the edges",
+          "body": "Save a test file and open it at actual size. Start at the top left and move across the image in strips. Repeat the sweep from the bottom right so you see each border from two directions. If the picture came from a phone, rotate the viewer and check the narrow edges that may have been outside the preview. Look for a profile, a reflection or the corner of a name badge beyond the rectangle. When a detail sits outside a box, a stronger blur inside it will leave that detail untouched."
         },
         {
-          "title": "Opaque mask",
-          "body": "Solid coverage that does not try to blend in. Best for documents, screens, badges, or any detail where hiding the content matters more than the surrounding look."
+          "title": "When blur is unsuitable",
+          "body": "This editor offers blur only. If you need a solid patch or a mosaic, use an editor that provides that effect and inspect its saved output separately."
         },
         {
-          "title": "Mixing per face",
-          "body": "Select a face, set its finish, move to the next. A blurred bride and a pixelated stranger in the background of the same wedding shot is one pass, not two edits."
+          "title": "Keep one person visible",
+          "body": "Use the numbered Remove button for that person. Confirm which rectangle disappeared. The strength setting still governs every remaining box. Save a fresh copy after the correction and compare it with the first one before attaching it to a message. Original is a comparison view. Switching to it while both boxes were present gave us the same masked PNG as exporting from Blurred. Remove the unwanted box before saving if you want to show that part of the picture."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "Worked example: class photo, checked export",
-      "body": "Here is the whole method on the picture this guide exists for: a class photo, two rows of pupils, one teacher. You can replay every step on the built-in sample — a 1200×1800 portrait PNG of about 234 KB that ships with the page — before you open real pupils' faces.",
+      "body": "Suppose a school asks you to blur faces in photos for its newsletter. The first picture shows two rows of pupils and one teacher. Make a list of the people you intend to cover. For a dry run, the built-in sample is a portrait with one face. Use a second box on the background to stand in for a small face at the end of the back row.",
       "steps": [
         {
           "title": "Open the picture",
-          "body": "Drop the class photo into the editor, or click **Try sample** for a safe rehearsal. The scan runs locally; the amber outlines arrive when it settles — typically the front row first, because those faces are large and square to the camera."
+          "body": "Choose the class photo or select **Try the sample photo**. Start with the automatic outlines. On the portrait, add a rectangle over the lower left corner of the background. On a group shot, find the faces at both ends of each row and check whether the scan picked them up."
         },
         {
           "title": "Re-box the misses",
           "body": "In a two-row class photo the misses predictably sit in the back: heads turned sideways mid-laugh, one pupil in glasses catching the window light, the smallest head at the far end of the row. Draw a manual box over each, sized hairline to chin."
         },
         {
-          "title": "Set the finish per face",
-          "body": "Leave the front row on soft blur so the picture still reads as a class photo; give the small, distant back-row faces a pixelated finish, because less information survives at that distance and a mosaic makes the redaction obvious."
+          "title": "Check the back row again",
+          "body": "Look at the front row after adjusting the slider for the smaller faces in the back. The same setting applies to both. Open the exported copy at actual size and follow each row from one edge of the photo to the other. If a student or teacher is visible in a window behind the group, review that reflection separately."
         },
         {
           "title": "Export and verify on disk",
-          "body": "Export full resolution — the file saves as a flattened PNG or JPEG with the masks baked in and the camera's EXIF record gone. Then run the checks in the table below on the file in your downloads folder, not on the on-screen preview."
+          "body": "Choose Export PNG or Export JPG. In your downloads folder, look for the source name with -face-blur-export added before the extension. The file is a new, flattened picture. Open it to check the table below. Use a separate copy with known location data if the original has no GPS values to compare."
         }
       ],
       "table": {
@@ -146,7 +146,7 @@
             "label": "Coverage",
             "cells": [
               "View at 100% zoom and sweep every row, back row first",
-              "Every mask baked into the pixels; no feature readable through any of them"
+              "Blur remains in each selected area. Check for any recognizable features."
             ]
           }
         ]
@@ -154,23 +154,23 @@
       "items": [
         {
           "title": "What this example cannot show",
-          "body": "A real class photo carries identifiers a face blur never touches: school crests on sweaters, name badges on a visitors' lanyard, a whiteboard with the class name. Put an opaque manual box over each before you publish."
+          "body": "A class photo can show a school crest, a visitor’s badge and a whiteboard with a name. Cover each detail with a new rectangle and check whether you can still read it. If the blur leaves a name legible, crop the picture elsewhere or choose a different photo."
         },
         {
           "title": "Troubleshooting the pass",
-          "body": "If export is greyed out, the scan has not settled yet or no mask exists — wait for the status line, then add or keep at least one mask. If a saved file looks wrong, you exported before the last fix: draw the box, re-export, and overwrite the old copy."
+          "body": "If export is unavailable, wait for the scan and check that at least one rectangle remains. If you need another correction, use the editor while your photo is still open. Export again, compare the two versions and move the earlier copy out of the folder you use for sharing."
         }
       ],
       "image": {
         "src": "/images/sample-face.png",
         "alt": "The sample portrait photo the editor loads for practice runs",
-        "caption": "The built-in sample: a real 1200×1800 PNG you can run the whole class-photo pass on, with no upload at any step."
+        "caption": "The 1200 by 1800 sample portrait has one face. Draw a second box over the background to practice the two-area check before you open a group photo."
       }
     },
     {
       "id": "metadata",
       "title": "Metadata and the frame after export",
-      "body": "A clean-looking picture can still carry hidden information or revealing details outside the face. Exporting a fresh flattened file separates the shared copy from the camera file — and the separation is worth verifying, not assuming.",
+      "body": "Even after you blur faces in photos, the files can still carry hidden information or revealing details outside the face. Exporting a fresh flattened file separates the shared copy from the camera file — and the separation is worth verifying, not assuming.",
       "items": [
         {
           "title": "Location and camera data",
@@ -178,7 +178,7 @@
         },
         {
           "title": "Details inside the frame",
-          "body": "Metadata removal cannot hide a school logo on a sweatshirt, a readable screen, a street sign, or paperwork on a desk. Put a manual box over those details and cover them with an opaque mask, exactly as you would a face."
+          "body": "A school logo on a sweatshirt, a readable screen, a street sign or a sheet of paperwork can reveal a location. Inspect each corner of the saved picture for clues that survived your face edit. Use another editor for a crop or a solid cover if the blur leaves a detail readable."
         },
         {
           "title": "Flat pixels, not hidden layers",
@@ -189,7 +189,7 @@
     {
       "id": "batches-and-clips",
       "title": "Several photos or a moving clip: today's limits",
-      "body": "You can drop several photos together and work through them in order rather than starting one picture at a time. Reviewed larger batches can be collected into a batch ZIP export on a paid plan; see [Face Blur plans and batch limits](/pricing/) for capacities.",
+      "body": "If you need to blur faces in photos from a whole event, choose one picture at a time. After checking the first image, compare the pixel dimensions in the properties of the original with the dimensions in the saved file. Look for any remaining location fields in the saved copy. When you drop two photos together here, the first opens without a queue for the second. Give the checked copy a distinct filename, select Start over and open the next one. Check the slider as soon as the next photo opens. In our test, Start over cleared the boxes but kept the strength at six. For plan information, see the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Local video blur",
@@ -205,11 +205,11 @@
   "faq": [
     {
       "question": "Can I use Face Blur on a phone or tablet?",
-      "answer": "Yes. The layout adapts to narrow screens down to 320 pixels wide as well as desktop monitors. On touch screens, place and resize boxes directly on the canvas; on desktop, you can also navigate and edit with keyboard controls. For very crowded group pictures, a larger monitor makes checking small faces easier."
+      "answer": "Yes. Use the phone layout to review the automatic boxes. Drag across a missed area to draw a box and check the result at full size after exporting."
     },
     {
       "question": "Does the editor work without an internet connection?",
-      "answer": "Once the page and its face detection model have loaded in your browser, the core editing work runs locally on your device. You can disconnect after loading to test it yourself. You need a connection to load the page initially or fetch a paid checkout session."
+      "answer": "Load the editor first. To work on the sample, open the practice photo before disconnecting so that your browser has the picture. Keep the tab open while you edit and save."
     },
     {
       "question": "Does editing change the file already on my computer?",
@@ -217,7 +217,7 @@
     },
     {
       "question": "Which picture formats can I open and save?",
-      "answer": "You can open anonymous JPG, PNG, and WebP images. Finished pictures are saved as full-resolution PNG or JPEG files. If you need a specific format for a submission system, choose that format before sharing the exported file."
+      "answer": "You can open a JPG, PNG or WebP up to 25 MB. Export PNG and Export JPG both save a separate file at the original pixel dimensions. If you need a particular format, open the saved file’s properties and check the extension before sending it."
     },
     {
       "question": "Should I ask permission before blurring other people?",
