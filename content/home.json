@@ -3,7 +3,7 @@
   "description": "Blur faces in photos free, right in your browser. Automatic face detection with manual review, full-resolution export, EXIF GPS removed. No upload, no sign-up.",
   "h1": "Face Blur — blur faces online, free, no upload",
   "toolHint": "This page's browser editor: auto face covers, manual boxes, full-res export, EXIF GPS removed — nothing uploaded.",
-  "heroText": "People searching for “blur face online” usually want two things: speed and privacy. Face Blur covers faces in a photo automatically, then lets you review every one before you export. Drop in a JPG, PNG or WebP, check each detected face, unmask anyone you want to keep, and download a clean full-resolution copy. Everything runs on your device: the photo is never uploaded, no account is needed, and single-photo editing is free. [Try the sample photo](/) to see the editor before you use your own picture.",
+  "heroText": "Use Face Blur to cover people in a photo before you share it. Choose one JPG, PNG or WebP file, wait for the scan and check every rectangle against the original. You can draw extra boxes over a missed face or a name badge. One slider changes the blur across the picture wherever a box appears. The editor works in your browser and saves a new PNG or JPG at the original dimensions. You can try the sample, review it and download your copy without signing in.",
   "ctas": [
     {
       "label": "Blur faces now",
@@ -20,19 +20,19 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Here is how to blur face online for free in four steps, all on this page. The whole pass takes most photos under a minute.",
+      "body": "For your first pass in Face Blur, pick a photograph you know well. Count the people you want to cover before you open it. Keep that list handy as you work through the four steps.",
       "steps": [
         {
           "title": "Drop in your photo",
-          "body": "When you are ready to blur face online, drag a JPG, PNG or WebP onto the canvas, or pick one from your files. The picture opens at full resolution and stays on your device."
+          "body": "Use **Choose a photo** to select a JPG, PNG or WebP up to 25 MB. You can also drop one file onto the editor. Keep the original in a separate folder so you can always start again."
         },
         {
           "title": "Faces are covered automatically",
-          "body": "A face detection model that ships with the page marks every face it finds and covers it with your chosen style. Nothing is sent anywhere to make this happen: the detector runs alongside the editor."
+          "body": "The detector adds boxes to the faces it finds. Wait for the result and compare each rectangle with the original picture."
         },
         {
           "title": "Review every face",
-          "body": "Step through each detected face. Unmask one you want to keep visible with a click, or add manual box areas over faces the detector missed and drag or resize them until the cover sits right."
+          "body": "Use the numbered Remove button to clear an unwanted box. Draw a rectangle over any missed face and check the full picture again. One Blur strength slider controls all the boxes."
         },
         {
           "title": "Export the clean copy",
@@ -43,35 +43,35 @@
         "columns": [
           "Step",
           "What happens",
-          "What leaves your device"
+          "What to check"
         ],
         "rows": [
           {
             "label": "Drop in your photo",
             "cells": [
               "Opens at full resolution, JPG, PNG or WebP",
-              "Nothing"
+              "The right photo is open"
             ]
           },
           {
             "label": "Faces are covered automatically",
             "cells": [
-              "The bundled detector marks each face and applies your style",
-              "Nothing"
+              "The detector adds a blur box to each face it finds",
+              "Compare the outlines with the people you counted"
             ]
           },
           {
             "label": "Review every face",
             "cells": [
-              "Unmask one with a click or drag a manual box over a missed face",
-              "Nothing"
+              "Remove a numbered box or drag to draw a new one",
+              "Check the new edges against the original"
             ]
           },
           {
             "label": "Export the clean copy",
             "cells": [
               "A flattened full-resolution PNG or JPEG with covers baked in",
-              "Nothing"
+              "Open the file you plan to share"
             ]
           }
         ]
@@ -91,38 +91,38 @@
           "body": "Every export is flattened: camera metadata, including GPS coordinates, is stripped out, so the published file carries no location trail."
         },
         {
-          "title": "Free small batches",
-          "body": "Add up to 5 photos per batch and download them together as one ZIP, at no cost. Larger reviewed batches are what the paid plans sell."
+          "title": "One photo per review",
+          "body": "Work on a single photo in Face Blur. Choose a file or drop one picture into the editor. Check the download before you use Start over to open the next one."
         }
       ]
     },
     {
       "id": "local-privacy",
       "title": "Your photo never leaves your device",
-      "body": "The editor, the detector and your picture all live in the browser tab. There is no upload step anywhere in the flow, and the page keeps working offline once it has loaded.",
+      "body": "Face Blur processes the picture in your open tab. Load the sample image while connected if you want to practice with it later. Keep the tab open during the exercise.",
       "items": [
         {
-          "title": "No biometrics, no identification",
-          "body": "The detector finds shapes that look like faces; it never identifies anyone and stores nothing about them. File names are not recorded either."
+          "title": "What the scan finds",
+          "body": "The detector looks for regions that resemble faces. It gives you rectangles to review. You decide which people should be covered and whether a small face or a reflection needs another box."
         },
         {
           "title": "Read the details",
-          "body": "The [privacy policy](/privacy/) lists every category of data this site touches, which is short: your photo, your edits, and — only if you buy a plan — your account email and payment record."
+          "body": "For details about site activity and account data, read the [privacy policy](/privacy/). Keep the photo itself out of support messages. A file type, its dimensions and the steps you took are usually enough to start investigating a problem."
         }
       ]
     },
     {
       "id": "missed-faces",
       "title": "Check before you publish",
-      "body": "No face anonymizer catches every face, and this one does not claim to. When the detector may have missed something, the page warns you before export, and a manual box is always one click away. The [face anonymizer guide](/face-anonymizer/) walks the full pass — pick a method, cover every face, check for misses — step by step.",
+      "body": "Face Blur reminds you to check each mask. Compare the picture with the number of covered regions. A box around a badge also contributes to the count, so check the people yourself. Use the [face anonymizer guide](/face-anonymizer/) for a second review.",
       "items": [
         {
-          "title": "Missed face warning",
-          "body": "If a detection result looks uncertain — a small face, a profile, a crowd — the editor flags it so you give it a second look rather than trusting the first pass."
+          "title": "Where to look for missed faces",
+          "body": "Start with the smallest faces and anyone turned away from the camera. Use Original and Blurred to compare their position with the covered areas."
         },
         {
-          "title": "Strongest option: opaque mask",
-          "body": "For faces that must be unrecognizable, a solid opaque mask is stronger than blur or pixelation, and the export is flattened so no layer can be reversed."
+          "title": "When you need a solid cover",
+          "body": "Face Blur provides a shared blur slider. If your task requires an opaque patch, use an editor that offers that option and inspect the saved copy."
         }
       ]
     },
@@ -140,8 +140,8 @@
           "body": "Publish community photos with non-consenting people protected, and keep a per-photo review habit instead of hoping a single pass was enough."
         },
         {
-          "title": "Larger batches go paid",
-          "body": "Free covers single photos and batches of 5. If you process hundreds per week, the [Pro and Studio plans](/pricing/) add reviewed ZIP batches of 200 and 1000 photos."
+          "title": "Planning a larger job",
+          "body": "The editor opens one picture at a time. Before committing to a larger job, try a few representative photos and time the review of each one. Check the [Pro and Studio plans](/pricing/) for plan details."
         }
       ]
     },
@@ -152,11 +152,11 @@
       "items": [
         {
           "title": "Sweep crowds edge to edge at group events",
-          "body": "At weddings, conferences and parties, scan the corners, borders and back rows of the frame where half-hidden faces and turned profiles slip past detection. Briefly switch to View original and back to confirm every person you meant to cover is masked and nobody you meant to unmask is still covered."
+          "body": "At weddings, conferences and parties, scan the corners, borders and back rows of the frame where half-hidden faces and turned profiles slip past detection. Briefly switch to Original and back to Blurred to confirm every person you meant to cover is masked and nobody you meant to unmask is still covered."
         },
         {
           "title": "Check school or workplace consent, badges and screens",
-          "body": "Before posting a classroom, campus or office picture, confirm your school or employer allows each identifiable person to appear and that consent covers sharing. Cover name badges, lanyards, whiteboards and monitor screens with an extra manual box on Strong or Opaque, because blurring a face alone still leaves those clues visible."
+          "body": "Check which people can appear in the version you plan to share. Look for names on lanyards, screens or whiteboards. Draw a rectangle over each detail and inspect the result at full size. If the letters are still legible, leave that picture out or crop it in another editor."
         },
         {
           "title": "Keep an untouched master copy",
@@ -171,43 +171,43 @@
     {
       "id": "start",
       "title": "Blur your first face now",
-      "body": "Drop a photo above, review what the detector covered, and download the clean copy. If you want the full method first, the step-by-step guide walks through it with examples."
+      "body": "Try a single picture above. For a group shot, the [step-by-step guide](/blur-faces-in-photos/) shows how to check the back row and replace a box that stops short of someone’s chin."
     },
     {
       "id": "offline-check",
-      "title": "Prove it without upload: the offline check",
-      "body": "“Blur face no upload” is a claim you can test yourself in about two minutes before you trust this face anonymizer with anything sensitive. The editor and its detector ship with the page itself, so once the tab has loaded, the network goes quiet: no request is made when you open a photo, move a mask or export. Here is the check, step by step.",
+      "title": "Try editing with the connection off",
+      "body": "The first visit to Face Blur can load the detector and the sample image from this site. Choosing a local photo is a separate step. A useful way to check the difference is to open a practice picture while connected, wait for the scan and then see which edits still work with the connection off. Leave the tab open throughout the test.",
       "items": [
         {
           "title": "Open the Network tab first",
-          "body": "Load this page, press F12 (or Cmd-Option-I on a Mac) and open your browser's Network panel. Clear the request list so only new activity shows. You should see the page's own files arrive once at load; after that, nothing."
+          "body": "Load Face Blur and open your browser’s Network panel. Watch which files load when you choose the sample. The browser requests the practice photo from the site the first time you use it. Wait for that photo and the detection result before disconnecting."
         },
         {
           "title": "Disconnect and keep working",
-          "body": "Switch off Wi-Fi or unplug the cable, then click **Try the sample photo**. The picture still opens, the detector still draws its outlines, and export still produces a finished file. A tool that uploads would fail right here — a blur photo faces online free page only earns those words when the whole pipeline lives in the tab."
+          "body": "Keep the tab open and disconnect after the sample appears. Drag a box over part of the background. Check the extra box in the preview and export a PNG. If you clicked Try the sample photo for the first time while offline and saw a read error, reconnect and load it before repeating the exercise."
         },
         {
           "title": "Watch the panel during a full pass",
-          "body": "Reconnect, drop your own picture in, add a manual box over something extra, and export, all with the Network panel still open. No new request appears at any step, and that silence is the proof. Your original file on disk is never rewritten either: the editor reads it, edits a copy in memory, and saves a new file only when you export."
+          "body": "For a separate check, use a test picture from your device. Look at the destination and contents of any requests during selection, editing and export. A request for the sample image is a download. To check what leaves your device, inspect outgoing data separately."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "Worked example: sample photo in, checked export out",
-      "body": "Words are cheap, so run the loop once on the built-in sample before you put a real photograph through. The sample is this site's own test image — a 1200×1800 portrait PNG of about 234 KB stored with the page — and every step below is a real pass: real input, observed output, and an independent check of the file on your disk.",
+      "body": "The sample in Face Blur is a portrait measuring 1200 by 1800 pixels. Its source PNG is about 234 KB. Use a spare area of the background to test what happens to the face when you add a second box and move the shared slider. This also gives you a way to compare the editor preview with the file you download.",
       "steps": [
         {
           "title": "1. Load the sample",
-          "body": "Click **Try the sample photo** in the editor above. The image arrives as the site's sample-face.png, 1200 pixels wide and 1800 tall, and opens on the canvas at full size. Watch the amber outlines the detector draws the moment its scan completes."
+          "body": "Choose **Try the sample photo** while connected. Wait for the scan to finish. Look for the amber outline around the face. If the detector is unavailable, draw the first rectangle yourself before continuing."
         },
         {
           "title": "2. Cover and review",
-          "body": "Step through each outlined face, set the finish and strength you want per face, and drag one extra manual box over anything else you would cover — a badge, a screen, a house number. Then export as PNG. The download is named sample-photo-face-blur-export.png, so you can find it again."
+          "body": "Drag a second box across the lower left of the sample. In Face Blur, set Blur strength to four and then to six. Inspect the face and the background patch. Both change together. Use Remove 2 if you want to discard the extra box. Choose Export PNG or Export JPG. Give the download time to finish before you use Start over."
         },
         {
           "title": "3. Check the file on disk",
-          "body": "Open your downloads folder. The file should exist under the expected name, open at 1200×1800 — the export never downscales — and show the masks baked into the pixels. If you exported JPEG instead, the file is smaller than the PNG at the same pixel size, because it is re-encoded at high quality, not reduced."
+          "body": "Open the download in an image viewer. A PNG export of the sample is named sample-photo-face-blur-export.png unless your browser renames it. Check the dimensions and the coverage. The amber outlines belong to the preview. They should disappear from the saved image while the blur remains. On our test run the preview canvas measured 800 by 1200 pixels and the PNG measured 1200 by 1800. A smaller preview is normal."
         }
       ],
       "table": {
@@ -242,7 +242,7 @@
             "label": "Size on disk",
             "cells": [
               "Compare with the 234 KB sample and the pixel count",
-              "Same order of magnitude for PNG; JPEG smaller"
+              "Size varies with the format and the covered areas"
             ]
           }
         ]
@@ -255,20 +255,20 @@
     },
     {
       "id": "verify-export",
-      "title": "Verify the export: size, format, metadata gone",
-      "body": "The export is not your original with boxes painted over it. The editor repaints the picture onto a fresh canvas at the original dimensions and encodes a brand-new PNG or JPEG, so any [EXIF block](https://en.wikipedia.org/wiki/Exif) — GPS coordinates, camera model, timestamps — has nowhere to survive. That is a structural guarantee, not a setting you can forget to tick. Three checks make it something you have seen rather than something you have been told:",
+      "title": "Check the file format, dimensions and camera tags",
+      "body": "Face Blur draws the picture and the current boxes onto a fresh canvas at the original dimensions and saves a new file. Compare the download with the source in the same viewer. Inspect the picture and the [EXIF record](https://en.wikipedia.org/wiki/Exif), where a camera can store its model and the location of a shot.",
       "items": [
         {
-          "title": "Size makes sense",
-          "body": "A full-resolution export of the 1200×1800 sample lands in the same size range as the source — hundreds of kilobytes, not a thumbnail. If an export ever comes back suspiciously small for its pixel count, open it and zoom: you are checking that no silent downscale slipped in."
+          "title": "Compare pixel dimensions",
+          "body": "Check the width and height in your image viewer. A large file can still be a crop, and a smaller file can contain all the original pixels at a different compression setting. Look for 1200 by 1800 on the practice export. The canvas you see on a phone can be considerably smaller."
         },
         {
           "title": "Format is the one you asked for",
-          "body": "The filename tells you what you saved: sample-photo-face-blur-export.png or .jpg. If a submission system demands one format, pick it in the editor before exporting rather than converting afterwards — a second encode is a second chance for quality loss."
+          "body": "The sample downloads as sample-photo-face-blur-export.png or sample-photo-face-blur-export.jpg. Check the extension before attaching it. If a form requires a JPG, use Export JPG in the editor to avoid encoding a downloaded copy a second time."
         },
         {
-          "title": "Metadata is absent",
-          "body": "The Details panel on Windows or Get Info on macOS shows the fields a camera would have filled: none of them are there. If you want a second opinion without uploading anywhere, a locally installed metadata viewer reads the file offline and confirms the same thing."
+          "title": "Check for camera location tags",
+          "body": "Choose a harmless test picture that has known GPS coordinates. Look at the original and the Face Blur export in the same metadata viewer. If you could see a location on the original, check that the exported copy has no coordinates. A source with blank location fields cannot establish that the export removed any tags."
         }
       ]
     },
@@ -278,12 +278,12 @@
       "body": "Face blur is risk reduction, and it is honest to name what it does not do before you publish anything:",
       "items": [
         {
-          "title": "Blur hides features, not context",
+          "title": "Look beyond the face",
           "body": "A blurred face inside a recognisable jersey, desk or street corner still says who it is to anyone who knows the place. Blur the photo only when the frame itself is safe to publish; when it is not, crop or pick another frame."
         },
         {
           "title": "Strength has a floor",
-          "body": "Very light blur can be partly reversed by sharpening or by matching against other photos of the same person — a concern anywhere [facial recognition](https://en.wikipedia.org/wiki/Facial_recognition_system) is in common use. Turn the strength up until eyes, nose and mouth stop reading, or step to mosaic or an opaque mask for anything sensitive."
+          "body": "Review the exported photo at actual size. If features are still recognizable at the highest setting in Face Blur, choose a different picture or use another editor to crop out the area. A blur effect cannot guarantee protection against facial recognition."
         },
         {
           "title": "Other identifiers stay",
@@ -302,7 +302,7 @@
       "items": [
         {
           "title": "A face was missed",
-          "body": "Draw a manual box over it: press and drag on the canvas, then pull the edges until the box runs hairline to chin. Detection struggles most with turned profiles, glasses with strong reflections, small distant heads and strong backlight — the manual box answers all four."
+          "body": "Drag from just above the hairline to beyond the chin. If you stop short, use the numbered Remove button and draw the box again. Compare Original with Blurred. Pay particular attention to turned heads, glasses, small faces and strong backlighting."
         },
         {
           "title": "The detector is still scanning",
@@ -310,26 +310,26 @@
         },
         {
           "title": "The exported file is heavy",
-          "body": "A full-resolution PNG of a large photo can reach tens of megabytes. Choose JPEG for a far smaller file at high quality, and keep PNG for when maximum fidelity matters, such as further editing."
+          "body": "Try Export JPG if the PNG is too large to attach. Compare the size and the fine detail of both versions before you choose. In our sample test a single blurred face produced a PNG of about 2 MB from a 234 KB source. A larger download can still have exactly the same width and height as the original."
         },
         {
           "title": "Export is greyed out",
-          "body": "That is a guard, not a bug: with no masks on the canvas there is nothing to save. Add at least one mask — automatic or manual — and the export buttons come back. If a failed export leaves things stuck, the photo and your edits stay in place and you can retry the export in the same session."
+          "body": "Wait for the scan to finish and make sure there is at least one box. Removing the last box disables both downloads. Draw a new rectangle to enable them again. If you see an export error, leave the tab open, check download permissions and retry with your edits still in place."
         }
       ]
     },
     {
       "id": "next-steps",
       "title": "Where to go next: several photos or a clip",
-      "body": "One photo done well beats five done carelessly, but batches are the point of a tool. Free use already accepts up to 5 photos per batch, exported together as one ZIP; bigger reviewed batches are what the paid plans add. Video is the honest gap: this site does not yet blur faces in a moving clip, because a clip needs frame-to-frame tracking before its output would be trustworthy. To blur one still moment from a video, export that frame as a JPG or PNG on your device, open it here, and treat it as a photo.",
+      "body": "For several photos, make a list of filenames and check off each exported copy after you inspect it. When you drop two files into Face Blur together, only the first picture opens here. Export that picture, select Start over and open the next file separately. This editor works on still images. If you need one still moment from a clip, save the frame as a JPG or PNG on your device first. Editing that frame leaves the rest of the video unchanged.",
       "items": [
         {
           "title": "The guide",
-          "body": "The [how-to guide](/blur-faces-in-photos/) walks the same loop with a class-photo example and per-face finish choices."
+          "body": "The [how-to guide](/blur-faces-in-photos/) covers manual boxes, the shared strength setting and the final check on a downloaded file."
         },
         {
           "title": "Plans",
-          "body": "Batch sizes and plan limits live on the [pricing page](/pricing/); the editor itself stays free."
+          "body": "The [pricing page](/pricing/) lists plan details. For this exercise, use the single-photo editor in Face Blur and save each picture separately."
         },
         {
           "title": "Questions",
@@ -341,23 +341,23 @@
   "faq": [
     {
       "question": "Is Face Blur really free?",
-      "answer": "Yes. Single-photo editing is free with no account, and you can export batches of up to 5 photos as one ZIP at no cost. The paid plans exist for people who process larger batches — they add bigger reviewed ZIP exports, not features the free editor hides."
+      "answer": "You can edit and export a single photo here without signing in. To process another photo, save and check your first export, then select Start over and choose the next file."
     },
     {
       "question": "Can I blur faces in videos here?",
-      "answer": "Not yet. This site currently handles photos only. Video blurring with tracking is planned but will not be offered until it passes testing on tracking accuracy, manual timeline corrections and a playable export that keeps the audio track intact."
+      "answer": "This editor accepts still images. You can save a frame as a JPG or PNG elsewhere and edit that picture in Face Blur. The faces in the original clip and its other frames stay unchanged."
     },
     {
       "question": "Does blurring guarantee a person cannot be identified?",
-      "answer": "No. Blur strength can be tuned, but no tool can promise absolute anonymity. For faces that must be unrecognizable, use the opaque mask style, review every face at full zoom, and rely on the missed face warning rather than the detector alone."
+      "answer": "No. Adjust the strength, review each area and open the saved file to check the result. If you still recognize someone who needs to stay out of the picture, choose a different image."
     },
     {
       "question": "What should I do if a face was missed or a result looks wrong?",
-      "answer": "Add manual box areas over anything the detector skipped and re-export — manual coverage is always available. If you believe the tool itself produced a wrong result, the [support page](/support/) explains what to include when you write in: the photo's description, the faces involved and the result you expected."
+      "answer": "Draw a new box, check the result and export again. If the issue persists, tell the [support team](/support/) the file type and dimensions, the steps you tried and what you saw. Leave private photos and identifying details out of your message."
     },
     {
       "question": "Can I keep using it without internet?",
-      "answer": "Yes, after the page has loaded once. The editor and the face detector are bundled with the page, so an open tab keeps working on a plane, in the field or anywhere with no connection."
+      "answer": "Keep the editor tab open. For the practice photo, choose Try the sample photo while you are connected and wait for it to appear. You can then disconnect to draw boxes and export. A first attempt to load the sample offline can show a file read error."
     }
   ],
   "schema": {

@@ -1,8 +1,8 @@
 {
   "title": "Face Anonymizer Guide: How to Anonymize Faces in Photos",
-  "description": "Compare blur, pixelate and opaque masks for real face anonymization, check for missed faces, strip EXIF GPS, and finish the whole pass offline.",
+  "description": "Compare blur with other cover methods. Practice with a sample photo, check for missed faces and inspect the exported file for location data.",
   "h1": "How to Anonymize Faces in a Photo Without Uploading It",
-  "heroText": "A face anonymizer masks or removes facial detail so that nobody in a published photo can be recognized. This guide walks the full pass — pick a method, cover every face, check for misses, strip the metadata — end to end on your own device, with no upload at any step. When you are ready to do it to your own picture, open the editor at /blur-faces-in-photos/ and follow along.",
+  "heroText": "A face anonymizer helps you reduce the detail visible in a photo. Start with a copy and decide which people should stay out of the picture. The linked editor offers one adjustable blur for all the areas you mark. This guide also compares other approaches so you can decide when to crop the photo elsewhere or choose a different picture.",
   "ctas": [
     {
       "label": "Anonymize a photo now",
@@ -18,119 +18,119 @@
     {
       "id": "what-it-is",
       "title": "What face anonymization actually is — and what it is not",
-      "body": "Face anonymization is the act of masking or removing the facial detail that lets a viewer recognize a person: eyes, nose, mouth, the overall geometry of the head. The goal is practical, not magical. A good anonymized photo reduces identifiability to the point that someone who was not at the event cannot pick the person out of a crowd.\n\nThe honest framing is \"reduced identifiability,\" not \"provably anonymous.\" No ordinary image edit — blur, mosaic, a painted patch — is provably impossible to reverse. Research keeps improving at undoing soft edits, and a blurred face that survives in enough detail can sometimes be matched against reference pictures. That is exactly why the method you choose and the checks you run matter more than the promise on a tool's homepage. The rest of this guide is about choosing the strongest method for the job and verifying the result before you publish.",
+      "body": "A face anonymizer reduces the detail someone can use to recognize a person in a picture. Decide what must stay private before you choose a photo. Start with the people who should be out of view. Then look at details a person who knows them might recognize, such as a jacket, an unusual haircut or a place they visit often.\n\nTake a group photo at a club meeting. You might want to show the award and the presenter while keeping the spectators out of view. If only one person appears at the edge, a tighter crop in another editor may keep the award in the picture. When a spectator appears between two people you want to show, check whether a blur box can cover their face without hiding the award. If the scene still identifies them, pick another photograph.",
       "items": [
         {
           "title": "Who needs this",
           "body": "Anyone publishing pictures of people who did not agree to appear: event photographers, local and community journalists, school and club administrators, or anyone sharing a group shot where a stranger's face would be exposed without consent."
         },
         {
-          "title": "The one rule that follows from honesty",
-          "body": "Because no edit is an absolute guarantee, anonymization is a discipline, not a button: strong coverage, a missed-face check, and a clean export. Each step below is one part of that discipline."
+          "title": "Pick a stopping rule",
+          "body": "Before you open a face anonymizer, decide what would make you leave the photo out. A child’s name on a badge, a recognizable uniform or even a view through a window can be enough. Repeat the check on the file you are about to send."
         }
       ]
     },
     {
       "id": "what-survives",
       "title": "What survives each method: blur vs pixelate vs opaque vs improvised covers",
-      "body": "Put the four common approaches side by side on one real group photo and ask the same question of each: what can a determined viewer, a resizing, or a round of recompression still pull out of the picture?\n\n**Soft blur** spreads neighboring pixels together. At low strength, the overall structure of a face — head shape, hairline, even the shadow of a nose — survives, and modern deblurring models exploit exactly that. At high strength it looks like the picture was smeared, and it still leaks head geometry. Blur degrades further under recompression and resizing, usually in the wrong direction: artifacts around the smeared area can make it easier, not harder, to guess at features.\n\n**Pixelate** replaces the region with solid blocks. It is unambiguous to viewers — no one wonders whether that area was edited — but at small block sizes the brightness pattern between squares can still trace eyebrows, mouth corners and the line of a jaw. It, too, weakens under resizing and recompression.\n\n**The opaque solid mask** is a flat, uniform patch drawn over the face. Nothing about the original pixels shows through: no geometry, no brightness pattern, nothing for a deblurring model to work with. Recompression and resizing cannot weaken it, because there is no residual signal left to weaken. It is the strongest of the three finishes the editor offers, and it is what this guide uses for the worked pass below.\n\n**Replace-style covers** — emoji stickers, drawn smiley faces, pasted shapes from a general design app — behave like opaque masks on the visible layer, and people improvise them everywhere. The risk is in how they are applied: as separate layers or annotations that a viewer can strip, or over an area smaller than the face. If a cover is a real, flattened edit that fully covers the face, it works; if it is a sticker someone can delete, it is not anonymization at all.",
+      "body": "The right face anonymizer depends on who will see the picture. A stranger may see a blurred figure at the end of a table. A teammate may know exactly who sits there every Friday. Compare the methods below against the details those viewers already know. The linked editor supplies blur. You would need another editor to apply the other kinds of cover.\n\n**Blur** softens detail inside a rectangle. Look at the boundary of the box first. A strong setting leaves an ear or a lock of hair outside the box just as visible as it was before. When two people stand close together, check whether the rectangle covers enough of one face without cutting into the next. In the editor on this site, changing the strength affects all the rectangles together.\n\n**Pixelation** groups areas into blocks. If you test this method elsewhere, reopen the exported picture and check the pattern from a distance. Small blocks may still trace the line of a jaw or the shape of a pair of glasses.\n\n**A solid cover** replaces the visible area with a patch of color. Check the corners of the patch for an exposed eye, an ear or the tip of a nose. Someone turned sideways may need a wider box than a person looking into the camera. On a document, check both ends of a name and any reflection of it.\n\n**Stickers and annotations** can move independently of the picture in an editable document. Try opening the copy you intend to send in a plain image viewer. Check whether the cover is part of the saved image, whether transparent edges show any detail and whether a second person appears in a mirror behind the sticker.",
       "items": [
         {
           "title": "Blur",
-          "body": "Natural-looking, adjustable per face, weakest against public deblurring work and recompression. Use it where covered faces should blend into the scene and the privacy stakes are modest."
+          "body": "Face Blur is a face anonymizer with one shared strength setting. Check every area again after you move the slider, especially if one face is much closer to the camera than the others."
         },
         {
-          "title": "Pixelate",
-          "body": "Visibly redacted and stronger than light blur, but block patterns can leak structure. Make the blocks large enough that nothing readable sits between them."
+          "title": "Pixelation",
+          "body": "Some editors group pixels into blocks. Face Blur has no separate block size control. Treat the blocks as a visible effect and inspect how much detail remains before considering a share."
         },
         {
-          "title": "Opaque mask",
-          "body": "No residual signal, immune to recompression, unmistakably edited. The default choice when identifiability is the risk — the whole point of a face anonymizer pass."
+          "title": "Opaque covers",
+          "body": "This option requires another editor. If the job calls for a solid patch, open a working copy there and check the exported file for exposed edges and removable layers."
         },
         {
           "title": "Improvised covers",
-          "body": "Fine when flattened and full-size; useless when they sit as removable layers or only partly cover the face. If you did not export a flattened file, assume the cover is not baked in."
+          "body": "Check the exported file in a separate viewer. A sticker with a transparent border can leave a feature exposed, and a removable annotation can uncover the original face."
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Worked example: one group photo, anonymized offline end to end",
-      "body": "Here is the whole pass on a single picture, start to finish, with every step running on your own device. To rehearse it safely, open the editor at /blur-faces-in-photos/ and click **Try sample** for a real, editable practice photo — or drop in your own group shot and follow the same five steps.",
+      "title": "Worked example with the sample photo and a second box",
+      "body": "Open the linked face anonymizer and choose Try the sample photo while you have a connection. The first time you open that sample, the browser needs the image file from the site. Wait for a picture and a count of one covered face. Leave the tab open. You can disconnect now to try the rest of this example. Starting with the sample saves you from testing the controls on a private photograph.",
       "items": [
         {
-          "title": "What you should end up with",
-          "body": "A picture where every non-consenting face sits under a solid, obviously intentional patch, consenting faces read naturally, the pixel dimensions match the original, and the original file remains exactly as the camera wrote it."
+          "title": "What you should see",
+          "body": "Drag a second box across the lower left of the sample, away from the detected face. Check the count again. It should read two, even though you drew the new box over the background. The number describes covered regions. It cannot tell you whether you have found every person in a real group picture. Set Blur strength to four and then to six and compare both areas. Both change together. Export a PNG and open it separately to check the effect. The sample export measures 1200 by 1800 pixels."
         },
         {
-          "title": "If something goes wrong mid-pass",
-          "body": "Undo the last change and redo it. Original pixels are never modified while you edit, so there is no penalty for re-drawing a box or switching a finish and trying again."
+          "title": "If a box lands badly",
+          "body": "Use the numbered Remove button for that area. Look at the picture before drawing its replacement. If the wrong box disappeared, cover that area again immediately. You can also use Start over and reopen the original. Keep an unchanged copy available because there is no undo history control in this editor."
         }
       ]
     },
     {
       "id": "missed-face-check",
       "title": "The missed-face check at 100% zoom",
-      "body": "The difference between a rushed pass and a real one is this check. Detection is good but not complete, and the honest habit is to assume the first sweep missed something. The editor's missed-face warning is on by default: it flags pictures where the scan found fewer faces than the scene suggests, and the amber outlines give you a starting map for a manual sweep.\n\nZoom to 100% and sweep the whole frame, edge to edge, top to bottom. The misses cluster in predictable places, and this is the hunt list:\n\n- **Turned and profile faces.** A head in near-profile flattens the features detectors rely on. Check every person looking sideways, down at a phone, or over a shoulder.\n- **Reflections.** Windows, mirrors, glass doors, water, sunglasses — any reflective surface can carry a recognizable face that sits far from the person it belongs to.\n- **Badges and printed materials.** Name badges, lanyards, posters and documents inside the scene can carry faces or readable names. A masked face next to a legible name badge is not anonymous.\n- **Screens.** Phones held up, laptop lids, monitors in the background — a face on a screen is a face in the photo, and a visible screen can also carry names, messages or location cues.\n- **Distant heads.** Small faces in the far background get missed most often; check the back rows and the crowd behind the main group.\n\nFor each miss, draw a manual box before you export; for each false detection, cancel it so a non-face patch does not mar the picture. The check costs a couple of minutes per photo and is the single step most likely to save you from publishing an exposed face.",
+      "body": "Count the people who need covering before looking at the boxes the face anonymizer drew. The editor reminds you that detection can miss faces. It cannot compare the scene with a guest list. Start in the top left and move across one strip at a time. Check the background first. A person standing in a doorway can be smaller than a sleeve in the foreground. Look for a profile at the edge of the group, a face reflected in glass and anyone looking down at a phone. Follow the whole border, including the thin strip at the bottom that a phone preview may hide. After you add a box, compare Original and Blurred. Return to Blurred, export a copy and use your image viewer at actual size for the final sweep. Ask another person already allowed to see the picture to do an independent check when the scene is crowded. If you both spot different people, repeat the sweep after the new edit.",
       "items": [
         {
           "title": "Zoom discipline",
-          "body": "Small misses — a distant profile, a face in a phone screen — are invisible at fit-to-screen size. The sweep only counts if you do it at 100% zoom."
+          "body": "Leave the face anonymizer and use an image viewer to check the saved file at actual size. The editor fits a large photo into the available space. A small profile or a reflection can be only a few pixels wide on that preview."
         },
         {
           "title": "Compare before you export",
-          "body": "Toggle the original view to compare against the untouched picture while you sweep. Anything recognizable in the original that has no outline over it in the working view is a miss."
+          "body": "Use Original to locate a person, then Blurred to check the same spot. If the only box left covers the background, the editor can still show a count of one. Remove that patch and draw a new box around the face. The number tells you how many areas are covered. It cannot tell you whether they are in the right places."
         }
       ]
     },
     {
       "id": "flatten-and-strip",
       "title": "Flatten and strip: the export and the EXIF GPS check",
-      "body": "An anonymized photo can still leak through its metadata. Most cameras write EXIF data into every picture, including GPS coordinates that say precisely where the photo was taken — a school gate, a home address, an event venue. Masking faces and then publishing a file that announces the location undoes half the job.\n\nThe export step handles both risks at once. Export a flattened full-resolution PNG or JPEG: flattened means the masks are baked into the pixels, not carried as a separate layer someone could remove, and full resolution means the picture is not downscaled on its way out. The export also strips the EXIF record, GPS tags included, and keeps your original file name. The original file on your disk is never modified.\n\nThen verify — the before/after check takes two minutes and turns trust into evidence:\n\n1. Open the **original** file's properties (right-click → Properties or Get Info, then the Details panel) and find the GPS or location tags. Note that they are there.\n2. Open the **exported** file's properties the same way and confirm it carries no GPS tags — in a clean export the location fields are simply absent.\n3. While the panel is open, confirm the exported dimensions match the original, and open the file itself to see the masks at normal viewing size.\n\nRun the check on the file in your downloads folder, not on the on-screen preview. The copy you share is the copy you checked.",
+      "body": "A face anonymizer can hide a portrait while leaving a location visible in file metadata. A camera can record where a picture was taken. The coordinate fields may point to a school gate, a home or an event venue even after you cover the faces in the frame. A useful check starts with an image that you know contains a location. Use a harmless test file and a viewer that can show its GPS fields.\n\nOpen the file’s properties and write down the width, height and location. On Windows look under Details. On a Mac open the picture in Preview and check its inspector. If you cannot see the source coordinates, try a local metadata viewer before drawing any conclusions about the export.\n\nOpen that same picture in the [photo editor](/blur-faces-in-photos/), draw a box over part of it and save a PNG and a JPG. Look for **-face-blur-export** before each extension. Your browser may append a number if there is already a file with that name. Check which file you have open each time you switch between them.\n\nCompare each download with the source in the same viewer. The exported pictures should match its pixel dimensions and have no camera GPS coordinates. Your computer may still show a date for the new file. Check whether you are looking at the file creation time or the camera’s capture time. Finally, open both copies at actual size and verify that the blur covers the region you picked. Keep the original separate from the folder you use for sharing.",
       "items": [
         {
-          "title": "One file in, one file out, original untouched",
-          "body": "The whole pipeline is one picture in and one finished picture out. Nothing is uploaded, the source file stays exactly as it was, and the export is a new, flattened, metadata-clean file beside it."
+          "title": "Keep the original separate",
+          "body": "This face anonymizer creates a flattened copy from the picture and the current blur boxes. It leaves the original on your device. Later edits in the open tab only appear in a new download."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What an opaque mask does not fix",
-      "body": "Stating the limits plainly is part of doing the job well. An opaque mask removes the face; it does not remove the context around the face. A person can still be identifiable through:\n\n- **Strong profile silhouettes** — posture, build and hair outline that read even with the face covered.\n- **Reflections** — a face in a window or mirror away from the masked head, missed in the sweep.\n- **Sunglasses and screens** — reflections in lenses, and content on screens that shows faces or names.\n- **Identifying badges, clothing and backgrounds** — a name badge, a distinctive team jersey, a workplace lanyard, a recognizable room.\n- **Location hints outside EXIF** — a visible street sign, storefront, house number or landmark in the frame itself.\n\nThe result of a careful pass is a photo with lowered identifiability, which is what almost every publishing situation actually requires. It is not an absolute anonymity guarantee, and anyone telling you a blurred photo is unbreakable is overselling. Treat context as part of the check: after the face sweep, ask whether anything else in the frame points at someone.",
+      "body": "How much can a face anonymizer hide from someone who was there? Imagine that everyone in the group receives the photo. A colleague may recognize a distinctive jacket, a familiar posture or the desk beside a window. A classmate may recognize a team jersey by the number on its back. Covering a face leaves those clues in place.\n\nLook for a second appearance of the same person in a mirror, a window or a phone screen. Check the lenses of sunglasses and the image on a presentation screen. Pay attention to the background near the edges, where a name on a door or a notice board can be easy to miss.\n\nCheck for a street sign, a storefront, a building number or a landmark that identifies the location even when the file has no GPS record. Look at the filename and the caption you plan to send as well. The editor keeps the base of the original filename, which can itself contain a name or an address. Rename the finished copy on your device before sharing it if necessary.",
       "items": [
         {
-          "title": "The practical conclusion",
-          "body": "Pair the strongest finish (opaque) with the full sweep and the metadata check, and crop or mask the contextual giveaways you find. That combination is the realistic best a photo anonymization pass can deliver — and it is enough for publishing with a clear conscience in the situations this task exists for."
+          "title": "A practical stopping point",
+          "body": "If someone is still easy to identify from their surroundings, leave the photo out of the post. You can also select a tighter crop in a separate editor and check that copy again before you decide."
         }
       ]
     },
     {
       "id": "run-your-pass",
       "title": "Run the pass on your own photo",
-      "body": "The method above is the whole job: choose a strong finish, let detection cover every face by default, keep consenting people visible with the single-face switch, sweep at 100% zoom for misses, export flattened with EXIF GPS stripped, and verify the result on disk. The editor runs the entire pass locally on your device — no account, no upload, and the core editor is free to use.\n\nOpen it, drop in your picture (or practice on the sample first), and work through the five steps on your own photo. If you want the step-by-step framing with the per-face finish choices in more depth, the guide at /blur-faces-in-photos/ covers the same editor from the blur-first angle."
+      "body": "Test the [face anonymizer](/) with a practice picture first. Wait for the scan to finish. Check the outlines against the scene and draw any missing boxes. Choose one blur strength that works across the whole picture, then download your copy and open that exact file. Compare its dimensions with the original and check the location fields in its properties. Look at the smallest face and the largest one. If either is still recognizable, reconsider whether you should share this picture. If you want to confirm what was removed, use a harmless test picture that already has location information. Check that its properties show the coordinates before you begin. A picture that started without a location gives you no way to tell whether the export step removed one. Compare the input and output side by side and make sure you have opened two different files. For a team handoff, give the reviewer the filename of the checked export. Keep the original separate so that a similar thumbnail cannot lead to the wrong attachment."
     }
   ],
   "faq": [
     {
       "question": "Is a blurred face really irreversible?",
-      "answer": "No edit is provably irreversible. Blur and pixelation leak residual signal that recompression, resizing and public deblurring work can partly recover; an opaque mask leaves no signal to recover. That is why the guide treats anonymization as reduced identifiability and pairs the strongest finish with a missed-face check and a metadata-stripping export."
+      "answer": "No. Someone may still recognize a person by facial outlines, clothes or surroundings. Check the exported file and leave it out if identification would be harmful."
     },
     {
       "question": "Does my photo get uploaded when I use the tool?",
-      "answer": "No. Detection, editing and export all run in your browser on your own device. You can disconnect your network after loading the page and the whole pass still works, and your original file is never modified."
+      "answer": "The editor processes your photo in the browser. Open the editor and load the practice picture while connected. Wait for the scan before disconnecting and keep the tab open while you edit."
     },
     {
       "question": "Why did the detector miss a face that is clearly there?",
-      "answer": "Detectors rely on frontal features, so turned or profile faces, heavy glasses reflections, small distant heads and faces appearing only in reflections or on screens are the usual misses. The missed-face warning and amber outlines start the sweep; add a manual box over anything the scan skipped — a manual box exports exactly like a detected one."
+      "answer": "Small faces, profiles, glare and reflections can escape detection. Compare Original with Blurred, then drag a box over each missed area and inspect the new download."
     },
     {
       "question": "How do I confirm the GPS data is really gone?",
-      "answer": "Open the original file's properties and note its GPS tags, then open the exported file's properties and confirm the location fields are absent. The export strips EXIF including GPS, keeps full resolution and your original file name, and leaves the source file untouched — the check takes about two minutes."
+      "answer": "Use a source with known coordinates. Compare the original and the file with -face-blur-export in its name in the same viewer. Check that the download has no GPS tags and retains the original pixel dimensions."
     },
     {
       "question": "Can I keep one person's face visible in a group photo?",
-      "answer": "Yes. Use the single-face switch to unmask only the person who consented to appear; every other face keeps its mask. Detection covers all faces by default, so visible people are a deliberate exception, never an oversight."
+      "answer": "Use the numbered Remove button for that area, then check which rectangle disappeared. A second overlapping box can still cover the face. Check everyone else again before exporting."
     }
   ],
   "lastUpdated": "2026-12-31"
