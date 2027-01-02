@@ -5,6 +5,7 @@ import HeroTool from "../HeroTool";
 import RichText from "./RichText";
 import LastUpdated from "./LastUpdated";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { imageDerivatives } from "../../lib/images";
 
 // The home page: one-line title and the working editor on the graphite stage
 // band, the lede moved below the tool (the first screen is the tool), the
@@ -23,6 +24,36 @@ type Props = {
   };
   config: SiteConfig;
 };
+
+// Section media renders the image optimizer's derived avif/webp variants
+// (w480/w960) through a <picture> element when a manifest entry exists and
+// carries the original's intrinsic dimensions, so the column reserves its
+// space before the pixels arrive and nothing below it shifts. Images without
+// a manifest entry keep the plain lazy <img> as before.
+function SectionImage({ src, alt }: { src: string; alt: string }) {
+  const derived = imageDerivatives(src);
+  if (!derived) return <img src={src} alt={alt} loading="lazy" />;
+  return (
+    <picture>
+      {derived.sources.map((source) => (
+        <source
+          key={source.type}
+          type={source.type}
+          srcSet={source.srcSet}
+          sizes="(max-width: 900px) 100vw, min(100vw - 64px, 1136px)"
+        />
+      ))}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        width={derived.width}
+        height={derived.height}
+      />
+    </picture>
+  );
+}
 
 function SectionBody({ s }: { s: PageSection }) {
   const table = s.table as
@@ -86,7 +117,7 @@ function SectionBody({ s }: { s: PageSection }) {
       ) : null}
       {media && media.src ? (
         <figure className="section-media">
-          <img src={media.src} alt={media.alt ?? ""} loading="lazy" />
+          <SectionImage src={media.src} alt={media.alt ?? ""} />
           {media.caption ? <figcaption>{media.caption}</figcaption> : null}
         </figure>
       ) : null}
