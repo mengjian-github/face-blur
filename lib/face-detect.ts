@@ -13,7 +13,11 @@
 //   size    = raw[3:5]
 //   start   = center - size/2 , end = center + size/2   (input pixels)
 // Then mapped to image pixels by their horizontal and vertical scales.
-import * as tf from "@tensorflow/tfjs";
+// TF.js is a heavy dependency (hundreds of KB of JS), so it must not ship in
+// the first-screen bundle: the runtime module below is loaded through a
+// dynamic import() the first time a visitor actually runs the tool. The
+// type-only import keeps the tf.* annotations without any runtime import.
+import type * as tf from "@tensorflow/tfjs";
 
 const MODEL_URL = "/models/blazeface/model.json";
 const INPUT_SIZE = 128;
@@ -44,14 +48,29 @@ function generateAnchors(width: number, height: number): [number, number][] {
 
 const anchors = generateAnchors(INPUT_SIZE, INPUT_SIZE);
 
-let modelPromise: Promise<tf.GraphModel> | null = null;
+let tfPromise: Promise<typeof import("@tensorflow/tfjs")> | null = null;
 
-function loadModel(): Promise<tf.GraphModel> {
-  if (!modelPromise) {
-    modelPromise = tf.loadGraphModel(MODEL_URL).catch((error) => {
-      modelPromise = null;
+/** Dynamic import() of TF.js — first resolved only when the tool runs. */
+function loadTf(): Promise<typeof import("@tensorflow/tfjs")> {
+  if (!tfPromise) {
+    tfPromise = import("@tensorflow/tfjs").catch((error) => {
+      tfPromise = null;
       throw error;
     });
+  }
+  return tfPromise;
+}
+
+let modelPromise: Promise<tf.GraphModel> | null = null;
+
+async function loadModel(): Promise<tf.GraphModel> {
+  if (!modelPromise) {
+    modelPromise = loadTf()
+      .then((tfjs) => tfjs.loadGraphModel(MODEL_URL))
+      .catch((error) => {
+        modelPromise = null;
+        throw error;
+      });
   }
   return modelPromise;
 }
@@ -59,8 +78,9 @@ function loadModel(): Promise<tf.GraphModel> {
 /** Load the model and run one tiny inference so the first real detection is fast. */
 export async function warmUp(): Promise<void> {
   try {
+    const tfjs = await loadTf();
     const model = await loadModel();
-    const warm = tf.zeros([1, INPUT_SIZE, INPUT_SIZE, 3]);
+    const warm = tfjs.zeros([1, INPUT_SIZE, INPUT_SIZE, 3]);
     try {
       const out = model.predict(warm) as tf.Tensor;
       await out.data();
@@ -75,16 +95,19 @@ export async function warmUp(): Promise<void> {
 
 /** Detect faces in an image element. Returns boxes in image pixels. */
 export async function detectFaces(img: HTMLImageElement | HTMLCanvasElement): Promise<Box[]> {
+  // The first dynamic import() of TF.js resolves here, i.e. only when a
+  // visitor actually runs detection — never as part of the first screen.
+  const tfjs = await loadTf();
   const model = await loadModel();
-  const out = await tf.tidy(() => {
-    const t = tf.browser.fromPixels(img).toFloat();
-    const resized = tf.image.resizeBilinear(t, [INPUT_SIZE, INPUT_SIZE]);
-    const norm = tf.mul(tf.sub(tf.div(resized, 255), 0.5), 2);
+  const out = await tfjs.tidy(() => {
+    const t = tfjs.browser.fromPixels(img).toFloat();
+    const resized = tfjs.image.resizeBilinear(t, [INPUT_SIZE, INPUT_SIZE]);
+    const norm = tfjs.mul(tfjs.sub(tfjs.div(resized, 255), 0.5), 2);
     const batched = norm.expandDims(0);
     const pred = model.predict(batched) as tf.Tensor;
-    const flat = tf.squeeze(pred, [0]) as tf.Tensor2D; // [896, 17]
+    const flat = tfjs.squeeze(pred, [0]) as tf.Tensor2D; // [896, 17]
     const n = Math.min(NUM_ANCHORS, flat.shape[0]);
-    const scores = tf.sigmoid(flat.slice([0, 0], [n, 1])); // [n,1]
+    const scores = tfjs.sigmoid(flat.slice([0, 0], [n, 1])); // [n,1]
     return { flat, scores } as const;
   });
   const flat = out.flat as tf.Tensor2D;
@@ -112,7 +135,7 @@ export async function detectFaces(img: HTMLImageElement | HTMLCanvasElement): Pr
       }
     }
   } finally {
-    tf.dispose([flat, scores]);
+    tfjs.dispose([flat, scores]);
   }
   // Adjacent anchors often describe the same face.
   const boxes: Box[] = [];

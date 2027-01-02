@@ -103,12 +103,16 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
   const displayRef = useRef<HTMLCanvasElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const dragStart = useRef<{ x: number; y: number; id: number } | null>(null);
+  const warmStarted = useRef(false);
 
-  // Warm the bundled model while the visitor is still choosing a photo, so the
-  // first detection after a load takes seconds, not tens of seconds.
-  useEffect(() => {
-    const t = setTimeout(() => { void warmUp(); }, 0);
-    return () => clearTimeout(t);
+  // TF.js and the model weights must never load on the first screen, so
+  // nothing warms until the visitor actually uses the tool: the first click
+  // on choose-file / sample starts the dynamic import() while they are still
+  // picking a photo; a real detection awaits the same cached loads either way.
+  const warmOnce = useCallback(() => {
+    if (warmStarted.current) return;
+    warmStarted.current = true;
+    void warmUp();
   }, []);
 
   const detectFaces = useCallback(async (img: HTMLImageElement) => {
@@ -351,10 +355,10 @@ export default function BlurTool({ ui }: { ui: UiStrings }) {
             <p className="drop-title">{ui["tool.dropTitle"]}</p>
             <p className="drop-hint">{ui["tool.dropHint"]}</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <button type="button" className="ss-primary" data-jtbd-action="blur-faces-in-photo" onClick={() => fileInputRef.current?.click()}>
+              <button type="button" className="ss-primary" data-jtbd-action="blur-faces-in-photo" onClick={() => { warmOnce(); fileInputRef.current?.click(); }}>
                 {ui["tool.chooseFile"]}
               </button>
-              <button type="button" className="ss-secondary" data-jtbd-action="blur-faces-in-sample-photo" onClick={onSample}>
+              <button type="button" className="ss-secondary" data-jtbd-action="blur-faces-in-sample-photo" onClick={() => { warmOnce(); onSample(); }}>
                 {ui["tool.sample"]}
               </button>
             </div>
